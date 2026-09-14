@@ -99,13 +99,24 @@ RUNS = [
          metrics="results/10_vendor2_metrics__gpt-5.5-2026-04-23__scale__t32768.json", key="instance_index"),
 ]
 
-# Runs whose logs carry finish_reason for every call: a plain count is enough.
-OTHER_LOGS = [
-    "logs/llm/repeat_s3__gemini-3.7-flash.jsonl",
-    "logs/llm/repeat_s3__gemini-3.1-pro-preview.jsonl",
-    "logs/llm/justify__gemini-3.7-flash.jsonl",
-    "logs/llm/justify__gemini-3.1-pro-preview.jsonl",
-    "logs/llm/justify__gpt-5.5-2026-04-23.jsonl",
+# The justification-prompt variant: the 300 non-identifiable main-pool instances,
+# JUSTIFY_PROMPT, compact serialisation, any-JSON estimand rule (run_justify.py).
+JUSTIFY_RUNS = [
+    dict(run="justification", model=m, budget=32768, fallback="any_json",
+         rows=f"results/11_justify__{m}.jsonl", log=f"logs/llm/justify__{m}.jsonl",
+         metrics="results/11_justify_prompt.json", key="instance_id")
+    for m in ("gemini-3.7-flash", "gemini-3.1-pro-preview", "gpt-5.5-2026-04-23")
+]
+
+# Designed repeat sampling: 200 main-pool instances, 3 fresh samples each, the
+# verdict PROMPT with compact serialisation, any-JSON estimand rule
+# (run_repeat.py). The rows keep no response text, only its length, verdict and
+# finish reason, so each sample is joined to its log record on those.
+REPEAT_RUNS = [
+    dict(run="repeat_sampling", model=m, budget=32768, fallback="any_json",
+         rows=f"results/09_repeat__{m}.jsonl", log=f"logs/llm/repeat_s3__{m}.jsonl",
+         metrics="results/09_repeat_sampling.json", key="instance_id")
+    for m in ("gemini-3.7-flash", "gemini-3.1-pro-preview")
 ]
 
 
@@ -300,16 +311,142 @@ def audit(spec: dict) -> dict:
     return out
 
 
-def other_logs() -> list[dict]:
-    res = []
-    for rel in OTHER_LOGS:
-        rs = load_jsonl(rel)
-        ok = [r for r in rs if r.get("ok")]
-        res.append(dict(log=rel, ok_records=len(ok),
-                        finish_reason_present=sum(1 for r in ok if r.get("finish_reason") is not None),
-                        truncated=sum(1 for r in ok if r.get("truncated")),
-                        max_output_plus_thoughts=max((t for t in (total_tokens(r) for r in ok) if t is not None), default=None)))
-    return res
+def audit_justify(spec: dict) -> dict:
+    """Route split for the justification-prompt variant (rows carry the text)."""
+    from run_justify import JUSTIFY_PROMPT
+
+    rows = load_jsonl(spec["rows"])
+    logs = load_jsonl(spec["log"])
+    by_sha: dict[str, list[dict]] = {}
+    for r in logs:
+        by_sha.setdefault(r["prompt_sha"], []).append(r)
+    ok_logs = [r for r in logs if r.get("ok")]
+    entries, mismatches, truncated = [], [], []
+    for row in rows:
+        key = row[spec["key"]]
+        g = ADMG.from_dict(row["graph"])
+        prompt = JUSTIFY_PROMPT.format(graph=serialise_compact(g, row["x"], row["y"]), x=row["x"], y=row["y"])
+        sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:16]
+        e = dict(key=key, label=row["identifiable"], prompt_sha=sha)
+        if not row.get("api_ok"):
+            e.update(category="api_error", counted_as="api_error")
+            entries.append(e)
+            continue
+        text = row["response"]
+        has_est = has_estimand(text, list(g.vertices), spec["fallback"])
+        if parse_verdict(text, has_estimand=has_est) != row.get("predicted_identifiable"):
+            mismatches.append(key)
+        pred = row.get("predicted_identifiable")
+        matches = [r for r in by_sha.get(sha, []) if r.get("ok") and r.get("text") == text]
+        finishes = sorted({str(r.get("finish_reason")) for r in matches})
+        e.update(route=route_of(text, has_est) if pred is not None else "none",
+                 predicted=pred, counted_as="unparseable" if pred is None else cell_of(pred, row["identifiable"]),
+                 cell=None if pred is None else cell_of(pred, row["identifiable"]),
+                 strict_format_line=strict_line(text) is not None,
+                 n_matching_log_records=len(matches),
+                 finish_reason_in_log=finishes if finishes and finishes != ["None"] else None,
+                 response_chars=len(text), has_json_block=extract_json_block(text) is not None)
+        if "MAX_TOKENS" in finishes or "length" in finishes:
+            truncated.append(key)
+        entries.append(e)
+    m = json.loads((ROOT / spec["metrics"]).read_text(encoding="utf-8"))
+    shipped = m["models"][spec["model"]]["justification_prompt"]["verdict"]
+    fp = sum(1 for e in entries if e.get("cell") == "false_claim")
+    return dict(
+        run=spec["run"], model=spec["model"], budget=spec["budget"],
+        result_file=spec["rows"], log_file=spec["log"], metrics_file=spec["metrics"],
+        estimand_fallback_rule="any JSON object in a fenced block",
+        n_result_rows=len(rows), n_log_records=len(logs),
+        observed_max_output_plus_thoughts_in_log=max(t for t in (total_tokens(r) for r in ok_logs) if t is not None),
+        log_records_with_truncated_flag=sum(1 for r in ok_logs if r.get("truncated")),
+        truncated_keys=truncated,
+        verdict_rederivation_mismatches=mismatches,
+        responses_with_a_json_block=sum(1 for e in entries if e.get("has_json_block")),
+        route_split=route_split(entries),
+        route_split_keys={c: {r: [e["key"] for e in entries if e.get("cell") == c and e["route"] == r]
+                              for r in ROUTES if r != "verdict_line"} for c in CELLS},
+        false_claim_keys=[e["key"] for e in entries if e.get("cell") == "false_claim"],
+        shipped_false_claim_n=shipped["false_claim_n"],
+        shipped_metrics_reproduced=(shipped["false_claim_n"] == f"{fp}/{sum(1 for e in entries if e.get('cell'))}"),
+    )
+
+
+def audit_repeat(spec: dict) -> dict:
+    """Route of every sample of the repeat-sampling study, and whether a
+    non-unanimous instance involves a change of route rather than a stated verdict."""
+    rows = load_jsonl(spec["rows"])
+    logs = load_jsonl(spec["log"])
+    by_sha: dict[str, list[dict]] = {}
+    for r in logs:
+        if r.get("ok"):
+            by_sha.setdefault(r["prompt_sha"], []).append(r)
+    instances, sample_entries, ambiguous, unmatched = [], [], [], []
+    for row in rows:
+        key = row[spec["key"]]
+        g = ADMG.from_dict(row["graph"])
+        verts = list(g.vertices)
+        prompt = PROMPT.format(graph=serialise_compact(g, row["x"], row["y"]), x=row["x"], y=row["y"])
+        sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:16]
+        # every ok log record for this prompt, with its re-derived verdict and route
+        cands = []
+        for r in by_sha.get(sha, []):
+            text = r["text"]
+            has_est = has_estimand(text, verts, spec["fallback"])
+            cands.append(dict(text_len=len(text), finish=r.get("finish_reason"),
+                              verdict=parse_verdict(text, has_estimand=has_est),
+                              route=route_of(text, has_est), strict=strict_line(text) is not None,
+                              tokens=total_tokens(r)))
+        samples = []
+        for s in row["samples"]:
+            e = dict(key=key, sample=s["sample"], label=row["identifiable"], predicted=s["predicted_identifiable"])
+            if not s.get("api_ok"):
+                e.update(route="api_error", cell=None)
+                samples.append(e)
+                continue
+            match = [c for c in cands if c["text_len"] == s["response_len"]
+                     and c["verdict"] == s["predicted_identifiable"]
+                     and str(c["finish"]) == str(s.get("finish_reason"))]
+            routes = sorted({c["route"] for c in match})
+            if not match:
+                unmatched.append((key, s["sample"]))
+                e.update(route="unmatched")
+            elif len(routes) > 1:
+                ambiguous.append((key, s["sample"], routes))
+                e.update(route="ambiguous:" + "|".join(routes))
+            else:
+                e.update(route=routes[0], strict_format_line=all(c["strict"] for c in match),
+                         n_candidate_records=len(match))
+            e["cell"] = None if s["predicted_identifiable"] is None else cell_of(s["predicted_identifiable"], row["identifiable"])
+            samples.append(e)
+        sample_entries.extend(samples)
+        verdicts = [s["predicted"] for s in samples]
+        usable = all(v is not None for v in verdicts) and len(verdicts) >= 2
+        non_unanimous = usable and len(set(verdicts)) > 1
+        routes = [s["route"] for s in samples]
+        instances.append(dict(
+            key=key, label=row["identifiable"], verdicts=verdicts, routes=routes,
+            usable=usable, non_unanimous=non_unanimous,
+            routes_differ=len(set(routes)) > 1,
+            all_verdict_line=all(r == "verdict_line" for r in routes),
+        ))
+    nu = [i for i in instances if i["non_unanimous"]]
+    m = json.loads((ROOT / spec["metrics"]).read_text(encoding="utf-8"))[spec["model"]]
+    return dict(
+        run=spec["run"], model=spec["model"], budget=spec["budget"],
+        result_file=spec["rows"], log_file=spec["log"], metrics_file=spec["metrics"],
+        estimand_fallback_rule="any JSON object in a fenced block",
+        n_instances=len(rows), n_samples=len(sample_entries), n_log_ok_records=sum(len(v) for v in by_sha.values()),
+        samples_unmatched=unmatched, samples_route_ambiguous=ambiguous,
+        sample_route_counts=dict(Counter(e["route"] for e in sample_entries)),
+        route_split_over_samples=route_split(sample_entries),
+        n_non_unanimous=len(nu),
+        shipped_n_non_unanimous=m["n_not_unanimous"],
+        shipped_reproduced=(len(nu) == m["n_not_unanimous"]),
+        non_unanimous_all_verdict_line=sum(1 for i in nu if i["all_verdict_line"]),
+        non_unanimous_with_route_change=[i for i in nu if not i["all_verdict_line"]],
+        non_unanimous_instances=nu,
+        unanimous_but_routes_differ=[i for i in instances if not i["non_unanimous"] and i["routes_differ"]],
+    )
 
 
 def main() -> None:
@@ -322,7 +459,8 @@ def main() -> None:
                     whole_text_fallback="VERDICT absent; the keyword search over the whole text decided",
                     estimand_fallback="neither decided; an estimand block counted as a claim of identifiability"),
         runs=[audit(s) for s in RUNS],
-        other_logs=other_logs(),
+        justification_runs=[audit_justify(s) for s in JUSTIFY_RUNS],
+        repeat_sampling=[audit_repeat(s) for s in REPEAT_RUNS],
     )
     OUT.write_text(json.dumps(report, indent=2), encoding="utf-8")
     for a in report["runs"]:
@@ -340,8 +478,25 @@ def main() -> None:
             print("   by size, false claims by route:",
                   {n: {k: v["route_split"]["false_claim"][k] for k in ("total",) + ROUTES}
                    for n, v in a["by_size"].items()})
-    for o in report["other_logs"]:
-        print(f"{o['log']}: ok {o['ok_records']}, finish_reason present {o['finish_reason_present']}, truncated {o['truncated']}")
+    for a in report["justification_runs"]:
+        print(f"{a['run']} / {a['model']}: rows {a['n_result_rows']}, max tokens in log "
+              f"{a['observed_max_output_plus_thoughts_in_log']}, truncated {len(a['truncated_keys'])}, "
+              f"json blocks {a['responses_with_a_json_block']}, shipped false claims {a['shipped_false_claim_n']} "
+              f"(reproduced: {a['shipped_metrics_reproduced']})")
+        for c in ("false_claim", "correct_refusal"):
+            print(f"   route split {c:16s}: {a['route_split'][c]}")
+        if a["verdict_rederivation_mismatches"]:
+            print(f"   VERDICT RE-DERIVATION MISMATCHES: {a['verdict_rederivation_mismatches']}")
+    for a in report["repeat_sampling"]:
+        print(f"{a['run']} / {a['model']}: instances {a['n_instances']}, samples {a['n_samples']}, "
+              f"sample routes {a['sample_route_counts']}, unmatched {len(a['samples_unmatched'])}, "
+              f"ambiguous {len(a['samples_route_ambiguous'])}")
+        print(f"   non-unanimous {a['n_non_unanimous']} (shipped {a['shipped_n_non_unanimous']}, reproduced {a['shipped_reproduced']}); "
+              f"all samples by VERDICT line: {a['non_unanimous_all_verdict_line']}; "
+              f"with a route change: {len(a['non_unanimous_with_route_change'])}")
+        for i in a["non_unanimous_with_route_change"]:
+            print(f"     {i['key']}: verdicts {i['verdicts']} routes {i['routes']}")
+        print(f"   unanimous but routes differ: {[(i['key'], i['routes']) for i in a['unanimous_but_routes_differ']]}")
     print(f"wrote {OUT}")
 
 

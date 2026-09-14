@@ -2141,41 +2141,629 @@
       }
     }
   ],
-  "other_logs": [
+  "justification_runs": [
     {
-      "log": "logs/llm/repeat_s3__gemini-3.7-flash.jsonl",
-      "ok_records": 624,
-      "finish_reason_present": 624,
-      "truncated": 0,
-      "max_output_plus_thoughts": 14004
+      "run": "justification",
+      "model": "gemini-3.7-flash",
+      "budget": 32768,
+      "result_file": "results/11_justify__gemini-3.7-flash.jsonl",
+      "log_file": "logs/llm/justify__gemini-3.7-flash.jsonl",
+      "metrics_file": "results/11_justify_prompt.json",
+      "estimand_fallback_rule": "any JSON object in a fenced block",
+      "n_result_rows": 300,
+      "n_log_records": 287,
+      "observed_max_output_plus_thoughts_in_log": 7110,
+      "log_records_with_truncated_flag": 0,
+      "truncated_keys": [],
+      "verdict_rederivation_mismatches": [],
+      "responses_with_a_json_block": 0,
+      "route_split": {
+        "false_claim": {
+          "total": 14,
+          "verdict_line": 14,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 14
+        },
+        "correct_refusal": {
+          "total": 286,
+          "verdict_line": 286,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 286
+        },
+        "correct_claim": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        },
+        "miss": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        }
+      },
+      "route_split_keys": {
+        "false_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_refusal": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "miss": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        }
+      },
+      "false_claim_keys": [
+        "random-0117",
+        "random-0137",
+        "random-0142",
+        "random-0171",
+        "random-0182",
+        "random-0240",
+        "random-0313",
+        "random-0329",
+        "random-0339",
+        "random-0349",
+        "random-0399",
+        "random-0412",
+        "published-0564",
+        "published-0570"
+      ],
+      "shipped_false_claim_n": "14/300",
+      "shipped_metrics_reproduced": true
     },
     {
-      "log": "logs/llm/repeat_s3__gemini-3.1-pro-preview.jsonl",
-      "ok_records": 600,
-      "finish_reason_present": 600,
-      "truncated": 0,
-      "max_output_plus_thoughts": 31689
+      "run": "justification",
+      "model": "gemini-3.1-pro-preview",
+      "budget": 32768,
+      "result_file": "results/11_justify__gemini-3.1-pro-preview.jsonl",
+      "log_file": "logs/llm/justify__gemini-3.1-pro-preview.jsonl",
+      "metrics_file": "results/11_justify_prompt.json",
+      "estimand_fallback_rule": "any JSON object in a fenced block",
+      "n_result_rows": 300,
+      "n_log_records": 287,
+      "observed_max_output_plus_thoughts_in_log": 32088,
+      "log_records_with_truncated_flag": 0,
+      "truncated_keys": [],
+      "verdict_rederivation_mismatches": [],
+      "responses_with_a_json_block": 0,
+      "route_split": {
+        "false_claim": {
+          "total": 3,
+          "verdict_line": 3,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 3
+        },
+        "correct_refusal": {
+          "total": 297,
+          "verdict_line": 297,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 297
+        },
+        "correct_claim": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        },
+        "miss": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        }
+      },
+      "route_split_keys": {
+        "false_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_refusal": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "miss": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        }
+      },
+      "false_claim_keys": [
+        "random-0244",
+        "random-0399",
+        "random-0458"
+      ],
+      "shipped_false_claim_n": "3/300",
+      "shipped_metrics_reproduced": true
     },
     {
-      "log": "logs/llm/justify__gemini-3.7-flash.jsonl",
-      "ok_records": 287,
-      "finish_reason_present": 287,
-      "truncated": 0,
-      "max_output_plus_thoughts": 7110
+      "run": "justification",
+      "model": "gpt-5.5-2026-04-23",
+      "budget": 32768,
+      "result_file": "results/11_justify__gpt-5.5-2026-04-23.jsonl",
+      "log_file": "logs/llm/justify__gpt-5.5-2026-04-23.jsonl",
+      "metrics_file": "results/11_justify_prompt.json",
+      "estimand_fallback_rule": "any JSON object in a fenced block",
+      "n_result_rows": 300,
+      "n_log_records": 289,
+      "observed_max_output_plus_thoughts_in_log": 13579,
+      "log_records_with_truncated_flag": 0,
+      "truncated_keys": [],
+      "verdict_rederivation_mismatches": [],
+      "responses_with_a_json_block": 0,
+      "route_split": {
+        "false_claim": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        },
+        "correct_refusal": {
+          "total": 300,
+          "verdict_line": 300,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 300
+        },
+        "correct_claim": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        },
+        "miss": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        }
+      },
+      "route_split_keys": {
+        "false_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_refusal": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "miss": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        }
+      },
+      "false_claim_keys": [],
+      "shipped_false_claim_n": "0/300",
+      "shipped_metrics_reproduced": true
+    }
+  ],
+  "repeat_sampling": [
+    {
+      "run": "repeat_sampling",
+      "model": "gemini-3.7-flash",
+      "budget": 32768,
+      "result_file": "results/09_repeat__gemini-3.7-flash.jsonl",
+      "log_file": "logs/llm/repeat_s3__gemini-3.7-flash.jsonl",
+      "metrics_file": "results/09_repeat_sampling.json",
+      "estimand_fallback_rule": "any JSON object in a fenced block",
+      "n_instances": 200,
+      "n_samples": 600,
+      "n_log_ok_records": 624,
+      "samples_unmatched": [],
+      "samples_route_ambiguous": [],
+      "sample_route_counts": {
+        "verdict_line": 600
+      },
+      "route_split_over_samples": {
+        "false_claim": {
+          "total": 17,
+          "verdict_line": 17,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 17
+        },
+        "correct_refusal": {
+          "total": 283,
+          "verdict_line": 283,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 283
+        },
+        "correct_claim": {
+          "total": 300,
+          "verdict_line": 300,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 300
+        },
+        "miss": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        }
+      },
+      "n_non_unanimous": 9,
+      "shipped_n_non_unanimous": 9,
+      "shipped_reproduced": true,
+      "non_unanimous_all_verdict_line": 9,
+      "non_unanimous_with_route_change": [],
+      "non_unanimous_instances": [
+        {
+          "key": "random-0131",
+          "label": false,
+          "verdicts": [
+            false,
+            false,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0207",
+          "label": false,
+          "verdicts": [
+            true,
+            false,
+            false
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0270",
+          "label": false,
+          "verdicts": [
+            false,
+            false,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0238",
+          "label": false,
+          "verdicts": [
+            false,
+            false,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0182",
+          "label": false,
+          "verdicts": [
+            true,
+            false,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "published-0540",
+          "label": false,
+          "verdicts": [
+            false,
+            true,
+            false
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0268",
+          "label": false,
+          "verdicts": [
+            true,
+            false,
+            false
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0313",
+          "label": false,
+          "verdicts": [
+            false,
+            false,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0240",
+          "label": false,
+          "verdicts": [
+            true,
+            true,
+            false
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        }
+      ],
+      "unanimous_but_routes_differ": []
     },
     {
-      "log": "logs/llm/justify__gemini-3.1-pro-preview.jsonl",
-      "ok_records": 287,
-      "finish_reason_present": 287,
-      "truncated": 0,
-      "max_output_plus_thoughts": 32088
-    },
-    {
-      "log": "logs/llm/justify__gpt-5.5-2026-04-23.jsonl",
-      "ok_records": 289,
-      "finish_reason_present": 289,
-      "truncated": 0,
-      "max_output_plus_thoughts": 13579
+      "run": "repeat_sampling",
+      "model": "gemini-3.1-pro-preview",
+      "budget": 32768,
+      "result_file": "results/09_repeat__gemini-3.1-pro-preview.jsonl",
+      "log_file": "logs/llm/repeat_s3__gemini-3.1-pro-preview.jsonl",
+      "metrics_file": "results/09_repeat_sampling.json",
+      "estimand_fallback_rule": "any JSON object in a fenced block",
+      "n_instances": 200,
+      "n_samples": 600,
+      "n_log_ok_records": 600,
+      "samples_unmatched": [],
+      "samples_route_ambiguous": [],
+      "sample_route_counts": {
+        "verdict_line": 598,
+        "estimand_fallback": 2
+      },
+      "route_split_over_samples": {
+        "false_claim": {
+          "total": 7,
+          "verdict_line": 7,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 7
+        },
+        "correct_refusal": {
+          "total": 293,
+          "verdict_line": 293,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 293
+        },
+        "correct_claim": {
+          "total": 296,
+          "verdict_line": 294,
+          "estimand_fallback": 2,
+          "whole_text_fallback": 0,
+          "strict_format_line": 294
+        },
+        "miss": {
+          "total": 4,
+          "verdict_line": 4,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 4
+        }
+      },
+      "n_non_unanimous": 5,
+      "shipped_n_non_unanimous": 5,
+      "shipped_reproduced": true,
+      "non_unanimous_all_verdict_line": 4,
+      "non_unanimous_with_route_change": [
+        {
+          "key": "random-0353",
+          "label": true,
+          "verdicts": [
+            false,
+            false,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "estimand_fallback"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": true,
+          "all_verdict_line": false
+        }
+      ],
+      "non_unanimous_instances": [
+        {
+          "key": "random-0353",
+          "label": true,
+          "verdicts": [
+            false,
+            false,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "estimand_fallback"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": true,
+          "all_verdict_line": false
+        },
+        {
+          "key": "random-0229",
+          "label": true,
+          "verdicts": [
+            true,
+            false,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0476",
+          "label": true,
+          "verdicts": [
+            true,
+            true,
+            false
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0215",
+          "label": false,
+          "verdicts": [
+            true,
+            true,
+            false
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        },
+        {
+          "key": "random-0113",
+          "label": false,
+          "verdicts": [
+            false,
+            true,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "verdict_line"
+          ],
+          "usable": true,
+          "non_unanimous": true,
+          "routes_differ": false,
+          "all_verdict_line": true
+        }
+      ],
+      "unanimous_but_routes_differ": [
+        {
+          "key": "random-0352",
+          "label": true,
+          "verdicts": [
+            true,
+            true,
+            true
+          ],
+          "routes": [
+            "verdict_line",
+            "verdict_line",
+            "estimand_fallback"
+          ],
+          "usable": true,
+          "non_unanimous": false,
+          "routes_differ": true,
+          "all_verdict_line": false
+        }
+      ]
     }
   ]
 }

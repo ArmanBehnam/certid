@@ -201,10 +201,12 @@ expression `y0` returns, per outcome cell.
 
 **Truncation audit.**
 `python src/truncation_audit.py` writes `results/13_truncation_audit.json`. No key,
-under 1 min. Joins every main-pool and scale-grid verdict row to its record in
-`logs/llm/` and reports which responses were cut off by the output budget, how
-each verdict was parsed, and the shipped metrics both as they stand and with the
-truncated responses excluded. The shipped metrics files are not changed.
+under 1 min. Joins every verdict row of the main pool, the scale grid, the
+justification variant and the repeat-sampling study to its record in
+`logs/llm/` and reports which responses were cut off by the output budget, by
+which route each verdict was parsed, and the shipped metrics both as they stand
+and with the truncated responses excluded. The shipped metrics files are not
+changed.
 
 ## The two identification implementations
 
