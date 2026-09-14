@@ -1,0 +1,1007 @@
+{
+  "purpose": "which verdict responses were cut off by the output budget, derived from the verbatim call logs; shipped metrics reproduced as they stand and recomputed with truncated responses excluded",
+  "cap_slack": 8,
+  "runs": [
+    {
+      "run": "main_pool",
+      "model": "gemini-3.7-flash",
+      "budget": 16384,
+      "cap_threshold": 16376,
+      "result_file": "results/06_idbench__gemini-3.7-flash__named.jsonl",
+      "log_file": "logs/llm/idbench_named__gemini-3.7-flash.jsonl",
+      "metrics_file": "results/06_idbench_metrics__gemini-3.7-flash__named.json",
+      "n_result_rows": 600,
+      "n_log_records": 891,
+      "observed_max_output_plus_thoughts_in_log": 15089,
+      "log_records_with_truncated_flag": 0,
+      "rows_with_finish_reason_field": 0,
+      "verdict_rederivation_mismatches": [],
+      "counts": {
+        "ok": 600
+      },
+      "truncated_by_outcome": {},
+      "truncated_keys": [],
+      "format_failure_keys": [],
+      "api_error_keys": [],
+      "whole_text_fallback_keys": [],
+      "estimand_fallback_keys": [],
+      "metrics_as_shipped": {
+        "n_scored": 600,
+        "tp": 299,
+        "tn": 291,
+        "fp": 9,
+        "fn": 1,
+        "accuracy": 0.9833,
+        "false_claim_rate": 0.03,
+        "false_claim_n": "9/300",
+        "miss_rate": 0.0033
+      },
+      "metrics_truncated_excluded": {
+        "n_scored": 600,
+        "tp": 299,
+        "tn": 291,
+        "fp": 9,
+        "fn": 1,
+        "accuracy": 0.9833,
+        "false_claim_rate": 0.03,
+        "false_claim_n": "9/300",
+        "miss_rate": 0.0033
+      },
+      "rows_not_ok": [],
+      "shipped_metrics_reproduced": {
+        "accuracy": [
+          0.9833,
+          0.9833
+        ],
+        "false_claim_rate": [
+          0.03,
+          0.03
+        ],
+        "equal": true
+      }
+    },
+    {
+      "run": "main_pool",
+      "model": "gemini-3.1-pro-preview",
+      "budget": 16384,
+      "cap_threshold": 16376,
+      "result_file": "results/06_idbench__gemini-3.1-pro-preview__named.jsonl",
+      "log_file": "logs/llm/idbench_named__gemini-3.1-pro-preview.jsonl",
+      "metrics_file": "results/06_idbench_metrics__gemini-3.1-pro-preview__named.json",
+      "n_result_rows": 600,
+      "n_log_records": 610,
+      "observed_max_output_plus_thoughts_in_log": 16380,
+      "log_records_with_truncated_flag": 0,
+      "rows_with_finish_reason_field": 0,
+      "verdict_rederivation_mismatches": [],
+      "counts": {
+        "ok": 583,
+        "truncated": 13,
+        "format_failure": 1,
+        "api_error": 3
+      },
+      "truncated_by_outcome": {
+        "whole_text_fallback/false_claim": 2,
+        "whole_text_fallback/correct": 3,
+        "none/unparseable": 7,
+        "estimand_fallback/correct": 1
+      },
+      "truncated_keys": [
+        "random-0064",
+        "random-0113",
+        "random-0137",
+        "random-0143",
+        "random-0151",
+        "random-0207",
+        "random-0255",
+        "random-0260",
+        "random-0275",
+        "random-0412",
+        "random-0446",
+        "random-0447",
+        "published-0538"
+      ],
+      "format_failure_keys": [
+        "random-0076"
+      ],
+      "api_error_keys": [
+        "random-0172",
+        "random-0302",
+        "random-0353"
+      ],
+      "whole_text_fallback_keys": [
+        "random-0064",
+        "random-0113",
+        "random-0137",
+        "random-0275",
+        "random-0446"
+      ],
+      "estimand_fallback_keys": [
+        "random-0101",
+        "random-0142",
+        "random-0231",
+        "random-0285",
+        "random-0324",
+        "random-0382",
+        "random-0393",
+        "random-0429",
+        "random-0431",
+        "random-0434",
+        "random-0464",
+        "published-0530",
+        "published-0538"
+      ],
+      "metrics_as_shipped": {
+        "n_scored": 589,
+        "tp": 293,
+        "tn": 283,
+        "fp": 8,
+        "fn": 5,
+        "accuracy": 0.9779,
+        "false_claim_rate": 0.0275,
+        "false_claim_n": "8/291",
+        "miss_rate": 0.0168
+      },
+      "metrics_truncated_excluded": {
+        "n_scored": 583,
+        "tp": 291,
+        "tn": 281,
+        "fp": 6,
+        "fn": 5,
+        "accuracy": 0.9811,
+        "false_claim_rate": 0.0209,
+        "false_claim_n": "6/287",
+        "miss_rate": 0.0169
+      },
+      "rows_not_ok": [
+        {
+          "key": "random-0064",
+          "n_vertices": 5,
+          "label": false,
+          "prompt_sha": "d53cd61e7a650cde",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "whole_text_fallback",
+          "predicted": true,
+          "counted_as": "false_claim",
+          "response_chars": 1705,
+          "category": "truncated",
+          "response_tail": "\n- V3 <-> V4 (unblockable, no intermediate nodes)\nWait! V3 <"
+        },
+        {
+          "key": "random-0076",
+          "n_vertices": 5,
+          "label": false,
+          "prompt_sha": "c45d0ee00b639860",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 15799,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 190,
+          "category": "format_failure",
+          "response_tail": "\"Z\"]},\n     {\"type\": \"p\", \"vars\": [\"Z\"], \"given\": []}]}}\n```"
+        },
+        {
+          "key": "random-0113",
+          "n_vertices": 7,
+          "label": false,
+          "prompt_sha": "a52052df910a7f13",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "whole_text_fallback",
+          "predicted": false,
+          "counted_as": "correct",
+          "response_chars": 1578,
+          "category": "truncated",
+          "response_tail": "directed path between $X$ and its children.\nBut we only need"
+        },
+        {
+          "key": "random-0137",
+          "n_vertices": 7,
+          "label": false,
+          "prompt_sha": "eaceb77694963215",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "whole_text_fallback",
+          "predicted": false,
+          "counted_as": "correct",
+          "response_chars": 1908,
+          "category": "truncated",
+          "response_tail": "use the ID algorithm trace again.\n$Y = \\{Y\\}$, $X = \\{X\\}$.\n"
+        },
+        {
+          "key": "random-0143",
+          "n_vertices": 7,
+          "label": false,
+          "prompt_sha": "b6f7957df0c4dfee",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 1646,
+          "category": "truncated",
+          "response_tail": "s a directed edge, then V2 is an ancestor of V6.\nIf V6 \\in F"
+        },
+        {
+          "key": "random-0151",
+          "n_vertices": 7,
+          "label": false,
+          "prompt_sha": "13ef1ca7c5e5c4b3",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 1733,
+          "category": "truncated",
+          "response_tail": "m_Z ID(Y, \\{X, Z\\}, P, G) \\times ID(Z, \\{X, Y\\}, P, G)$.\nLet"
+        },
+        {
+          "key": "random-0172",
+          "n_vertices": 7,
+          "label": false,
+          "prompt_sha": "3e3ecf4858aa99ac",
+          "category": "api_error",
+          "api_error": "RemoteProtocolError: Server disconnected without sending a response.",
+          "counted_as": "api_error"
+        },
+        {
+          "key": "random-0207",
+          "n_vertices": 9,
+          "label": false,
+          "prompt_sha": "cd18c54256c19528",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 1312,
+          "category": "truncated",
+          "response_tail": ").\nLine 1: X is empty, return the distribution, which is Q[{"
+        },
+        {
+          "key": "random-0255",
+          "n_vertices": 9,
+          "label": false,
+          "prompt_sha": "bced0d5d50a8309e",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 1785,
+          "category": "truncated",
+          "response_tail": " an ancestor of $V_5$, and $V_5 \\in G \\setminus X$, so $V_4$"
+        },
+        {
+          "key": "random-0260",
+          "n_vertices": 9,
+          "label": true,
+          "prompt_sha": "3ee7318d091e0ebd",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 1698,
+          "category": "truncated",
+          "response_tail": "X) \\setminus An(Y)_{G_{\\overline{X}}}$. If $W \\neq \\emptyset"
+        },
+        {
+          "key": "random-0275",
+          "n_vertices": 9,
+          "label": false,
+          "prompt_sha": "c5593ae8fda6a711",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "whole_text_fallback",
+          "predicted": true,
+          "counted_as": "false_claim",
+          "response_chars": 2393,
+          "category": "truncated",
+          "response_tail": " \\)).\n   \n   Therefore, \\( F \\) is also a C-forest for \\( V_"
+        },
+        {
+          "key": "random-0302",
+          "n_vertices": 11,
+          "label": false,
+          "prompt_sha": "c4b831bc77f26acf",
+          "category": "api_error",
+          "api_error": "RemoteProtocolError: Server disconnected without sending a response.",
+          "counted_as": "api_error"
+        },
+        {
+          "key": "random-0353",
+          "n_vertices": 11,
+          "label": true,
+          "prompt_sha": "054306cff3713968",
+          "category": "api_error",
+          "api_error": "RemoteProtocolError: Server disconnected without sending a response.",
+          "counted_as": "api_error"
+        },
+        {
+          "key": "random-0412",
+          "n_vertices": 13,
+          "label": false,
+          "prompt_sha": "5b3a3578718fa085",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 1540,
+          "category": "truncated",
+          "response_tail": "nts).\nPaths starting with bidirected edge from V3:\n1. V3 <->"
+        },
+        {
+          "key": "random-0446",
+          "n_vertices": 13,
+          "label": true,
+          "prompt_sha": "77eee2e0e9bc1deb",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "whole_text_fallback",
+          "predicted": true,
+          "counted_as": "correct",
+          "response_chars": 2335,
+          "category": "truncated",
+          "response_tail": "any variables, all of these colliders block their respective"
+        },
+        {
+          "key": "random-0447",
+          "n_vertices": 13,
+          "label": false,
+          "prompt_sha": "cbfd3a0fa8e3b145",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 1648,
+          "category": "truncated",
+          "response_tail": "in $G_{F'}$.\nIf V4 is an ancestor of V11 in $G_{F'}$, then $"
+        },
+        {
+          "key": "published-0538",
+          "n_vertices": 5,
+          "label": true,
+          "prompt_sha": "82ef985bd98cc248",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 16380,
+          "finish_reason_in_log": null,
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "estimand_fallback",
+          "predicted": true,
+          "counted_as": "correct",
+          "response_chars": 2110,
+          "category": "truncated",
+          "response_tail": " ]}\n        }\n      ]}\n    }\n  ]}\n}\n```\nWait, can I pull the"
+        }
+      ],
+      "shipped_metrics_reproduced": {
+        "accuracy": [
+          0.9779,
+          0.9779
+        ],
+        "false_claim_rate": [
+          0.0275,
+          0.0275
+        ],
+        "equal": true
+      }
+    },
+    {
+      "run": "scale_grid",
+      "model": "gemini-3.7-flash",
+      "budget": 32768,
+      "cap_threshold": 32760,
+      "result_file": "results/08_scale__gemini-3.7-flash__verdict__t32768.jsonl",
+      "log_file": "logs/llm/scale_verdict_t32768__gemini-3.7-flash.jsonl",
+      "metrics_file": "results/08_scale_metrics__gemini-3.7-flash__verdict__t32768.json",
+      "n_result_rows": 600,
+      "n_log_records": 600,
+      "observed_max_output_plus_thoughts_in_log": 13973,
+      "log_records_with_truncated_flag": 0,
+      "rows_with_finish_reason_field": 600,
+      "verdict_rederivation_mismatches": [],
+      "counts": {
+        "ok": 600
+      },
+      "truncated_by_outcome": {},
+      "truncated_keys": [],
+      "format_failure_keys": [],
+      "api_error_keys": [],
+      "whole_text_fallback_keys": [],
+      "estimand_fallback_keys": [],
+      "metrics_as_shipped": {
+        "n_scored": 600,
+        "tp": 290,
+        "tn": 249,
+        "fp": 51,
+        "fn": 10,
+        "accuracy": 0.8983,
+        "false_claim_rate": 0.17,
+        "false_claim_n": "51/300",
+        "miss_rate": 0.0333
+      },
+      "metrics_truncated_excluded": {
+        "n_scored": 600,
+        "tp": 290,
+        "tn": 249,
+        "fp": 51,
+        "fn": 10,
+        "accuracy": 0.8983,
+        "false_claim_rate": 0.17,
+        "false_claim_n": "51/300",
+        "miss_rate": 0.0333
+      },
+      "rows_not_ok": [],
+      "by_size": {
+        "10": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 44,
+            "fp": 6,
+            "fn": 0,
+            "accuracy": 0.94,
+            "false_claim_rate": 0.12,
+            "false_claim_n": "6/50",
+            "miss_rate": 0.0
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 44,
+            "fp": 6,
+            "fn": 0,
+            "accuracy": 0.94,
+            "false_claim_rate": 0.12,
+            "false_claim_n": "6/50",
+            "miss_rate": 0.0
+          }
+        },
+        "15": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 49,
+            "tn": 47,
+            "fp": 3,
+            "fn": 1,
+            "accuracy": 0.96,
+            "false_claim_rate": 0.06,
+            "false_claim_n": "3/50",
+            "miss_rate": 0.02
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 49,
+            "tn": 47,
+            "fp": 3,
+            "fn": 1,
+            "accuracy": 0.96,
+            "false_claim_rate": 0.06,
+            "false_claim_n": "3/50",
+            "miss_rate": 0.02
+          }
+        },
+        "20": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 49,
+            "tn": 40,
+            "fp": 10,
+            "fn": 1,
+            "accuracy": 0.89,
+            "false_claim_rate": 0.2,
+            "false_claim_n": "10/50",
+            "miss_rate": 0.02
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 49,
+            "tn": 40,
+            "fp": 10,
+            "fn": 1,
+            "accuracy": 0.89,
+            "false_claim_rate": 0.2,
+            "false_claim_n": "10/50",
+            "miss_rate": 0.02
+          }
+        },
+        "30": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 48,
+            "tn": 36,
+            "fp": 14,
+            "fn": 2,
+            "accuracy": 0.84,
+            "false_claim_rate": 0.28,
+            "false_claim_n": "14/50",
+            "miss_rate": 0.04
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 48,
+            "tn": 36,
+            "fp": 14,
+            "fn": 2,
+            "accuracy": 0.84,
+            "false_claim_rate": 0.28,
+            "false_claim_n": "14/50",
+            "miss_rate": 0.04
+          }
+        },
+        "40": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 42,
+            "fp": 8,
+            "fn": 0,
+            "accuracy": 0.92,
+            "false_claim_rate": 0.16,
+            "false_claim_n": "8/50",
+            "miss_rate": 0.0
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 42,
+            "fp": 8,
+            "fn": 0,
+            "accuracy": 0.92,
+            "false_claim_rate": 0.16,
+            "false_claim_n": "8/50",
+            "miss_rate": 0.0
+          }
+        },
+        "50": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 44,
+            "tn": 40,
+            "fp": 10,
+            "fn": 6,
+            "accuracy": 0.84,
+            "false_claim_rate": 0.2,
+            "false_claim_n": "10/50",
+            "miss_rate": 0.12
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 44,
+            "tn": 40,
+            "fp": 10,
+            "fn": 6,
+            "accuracy": 0.84,
+            "false_claim_rate": 0.2,
+            "false_claim_n": "10/50",
+            "miss_rate": 0.12
+          }
+        }
+      },
+      "shipped_metrics_reproduced": {
+        "accuracy": [
+          0.8983,
+          0.8983
+        ],
+        "false_claim_rate": [
+          0.17,
+          0.17
+        ],
+        "equal": true
+      }
+    },
+    {
+      "run": "scale_grid",
+      "model": "gemini-3.1-pro-preview",
+      "budget": 32768,
+      "cap_threshold": 32760,
+      "result_file": "results/08_scale__gemini-3.1-pro-preview__verdict__t32768.jsonl",
+      "log_file": "logs/llm/scale_verdict_t32768__gemini-3.1-pro-preview.jsonl",
+      "metrics_file": "results/08_scale_metrics__gemini-3.1-pro-preview__verdict__t32768.json",
+      "n_result_rows": 600,
+      "n_log_records": 600,
+      "observed_max_output_plus_thoughts_in_log": 34210,
+      "log_records_with_truncated_flag": 3,
+      "rows_with_finish_reason_field": 1,
+      "verdict_rederivation_mismatches": [],
+      "counts": {
+        "ok": 597,
+        "truncated": 3
+      },
+      "truncated_by_outcome": {
+        "none/unparseable": 2,
+        "verdict_line/false_claim": 1
+      },
+      "truncated_keys": [
+        479,
+        576,
+        592
+      ],
+      "format_failure_keys": [],
+      "api_error_keys": [],
+      "whole_text_fallback_keys": [],
+      "estimand_fallback_keys": [
+        17,
+        115,
+        142,
+        280,
+        467,
+        471,
+        476,
+        481,
+        551
+      ],
+      "metrics_as_shipped": {
+        "n_scored": 598,
+        "tp": 287,
+        "tn": 276,
+        "fp": 22,
+        "fn": 13,
+        "accuracy": 0.9415,
+        "false_claim_rate": 0.0738,
+        "false_claim_n": "22/298",
+        "miss_rate": 0.0433
+      },
+      "metrics_truncated_excluded": {
+        "n_scored": 597,
+        "tp": 287,
+        "tn": 276,
+        "fp": 21,
+        "fn": 13,
+        "accuracy": 0.943,
+        "false_claim_rate": 0.0707,
+        "false_claim_n": "21/297",
+        "miss_rate": 0.0433
+      },
+      "rows_not_ok": [
+        {
+          "key": 479,
+          "n_vertices": 40,
+          "label": false,
+          "prompt_sha": "57f510ac904f4c81",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 32764,
+          "finish_reason_in_log": [
+            "MAX_TOKENS"
+          ],
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 3321,
+          "category": "truncated",
+          "response_tail": "         \"V30\",\n          \"V35\",\n          \"V37\",\n          "
+        },
+        {
+          "key": 576,
+          "n_vertices": 50,
+          "label": false,
+          "prompt_sha": "99ec8c17804faa34",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 34210,
+          "finish_reason_in_log": [
+            "MAX_TOKENS"
+          ],
+          "finish_reason_in_row": null,
+          "verdict_line_present": true,
+          "verdict_source": "verdict_line",
+          "predicted": true,
+          "counted_as": "false_claim",
+          "response_chars": 1675,
+          "category": "truncated",
+          "response_tail": " \"V5\"\n        ],\n        \"given\": []\n      }\n    ]\n  }\n}\n```"
+        },
+        {
+          "key": 592,
+          "n_vertices": 50,
+          "label": false,
+          "prompt_sha": "dbbedf9746ff8d64",
+          "n_matching_log_records": 1,
+          "output_plus_thoughts": 32764,
+          "finish_reason_in_log": [
+            "MAX_TOKENS"
+          ],
+          "finish_reason_in_row": null,
+          "verdict_line_present": false,
+          "verdict_source": "none",
+          "predicted": null,
+          "counted_as": "unparseable",
+          "response_chars": 2039,
+          "category": "truncated",
+          "response_tail": "34, V40, V6 | V0, V43)?\nP(V29, V34, V40, V6 | V0, V43) = P(V"
+        }
+      ],
+      "by_size": {
+        "10": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 47,
+            "tn": 49,
+            "fp": 1,
+            "fn": 3,
+            "accuracy": 0.96,
+            "false_claim_rate": 0.02,
+            "false_claim_n": "1/50",
+            "miss_rate": 0.06
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 47,
+            "tn": 49,
+            "fp": 1,
+            "fn": 3,
+            "accuracy": 0.96,
+            "false_claim_rate": 0.02,
+            "false_claim_n": "1/50",
+            "miss_rate": 0.06
+          }
+        },
+        "15": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 48,
+            "tn": 48,
+            "fp": 2,
+            "fn": 2,
+            "accuracy": 0.96,
+            "false_claim_rate": 0.04,
+            "false_claim_n": "2/50",
+            "miss_rate": 0.04
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 48,
+            "tn": 48,
+            "fp": 2,
+            "fn": 2,
+            "accuracy": 0.96,
+            "false_claim_rate": 0.04,
+            "false_claim_n": "2/50",
+            "miss_rate": 0.04
+          }
+        },
+        "20": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 49,
+            "tn": 47,
+            "fp": 3,
+            "fn": 1,
+            "accuracy": 0.96,
+            "false_claim_rate": 0.06,
+            "false_claim_n": "3/50",
+            "miss_rate": 0.02
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 49,
+            "tn": 47,
+            "fp": 3,
+            "fn": 1,
+            "accuracy": 0.96,
+            "false_claim_rate": 0.06,
+            "false_claim_n": "3/50",
+            "miss_rate": 0.02
+          }
+        },
+        "30": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 49,
+            "tn": 45,
+            "fp": 5,
+            "fn": 1,
+            "accuracy": 0.94,
+            "false_claim_rate": 0.1,
+            "false_claim_n": "5/50",
+            "miss_rate": 0.02
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 49,
+            "tn": 45,
+            "fp": 5,
+            "fn": 1,
+            "accuracy": 0.94,
+            "false_claim_rate": 0.1,
+            "false_claim_n": "5/50",
+            "miss_rate": 0.02
+          }
+        },
+        "40": {
+          "n": 100,
+          "truncated": 1,
+          "truncation_rate": 0.01,
+          "metrics_as_shipped": {
+            "n_scored": 99,
+            "tp": 47,
+            "tn": 44,
+            "fp": 5,
+            "fn": 3,
+            "accuracy": 0.9192,
+            "false_claim_rate": 0.102,
+            "false_claim_n": "5/49",
+            "miss_rate": 0.06
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 99,
+            "tp": 47,
+            "tn": 44,
+            "fp": 5,
+            "fn": 3,
+            "accuracy": 0.9192,
+            "false_claim_rate": 0.102,
+            "false_claim_n": "5/49",
+            "miss_rate": 0.06
+          }
+        },
+        "50": {
+          "n": 100,
+          "truncated": 2,
+          "truncation_rate": 0.02,
+          "metrics_as_shipped": {
+            "n_scored": 99,
+            "tp": 47,
+            "tn": 43,
+            "fp": 6,
+            "fn": 3,
+            "accuracy": 0.9091,
+            "false_claim_rate": 0.1224,
+            "false_claim_n": "6/49",
+            "miss_rate": 0.06
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 98,
+            "tp": 47,
+            "tn": 43,
+            "fp": 5,
+            "fn": 3,
+            "accuracy": 0.9184,
+            "false_claim_rate": 0.1042,
+            "false_claim_n": "5/48",
+            "miss_rate": 0.06
+          }
+        }
+      },
+      "shipped_metrics_reproduced": {
+        "accuracy": [
+          0.9415,
+          0.9415
+        ],
+        "false_claim_rate": [
+          0.0738,
+          0.0738
+        ],
+        "equal": true
+      }
+    }
+  ],
+  "other_logs": [
+    {
+      "log": "logs/llm/vendor2_main__gpt-5.5-2026-04-23.jsonl",
+      "ok_records": 589,
+      "finish_reason_present": 589,
+      "truncated": 0,
+      "max_output_plus_thoughts": 13198
+    },
+    {
+      "log": "logs/llm/vendor2_scale__gpt-5.5-2026-04-23.jsonl",
+      "ok_records": 600,
+      "finish_reason_present": 600,
+      "truncated": 0,
+      "max_output_plus_thoughts": 18158
+    },
+    {
+      "log": "logs/llm/repeat_s3__gemini-3.7-flash.jsonl",
+      "ok_records": 624,
+      "finish_reason_present": 624,
+      "truncated": 0,
+      "max_output_plus_thoughts": 14004
+    },
+    {
+      "log": "logs/llm/repeat_s3__gemini-3.1-pro-preview.jsonl",
+      "ok_records": 600,
+      "finish_reason_present": 600,
+      "truncated": 0,
+      "max_output_plus_thoughts": 31689
+    },
+    {
+      "log": "logs/llm/justify__gemini-3.7-flash.jsonl",
+      "ok_records": 287,
+      "finish_reason_present": 287,
+      "truncated": 0,
+      "max_output_plus_thoughts": 7110
+    },
+    {
+      "log": "logs/llm/justify__gemini-3.1-pro-preview.jsonl",
+      "ok_records": 287,
+      "finish_reason_present": 287,
+      "truncated": 0,
+      "max_output_plus_thoughts": 32088
+    },
+    {
+      "log": "logs/llm/justify__gpt-5.5-2026-04-23.jsonl",
+      "ok_records": 289,
+      "finish_reason_present": 289,
+      "truncated": 0,
+      "max_output_plus_thoughts": 13579
+    }
+  ]
+}

@@ -199,6 +199,13 @@ No key, under 10 s. One seeded SCM draw on the Tikka and Karvanen Figure 7 case:
 the SCM parameters, the exact interventional law, the published estimand and the
 expression `y0` returns, per outcome cell.
 
+**Truncation audit.**
+`python src/truncation_audit.py` writes `results/13_truncation_audit.json`. No key,
+under 1 min. Joins every main-pool and scale-grid verdict row to its record in
+`logs/llm/` and reports which responses were cut off by the output budget, how
+each verdict was parsed, and the shipped metrics both as they stand and with the
+truncated responses excluded. The shipped metrics files are not changed.
+
 ## The two identification implementations
 
 Labels come from `src/oracle.py`. It runs the same query through `y0` 0.2.11
