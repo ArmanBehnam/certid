@@ -193,6 +193,12 @@ from the stored responses. No key, seconds.
 **Case study.**
 `python src/case_study.py` writes `results/12_case_study_candidates.json`. No key, about 1 min.
 
+**Worked example, y0 estimand defect.**
+`python src/worked_example_y0_fig7.py` writes `results/13_worked_example_y0_fig7.json`.
+No key, under 10 s. One seeded SCM draw on the Tikka and Karvanen Figure 7 case:
+the SCM parameters, the exact interventional law, the published estimand and the
+expression `y0` returns, per outcome cell.
+
 ## The two identification implementations
 
 Labels come from `src/oracle.py`. It runs the same query through `y0` 0.2.11
