@@ -159,15 +159,27 @@ _FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL)
 
 
 def extract_json_block(text: str):
-    """Pull the last JSON object out of a model reply.
+    """Pull the model's estimand out of a reply.
 
-    Models wrap output in prose and code fences; taking the LAST balanced object
-    matches the instruction to end with the estimand. Returns None if nothing
-    parseable is present -- which is recorded as a parse failure, not retried.
+    The prompt asks for the estimand in a fenced code block, so a FENCED block is
+    always preferred, latest first. Only if no fenced block parses do we fall back
+    to bare balanced objects, again latest first, since the instruction is to end
+    the reply with the estimand. Returns None if nothing parseable is present --
+    recorded as a parse failure, not retried.
+
+    Fenced-before-bare matters on replies that quote JSON while reasoning. A
+    reasoning trace cut off by the output budget can discuss the grammar in prose,
+    quoting a fragment such as {"type": "p", ...}; an earlier version of this
+    function collected bare objects after the fenced ones and then iterated the
+    candidate list in reverse, which made the earliest bare fragment outrank the
+    model's actual fenced answer. Measured effect over every verdict run: 2 rows,
+    both `gemini-3.1-pro-preview` main pool (published-0538, random-0007); 0 rows
+    in the flash, scale-grid and second-vendor runs. See PROVENANCE section 5.
     """
-    candidates = [m.group(1).strip() for m in _FENCE.finditer(text)]
-    # also try bare balanced objects, scanning from the end
-    depth, end = 0, None
+    fenced = [m.group(1).strip() for m in _FENCE.finditer(text)]
+    # bare balanced objects, collected scanning backwards so the list is
+    # latest-first already
+    bare, depth, end = [], 0, None
     for i in range(len(text) - 1, -1, -1):
         c = text[i]
         if c == "}":
@@ -177,9 +189,9 @@ def extract_json_block(text: str):
         elif c == "{":
             depth -= 1
             if depth == 0 and end is not None:
-                candidates.append(text[i:end + 1])
+                bare.append(text[i:end + 1])
                 end = None
-    for c in reversed(candidates):
+    for c in list(reversed(fenced)) + bare:
         try:
             return json.loads(c)
         except json.JSONDecodeError:
