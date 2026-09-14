@@ -1,28 +1,21 @@
-"""Frontier enumeration: the minimal sets of bidirected edges whose removal identifies Q.
+"""Frontier enumeration: minimal sets of bidirected edges whose removal identifies Q.
 
 Adm(G,Q) = { A subseteq bidirected(G) : Q identifiable in G - A }.
 F(G,Q)   = the subseteq-minimal elements of Adm.
 
-Three algorithms, deliberately kept separate:
+Three algorithms, kept separate so each rests on different assumptions:
 
-  frontier_exhaustive  -- tests all 2^k subsets with the oracle. Ground truth.
-                          Minimality is then verified against the full Adm table
-                          by checking every proper subset, not just the
-                          (k-1)-subsets, so it does not presuppose Corollary 2.
+  frontier_exhaustive  all 2^k subsets. Minimality is checked against every
+                       proper subset rather than only the (k-1)-subsets, so it
+                       does not presuppose Corollary 2.
+  frontier_pruned      by increasing cardinality, skipping supersets of known
+                       frontier elements. Correct given Corollary 2.
+  randomised_greedy    greedy deletion under independently shuffled orders.
+                       Minimal by Lemma 4 for any order; different orders reach
+                       different elements. A lower bound on |F| when k is too
+                       large for exhaustive. Uses only is_identifiable.
 
-  frontier_pruned      -- enumerates by increasing cardinality and skips any set
-                          that already contains a known frontier element, since
-                          upward closure makes it admissible and non-minimal.
-                          Correct given Corollary 2 (Check A, 0 violations).
-
-  randomised_greedy    -- repeated greedy deletion from bidirected(G) under
-                          independently shuffled orders. Every output is minimal
-                          by Lemma 4 whatever the order; different orders land on
-                          different minimal elements. Gives a lower bound on |F|
-                          when k is too large for exhaustive. Depends on nothing
-                          but is_identifiable.
-
-Subsets are bitmasks over the graph's canonical (sorted) bidirected edge list.
+Subsets are bitmasks over the canonical (sorted) bidirected edge list.
 """
 
 from __future__ import annotations
@@ -89,8 +82,8 @@ def frontier_exhaustive(g: ADMG, x, y, oracle: Oracle) -> FrontierResult:
         if oracle.is_identifiable(g.remove_bidirected(_mask_edges(g, mask)), x, y):
             adm.add(mask)
 
-    # minimal elements: no PROPER subset is admissible. Enumerate proper subsets
-    # directly rather than relying on upward closure.
+    # no proper subset admissible; enumerated directly rather than via
+    # upward closure
     frontier = []
     for m in sorted(adm):
         bits = [b for b in range(k) if m >> b & 1]
@@ -134,12 +127,11 @@ def frontier_pruned(
 ) -> FrontierResult:
     """Same frontier, far fewer oracle calls, using upward closure (Corollary 2).
 
-    `max_k` guards against accidentally launching a huge enumeration; pass a larger
-    value (or None) to opt in above 15. Unlike `frontier_exhaustive`, the cost here
-    is adaptive rather than 2^k, so the cap is a safety rail, not a correctness one.
+    `max_k` is a safety rail, not a correctness condition: cost here is adaptive
+    rather than 2^k. Pass a larger value or None to go above 15.
 
-    `query_budget` aborts instead of running away on a pathological instance --
-    raising is deliberate, so callers record a skip rather than a wrong frontier.
+    `query_budget` raises rather than running away on a pathological instance, so
+    callers record a skip instead of a wrong frontier.
     """
     k = len(g.bidirected)
     if max_k is not None and k > max_k:
@@ -177,19 +169,19 @@ def frontier_pruned(
 def greedy_minimise(
     g: ADMG, x, y, oracle: Oracle, order: list[int], start: int | None = None
 ) -> int:
-    """Greedy deletion from an admissible start set, trying to put edges back.
+    """Greedy deletion from an admissible start set, putting edges back where possible.
 
-    Default start is A = bidirected(G), admissible by Lemma 3. `start` allows a
-    smaller admissible set -- Phase 3 minimises from the spurious-edge set, so
-    that the result is guaranteed to contain no real (projected) edge.
+    Default start is A = bidirected(G), admissible by Lemma 3. A smaller `start`
+    is allowed: run_phase3 minimises from the spurious-edge set so the result
+    contains no real edge.
 
-    `order` is walked once; an edge is restored to the graph whenever the smaller
-    A stays admissible. The result is subseteq-minimal for any order (Lemma 4):
-    for each bit b still set, removing it was rejected at the time, and Adm is
-    upward closed, so it stays rejected as A shrinks further.
+    `order` is walked once, restoring an edge whenever the smaller A stays
+    admissible. The result is subseteq-minimal for any order (Lemma 4): for each
+    bit still set, removing it was rejected at the time, and Adm is upward
+    closed, so it stays rejected as A shrinks.
 
-    Only bits present in `start` are considered, which is what keeps a
-    spurious-only start spurious-only.
+    Only bits in `start` are considered, which keeps a spurious-only start
+    spurious-only.
     """
     k = len(g.bidirected)
     cur = (1 << k) - 1 if start is None else start
@@ -211,11 +203,11 @@ def randomised_greedy(
     rng: random.Random,
     start: int | None = None,
 ) -> tuple[set[int], int]:
-    """Distinct minimal elements found from independently shuffled orders.
+    """Distinct minimal elements from independently shuffled orders.
 
-    Returns (set of masks, oracle queries used). A lower bound on |F|; measured
-    recall at several restart counts is in results/02_greedy_recall.json. Every
-    returned mask is minimal (Lemma 4), so precision is 1 by construction.
+    Returns (masks, oracle queries used). A lower bound on |F|; measured recall
+    per restart count is in results/02_greedy_recall.json. Every mask is minimal
+    by Lemma 4, so precision is 1 by construction.
     """
     k = len(g.bidirected)
     bits = list(range(k)) if start is None else [b for b in range(k) if start >> b & 1]

@@ -1,19 +1,16 @@
-"""Phase 4 evaluation: edge-level AUC and instance-level gating.
+"""Edge-level AUC and instance-level gating.
 
-Two levels, as specified:
+  edge      ROC-AUC for spurious-vs-real. Threshold-free, so it measures whether
+            the domain knowledge is present independent of calibration. Read
+            against the label-ambiguity ceiling in results/04_edge_dataset.json,
+            not against 1.0.
+  instance  gating accuracy, abstention precision and recall, false-accept rate.
+            The threshold is calibrated leave-one-network-out: fit on four
+            networks, apply to the fifth, rotate. This avoids leakage and tests
+            whether a threshold transfers across domains.
 
-  EDGE     ROC-AUC for spurious-vs-real. Threshold-free, so it measures whether
-           the domain knowledge is present at all, independent of calibration.
-           Read against the label-ambiguity ceiling (results/04_edge_dataset.json),
-           not against 1.0.
-
-  INSTANCE gating accuracy, abstention precision/recall, and the false-accept
-           rate. The threshold is calibrated LEAVE-ONE-NETWORK-OUT: fit on four
-           networks, apply to the held-out fifth, rotate. That both prevents leakage
-           and tests whether a threshold transfers across domains.
-
-Bootstrap CIs resample INSTANCES (not edges), because instances are the
-independent unit -- edges within an instance share a graph.
+Bootstrap CIs resample instances, not edges: edges within an instance share a
+graph, so the instance is the independent unit.
 """
 
 from __future__ import annotations
@@ -180,8 +177,8 @@ def loo_gating(instances: list[dict], items: list[dict], scores: list[float],
 
 
 def ranking_metrics(instances: list[dict], items: list[dict], scores: list[float]) -> dict:
-    """Secondary table. Only MIXED instances (some correct and some wrong element)
-    can discriminate; the rest score identically under any ordering."""
+    """Secondary table. Only mixed instances, with both correct and wrong
+    elements, discriminate; the rest score identically under any ordering."""
     sbi = _scores_by_instance(items, scores)
     p1, rr, r3 = [], [], []
     n_mixed = 0

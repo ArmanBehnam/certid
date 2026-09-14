@@ -1,17 +1,11 @@
-"""Phase 0 probe: survey the available ID implementations.
+"""Survey of the available ID implementations.
 
-Answers, for each candidate implementation:
-  1. Does it implement ID for ADMGs with bidirected edges?
-  2. Does it expose the hedge / failure witness, or only success/failure?
-  3. What is its input graph format?
+For each candidate: whether it implements ID for ADMGs with bidirected edges,
+whether it exposes the hedge or only success and failure, and what input format it
+takes. Measures agreement with hand-encoded published answers, pairwise agreement
+across implementations on random ADMGs, and per-call latency.
 
-and measures:
-  * agreement with published-canonical answers on hand-encoded classics
-  * pairwise agreement across implementations on random ADMGs
-  * per-call latency
-
-Writes JSON to results/00_implementations_probe.json. No numbers in the
-write-up may come from anywhere but this file.
+Writes results/00_implementations_probe.json.
 
 Run:  python src/probe_implementations.py
 """
@@ -53,7 +47,7 @@ def id_y0(g: ADMG, x: str, y: str) -> bool:
 def hedge_y0(g: ADMG, x: str, y: str):
     """y0 raises Unidentifiable(districts, districts_without_treatment) at ID line 5.
 
-    Those two c-components are the witness from which a hedge is recoverable.
+    Those two c-components are the witness a hedge is recoverable from.
     """
     from y0.algorithm.identify import Unidentifiable, identify
     from y0.algorithm.identify.utils import Identification
@@ -76,10 +70,8 @@ def hedge_y0(g: ADMG, x: str, y: str):
 BACKENDS = {"ananke": id_ananke, "y0": id_y0}
 
 
-# ------------------------------------------------------- known-answer cases
-#
-# provenance: "canonical" = textbook result, unambiguous and independently
-# checkable by hand.  Nothing here is taken from a package's own test suite.
+# provenance canonical: textbook result, unambiguous and checkable by hand.
+# Nothing here is taken from a package's own test suite.
 
 CANONICAL = [
     dict(

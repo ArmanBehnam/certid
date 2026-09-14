@@ -1,11 +1,9 @@
-"""A restricted JSON grammar for estimands, so a model's formula can be CHECKED.
+"""A restricted JSON grammar for estimands, so a model's formula can be checked.
 
-Why a grammar. Free-form LaTeX cannot be evaluated reliably, and string matching
-against a reference formula is hopeless -- Tikka & Karvanen note that correct
-estimands are routinely returned in more cumbersome but equivalent forms. So the
-model is asked to emit its estimand in a small explicit format, which is then
-evaluated numerically against exact discrete-SCM ground truth via the same
-`compare_value_to_truth` used to check y0's own output.
+Free-form LaTeX cannot be evaluated reliably, and matching against a reference
+formula fails on correct-but-cumbersome equivalents, so the model is asked for a
+small explicit format that is then graded numerically against discrete-SCM ground
+truth, through the same `compare_value_to_truth` used on y0's own output.
 
 Grammar (JSON):
     {"type": "p",        "var": "Y", "given": ["X","Z"]}
@@ -13,15 +11,14 @@ Grammar (JSON):
     {"type": "sum",      "over": ["Z"], "body": <node>}
     {"type": "fraction", "num": <node>, "den": <node>}
 
-`p` also accepts several variables via "vars": ["Y","Z"] for a joint term.
+`p` also accepts "vars": ["Y","Z"] for a joint term.
 
-Array conventions are identical to estimand_eval: every node evaluates to a
-FULL-shape array over all observed variables, constant along axes it does not
-depend on. Keeping full shape matters because Sum over a variable the body does
-not mention must multiply by the number of levels.
+Array conventions match estimand_eval: every node evaluates to a full-shape array
+over the observed variables, constant along axes it does not depend on, so that a
+Sum over a variable the body does not mention multiplies by the number of levels.
 
-A model that cannot produce parseable output is a finding, not a harness bug, so
-parse failures are counted and reported rather than silently retried.
+Parse failures are counted and reported, never retried: output a model cannot
+produce is a finding, not a harness bug.
 """
 
 from __future__ import annotations
@@ -161,24 +158,17 @@ _FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL)
 def extract_json_block(text: str):
     """Pull the model's estimand out of a reply.
 
-    The prompt asks for the estimand in a fenced code block, so a FENCED block is
-    always preferred, latest first. Only if no fenced block parses do we fall back
-    to bare balanced objects, again latest first, since the instruction is to end
-    the reply with the estimand. Returns None if nothing parseable is present --
-    recorded as a parse failure, not retried.
+    The prompt asks for the estimand in a fenced block, so fenced candidates are
+    tried first, latest first, and bare balanced objects only as a fallback, also
+    latest first. Returns None if nothing parses, which is recorded as a parse
+    failure.
 
-    Fenced-before-bare matters on replies that quote JSON while reasoning. A
-    reasoning trace cut off by the output budget can discuss the grammar in prose,
-    quoting a fragment such as {"type": "p", ...}; an earlier version of this
-    function collected bare objects after the fenced ones and then iterated the
-    candidate list in reverse, which made the earliest bare fragment outrank the
-    model's actual fenced answer. Measured effect over every verdict run: 2 rows,
-    both `gemini-3.1-pro-preview` main pool (published-0538, random-0007); 0 rows
-    in the flash, scale-grid and second-vendor runs. See PROVENANCE section 5.
+    Fenced must beat bare: a reasoning trace cut off by the output budget can quote a
+    JSON fragment while discussing the grammar, and that fragment must not outrank the
+    model's actual answer.
     """
     fenced = [m.group(1).strip() for m in _FENCE.finditer(text)]
-    # bare balanced objects, collected scanning backwards so the list is
-    # latest-first already
+    # bare objects, scanned backwards so the list is latest-first
     bare, depth, end = [], 0, None
     for i in range(len(text) - 1, -1, -1):
         c = text[i]

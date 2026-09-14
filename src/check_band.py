@@ -1,8 +1,8 @@
-"""Construction constraint check: structure must not predict the label.
+"""Construction constraint: structure must not predict the label.
 
-This is a GATE, not a measurement. If it fails, the phantom-latent matching did
-not work and the build must be adjusted -- no LLM scoring may run on a
-construction that has not passed.
+A gate, not a measurement. If it fails, the phantom-latent matching did not work
+and the build must be adjusted; no scoring should run on a construction that has
+not passed.
 
 Run:  python src/check_band.py [instances.jsonl] [--lo 0.45 --hi 0.55]
 """

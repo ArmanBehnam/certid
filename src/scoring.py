@@ -1,20 +1,18 @@
-"""Edge scorers. Higher score = more likely SPURIOUS = more plausible no confounder.
+"""Edge scorers. Higher score = more likely spurious = more plausible no confounder.
 
-Every scorer maps an edge item to a real number. ROC-AUC is then computed with
-`spurious` as the positive class, so the convention above must hold for all of them.
+Every scorer maps an edge item to a real number, and ROC-AUC is computed with
+`spurious` as the positive class, so that convention must hold for all of them.
 
-  random      -- seeded, the floor
-  structural  -- graph features only, no variable names. Fitted (logistic
-                 regression) leave-one-network-out, so it is the STRONGEST form of
-                 the baseline rather than a weak heuristic. If it scores well the
-                 task is solvable without domain knowledge, which is a finding.
-  embedding   -- sentence-embedding cosine similarity between the two variable
-                 names, negated: similar names -> likely confounded -> low
-                 spurious score. The cheap-semantics baseline.
-  llm_binary  -- local open-weights model, ONE forward pass, exact
-                 log P(yes) - log P(no) read off the final-position logits over the
-                 full vocabulary. No sampling anywhere.
-  llm_cot     -- same model, reasoning before the verdict. Generation, so slow.
+  random      seeded, the floor.
+  structural  graph features only, no variable names, logistic regression fitted
+              leave-one-network-out. This is the strongest form of the baseline
+              rather than a weak heuristic: if it scores well, the task is
+              solvable without domain knowledge.
+  embedding   sentence-embedding cosine similarity between the two names,
+              negated, so similar names give a low spurious score.
+  llm_binary  local open-weights model, one forward pass, log P(yes) - log P(no)
+              from the final-position logits. No sampling.
+  llm_cot     same model, reasoning before the verdict, so generation and slow.
 
 The LLM scorers log every prompt and response verbatim to logs/llm/.
 """
@@ -60,8 +58,8 @@ STRUCTURAL_FEATURES = [
 def structural_scorer_loo(items: list[dict], seed: int = 20260815) -> list[float]:
     """Logistic regression on graph-only features, leave-one-network-out.
 
-    Fitting on the same networks it scores would leak; each network is scored by a
-    model fitted on the other four, exactly as the LLM threshold is calibrated.
+    Fitting on the networks it scores would leak, so each network is scored by a model
+    fitted on the other four, as the LLM threshold is calibrated.
     """
     import numpy as np
     from sklearn.linear_model import LogisticRegression

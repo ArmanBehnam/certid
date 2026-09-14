@@ -1,8 +1,8 @@
-"""Download and PIN the local models.
+"""Download and pin the local models.
 
-Every model is resolved to a concrete commit SHA and downloaded at that SHA, so a
-rerun months later gets byte-identical weights. The pins are written to
-results/04_model_pins.json and every results table records which pin produced it.
+Each model is resolved to a concrete commit SHA and downloaded at that SHA, so a
+rerun months later gets byte-identical weights. Pins are written to
+results/04_model_pins.json, and every results table records which pin produced it.
 
 Run:  python src/fetch_models.py
 """
@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Same instruct family at several sizes, so an edge-AUC scaling trend is a
-# like-for-like comparison rather than a comparison across training recipes.
+# Same instruct family at several sizes, so an edge-AUC trend is a like-for-like
+# comparison rather than one across training recipes.
 CAUSAL_LMS = [
     "Qwen/Qwen2.5-0.5B-Instruct",
     "Qwen/Qwen2.5-1.5B-Instruct",

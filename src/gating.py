@@ -1,22 +1,18 @@
-"""Turn per-edge scores into a gating decision, symbolically.
+"""Turn per-edge scores into a gating decision.
 
-The division of labour the design depends on: the model judges edges, the
-certified frontier converts those judgements into a decision. Nothing about
-validity passes through the model.
+The model judges edges; the certified frontier turns those judgements into a
+decision. No validity claim passes through the model.
 
     S_hat  = { edge : score > threshold }        # predicted spurious
     accept iff  some frontier element A satisfies A subseteq S_hat
     abstain otherwise
 
-If several frontier elements qualify, the accepted one is the element whose
-weakest edge is most confidently spurious (max over elements of the minimum edge
-score). Ties break on smaller size, then lexicographically, so the choice is
-deterministic.
+Among qualifying elements the accepted one maximises its weakest edge score, then
+prefers smaller size, then lexicographic order, so the choice is deterministic.
 
-A FALSE ACCEPT is accepting an element that deletes at least one real edge --
-proceeding on an assumption the reference model contradicts. Note this can happen
-on a repairable instance too, by accepting the wrong element, so it is not simply
-the complement of gating accuracy and is reported separately.
+A false accept is accepting an element that deletes at least one real edge. It
+can happen on a repairable instance too, by accepting the wrong element, so it is
+not the complement of gating accuracy and is reported separately.
 """
 
 from __future__ import annotations

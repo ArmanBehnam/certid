@@ -1,26 +1,20 @@
-"""Worked example for the appendix on the y0 estimand defect.
+"""Worked example of the y0 estimand defect on Tikka & Karvanen (2017) Figure 7.
 
-Case: Tikka & Karvanen (2017) Figure 7, the Tian (2002) graph, query
-P(z1, z2, z3, y | do(x)). Both libraries call it identifiable; the expression
-y0 returns is numerically wrong. This script produces everything the appendix
-prints, end to end, from one seeded SCM draw:
+The Tian (2002) graph, query P(z1, z2, z3, y | do(x)). Both libraries call it
+identifiable; the expression y0 returns is numerically wrong. From one seeded SCM
+draw this prints the graph as encoded in canonical.py, each library's verdict
+separately, the published estimand and y0's expression, the SCM parameters at full
+precision and rounded to four decimals so the printed table is itself an exact
+model, and for do(X=1) the ground truth, the published value and y0's value per
+outcome cell under both parameterisations.
 
-  * the graph exactly as encoded in canonical.py / known_answers.py,
-  * the verdict from each library, called separately,
-  * the published estimand and the expression y0 returns,
-  * the SCM parameters (one latent per bidirected edge, binary variables),
-    both at full precision and rounded to four decimals so the printed table
-    is itself an exact model a reader can recompute from,
-  * for do(X=1): ground truth by enumeration, the published estimand's value,
-    y0's value, per outcome cell, under both parameterisations.
+Seed 101 is the first of the five in check_estimands.py, so the full-precision
+figure for do(X=1) must equal the stored per-seed value in
+results/01_estimand_checks.json. That equality is asserted and recorded.
 
-The seed is 101, the first of the five seeds in check_estimands.py, so the
-full-precision figure for do(X=1) must equal the per-seed value already stored
-in results/01_estimand_checks.json. That equality is asserted and recorded.
-
-Nothing here decides identifiability or derives an estimand. The verdicts come
-from the libraries, the ground truth from mutilation of an explicit SCM, and the
-published formula from the paper as transcribed in canonical.py.
+Nothing here decides identifiability or derives an estimand: verdicts come from
+the libraries, ground truth from mutilating an explicit SCM, and the published
+formula from canonical.py.
 
 Run:  python src/worked_example_y0_fig7.py
 Writes: results/13_worked_example_y0_fig7.json
@@ -68,11 +62,10 @@ def rounded_copy(scm: DiscreteSCM, dp: int) -> DiscreteSCM:
 
 
 def parameters(scm: DiscreteSCM) -> dict:
-    """P(v=1 | parent configuration) for every observed v, and P(U=1) per latent.
+    """P(v=1 | parent configuration) per observed v, and P(U=1) per latent.
 
-    Parent order is the one DiscreteSCM uses: sorted directed parents, then the
-    latents in canonical bidirected-edge order. Rows are in binary counting
-    order over that parent list.
+    Parent order is DiscreteSCM's: sorted directed parents, then latents in canonical
+    bidirected-edge order. Rows run in binary counting order over that list.
     """
     obs = {}
     for v in scm.obs:
@@ -106,8 +99,8 @@ def tables(scm: DiscreteSCM, expr, fn, x_val: int, outcomes: list[str]) -> dict:
             "y0_minus_truth": y0v[cell] - truth.get(cell, 0.0),
         })
     worst = max(rows, key=lambda r: abs(r["y0_minus_truth"]))
-    # Where the error sits: marginalise Y out of both tables. If the y0 expression
-    # gets P(z1,z2,z3 | do(x)) right, this is ~0 and the whole error is in Y's factor.
+    # Marginalise Y out of both tables: if y0's expression gets P(z1,z2,z3 | do(x))
+    # right, this is about 0 and the whole error sits in Y's factor.
     zs = [c for c in itertools.product(range(CARD), repeat=len(outcomes) - 1)]
     marg_dev = max(
         abs(sum(y0v[z + (yv,)] for yv in range(CARD))

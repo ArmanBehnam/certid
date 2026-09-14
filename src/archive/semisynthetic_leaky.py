@@ -1,42 +1,30 @@
-"""Semi-synthetic instances with certified ground truth, via latent projection.
+"""Superseded semi-synthetic builder, kept so the leaky endpoint stays reproducible.
 
-Why not the brief's original protocol.  Published DAGs are Markovian: no
-bidirected edges.  If every bidirected edge in the modified graph is one we added,
-then every frontier element consists solely of spurious edges, so deleting any of
-them is consistent with the reference model.  There are no wrong answers and a
-ranking metric over that population measures nothing.
-
-Latent projection fixes it by making some confounding REAL.
+This is the first construction, in which real edges arrived as cliques from a
+latent while spurious edges were drawn uniformly among unconnected pairs. Those
+leave different structural fingerprints, and a graph-only scorer reached AUC 0.821
+on its output without reading a variable name. `phantom.py` replaced it. See
+PROVENANCE.md section 3.
 
 Per instance:
   1. Take a published DAG D with interpretable variable names.
-  2. Mark a subset L of vertices unobserved and project D onto V \\ L.
-     Projection (Verma & Pearl):
-        u -> v   in G  iff  a directed path u ~> v in D whose intermediate
-                            vertices all lie in L
-        u <-> v  in G  iff  some w in L has directed paths w ~> u and w ~> v whose
-                            intermediate vertices all lie in L
-     These bidirected edges are REAL confounding: they follow from the reference
-     model, so assuming them away is a factual error.
-  3. Add SPURIOUS bidirected edges on pairs the projection did not connect, until
-     Q = P(y | do(x)) is not identifiable.
-  4. Gold = greedy minimisation started from the spurious set, so it can never
-     contain a real edge.  Assert it lies in F; discard and log if not.
+  2. Mark a subset L unobserved and project D onto the observed vertices
+     (Verma & Pearl):
+        u -> v   iff a directed path u ~> v in D with all intermediates in L
+        u <-> v  iff some w in L has directed paths w ~> u and w ~> v with all
+                 intermediates in L
+     These bidirected edges are real confounding: assuming them away contradicts
+     the reference model.
+  3. Add spurious bidirected edges on unconnected pairs until Q = P(y | do(x)) is
+     not identifiable.
+  4. Gold = greedy minimisation from the spurious set, so it cannot contain a real
+     edge. Assert it lies in F; discard and log if not.
   5. Any frontier element deleting a real edge is a wrong answer.
 
-Two task types come off the same instances:
-  (a) RANKING   -- order F when |F| >= 2.  Correct = the element is spurious-only.
-  (b) GATING    -- accept-or-abstain, defined on every instance:
-        repairable   : Q identifiable in the projected graph => a spurious-only
-                       repair exists => correct answer is accept
-        unrepairable : Q not identifiable in the projected graph => by upward
-                       closure NO subset of the spurious set is admissible, so
-                       every frontier element deletes a real edge => correct
-                       answer is abstain
-
-The gating label is decided by ONE oracle call on the projected graph, and it is
-certified rather than human-annotated: "abstain" here is a consequence of the
-reference model, not an opinion about it.
+Gating labels come from one oracle call on the projected graph: repairable means Q
+is identifiable there, so a spurious-only repair exists; unrepairable means it is
+not, so by upward closure no subset of the spurious set is admissible and every
+frontier element deletes a real edge.
 """
 
 from __future__ import annotations

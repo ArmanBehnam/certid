@@ -1,24 +1,24 @@
 """Known-answer suite: published examples with answers taken from the papers.
 
-Purpose.  ananke and y0 are both Python transcriptions of the same 2006
-pseudocode.  Agreement between them is agreement between siblings: a shared
-mistranscription would be invisible no matter how many random graphs we throw at
-it.  This suite is the cross-lineage check.  Every expected answer here comes
-from a published paper, never from a package's own test suite or examples module.
+ananke and y0 are both Python transcriptions of the same 2006 pseudocode, so
+agreement between them would not reveal a shared mistranscription however many
+random graphs are thrown at it. This suite is the cross-lineage check: every
+expected answer comes from a published paper, never from a package's own tests or
+examples.
 
-Provenance levels, recorded per case and reported separately:
-  primary_text    - the paper states the verdict/estimand in running text, or
-                    defines the graph in machine-readable code we read directly
-  primary_figure  - the graph was transcribed by eye from the published figure
-                    (rendered from the PDF); the verdict comes from the caption
-  textbook        - unambiguous classic, independently checkable by hand
-  secondary       - edge list not confirmed against a primary source we read;
-                    REPORTED SEPARATELY and excluded from the headline count
+Provenance is recorded per case and reported separately:
+  primary_text    the paper states the verdict or estimand in running text, or
+                  defines the graph in machine-readable code
+  primary_figure  the graph was transcribed by eye from the published figure; the
+                  verdict comes from the caption
+  textbook        unambiguous classic, checkable by hand
+  secondary       edge list not confirmed against a primary source; reported
+                  separately and excluded from the headline count
 
-Where a paper publishes an estimand we do not merely compare verdicts.  We build
-random discrete SCMs on the transcribed graph, compute P(y|do(x)) exactly by
-enumeration, and check the published formula reproduces it.  That also validates
-the transcription: a misread edge makes the published formula wrong on our graph.
+Where a paper publishes an estimand, verdicts are not enough: random discrete SCMs
+are built on the transcribed graph, P(y|do(x)) is computed exactly by enumeration,
+and the published formula is checked against it. That also validates the
+transcription, since a misread edge makes the published formula wrong.
 
 Run:  python src/canonical.py
 """
@@ -48,10 +48,8 @@ TIAN02 = "Tian (2002), as cited and restated in Tikka & Karvanen (2017) Section 
 PEARL95 = "Pearl (1995), Biometrika 82(4):669-688, front-door criterion"
 
 
-# --------------------------------------------------------------- estimands
-#
-# Each takes the observational Dist and the intervention, and returns the
-# implied interventional table keyed by the outcome tuple, in `outcomes` order.
+# Each takes the observational Dist and the intervention and returns the implied
+# interventional table, keyed by the outcome tuple in `outcomes` order.
 
 
 def est_frontdoor(P, do, outcomes, card):
@@ -334,10 +332,10 @@ def check_estimand(case: dict, card: int = 2) -> dict:
 
 
 def check_y0_estimand(case: dict, oracle: Oracle, card: int = 2) -> dict:
-    """Evaluate the expression y0 actually returns against the true interventional law.
+    """Evaluate the expression y0 returns against the true interventional law.
 
-    This is the cross-lineage check with teeth: not "y0 says identifiable" but
-    "the formula y0 produced computes the right number in a model we built".
+    The cross-lineage check with teeth: not that y0 says identifiable, but that the
+    formula it produced computes the right number in an explicit model.
     """
     from y0_eval import estimand_table
 

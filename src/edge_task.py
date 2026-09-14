@@ -1,27 +1,22 @@
 """The edge-level task: is this bidirected edge real confounding or injected?
 
-The atomic judgement is per edge, not per augmentation. For each bidirected edge
-Vi <-> Vj of an instance the scorer sees the domain description and the two
-variable names, and must judge whether it is plausible that the pair shares NO
-unobserved common cause. Label:
+The judgement is per edge. For each bidirected edge Vi <-> Vj the scorer sees the
+domain description and the two variable names, and judges whether it is plausible
+that the pair shares no unobserved common cause.
 
-    spurious -- we injected it; no common cause in the reference model  (positive)
-    real     -- it came from the latent projection; the reference model says
-                a common cause exists                                   (negative)
+    spurious  injected; no common cause in the reference model   (positive)
+    real      from the latent projection; the reference model says a common cause
+              exists                                             (negative)
 
-Scoring convention throughout: HIGHER score = MORE likely spurious = more
-plausible that no confounder exists. So ROC-AUC is computed with `spurious` as
-the positive class.
+Higher score means more likely spurious throughout, so ROC-AUC is computed with
+`spurious` as the positive class.
 
-LABEL AMBIGUITY CEILING
------------------------
-The label depends on which variables were marked latent, and a name-only scorer
-cannot see that. The same (network, u, v) pair can therefore be `real` in one
-instance (a common cause was latent) and `spurious` in another (it was not).
-Any scorer that reads only the names assigns one score to all occurrences of a
-pair, so those instances cannot all be got right. `label_ambiguity()` measures
-the resulting ceiling on achievable AUC. Reporting an AUC without it would
-overstate how far short the scorers fall.
+Label ambiguity ceiling. The label depends on which variables were marked latent,
+which a name-only scorer cannot see: the same (network, u, v) pair can be real in
+one instance and spurious in another. Such a scorer assigns one score to every
+occurrence of a pair, so it cannot get all of them right. `label_ambiguity()`
+measures the resulting ceiling; an AUC reported without it overstates how far
+short the scorers fall.
 """
 
 from __future__ import annotations
@@ -31,8 +26,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Short factual descriptions of each source domain. Deliberately plain: they name
-# the domain, they do not hint at which pairs are confounded.
+# Short factual descriptions of each source domain: they name the domain and do
+# not hint at which pairs are confounded.
 DOMAIN_DESCRIPTIONS = {
     "asia": (
         "A small medical diagnostic model for lung disease in patients who have "
@@ -125,8 +120,8 @@ def _structural_features(inst: dict, u: str, v: str) -> dict:
     du = len(parents[u]) + len(children[u])
     dv = len(parents[v]) + len(children[v])
     return {
-        # permutation-invariant only: u/v ordering is alphabetical and therefore a
-        # property of the NAMES, not the graph
+        # permutation-invariant only: u/v ordering is alphabetical, a property of the
+        # names rather than the graph
         "deg_sum": du + dv,
         "deg_min": min(du, dv),
         "deg_max": max(du, dv),
@@ -177,10 +172,9 @@ def build_edge_items(instances: list[dict]) -> list[dict]:
 def label_ambiguity(items: list[dict]) -> dict:
     """How much of the edge task is unreachable for a name-only scorer.
 
-    Groups items by (network, u, v) -- everything a name-only scorer can see --
-    and computes the best AUC any such scorer could achieve, by scoring each
-    group with its own empirical P(spurious). That is the Bayes-optimal ranking
-    for a scorer constant within groups.
+    Groups items by (network, u, v), everything such a scorer can see, and computes
+    the best AUC one could achieve by scoring each group with its own empirical
+    P(spurious), the Bayes-optimal ranking for a scorer constant within groups.
     """
     groups: dict[tuple, list[int]] = {}
     for it in items:
@@ -223,8 +217,8 @@ def label_ambiguity(items: list[dict]) -> dict:
 def scramble(items: list[dict], seed: int = 20260815) -> list[dict]:
     """Ablation: replace variable names with neutral symbols, per network.
 
-    Structure, labels and features are untouched. A scorer that stays above
-    chance here is reading something other than domain knowledge.
+    Structure, labels and features are untouched, so a scorer above chance here is
+    reading something other than domain knowledge.
     """
     mapping: dict[tuple, str] = {}
     counters: dict[str, int] = {}

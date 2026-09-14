@@ -1,31 +1,30 @@
-"""The frontier-repair benchmark: can a model PRODUCE a certified repair?
+"""The frontier-repair benchmark: can a model produce a certified repair?
 
-The identifiability benchmark asked for a binary verdict, which both models get at
-~98%. That is not the paper's claim. The claim is that when a query is not
-identifiable, identification returns a SET of certified minimal repairs, and that
-producing one requires combinatorial search against an identifiability oracle.
+The verdict task asks only for a binary decision. This one asks for the object
+identification actually returns when a query is not identifiable: a minimal set of
+bidirected edges whose removal identifies it. Producing one requires combinatorial
+search against an identifiability oracle.
 
-Task. Given the graph, the query, and the fact that P(y|do(x)) is NOT identifiable,
-name a minimal set A of bidirected edges whose removal makes it identifiable.
+Given the graph, the query, and the fact that P(y|do(x)) is not identifiable, name
+a minimal set A of bidirected edges whose removal makes it identifiable.
 
 Conditions
-  one_shot -- a single reply.
-  all      -- name EVERY minimal such set, to measure frontier recall.
-  oracle   -- the model may call is_identifiable(G - A, X, Y) up to a budget before
-              answering. This is the fair condition: same primitive our system has.
-              It separates "cannot search" from "cannot check".
+  one_shot  a single reply.
+  all       name every minimal such set, to measure frontier recall.
+  oracle    the model may call is_identifiable(G - A, X, Y) up to a budget before
+            answering, the same primitive the certified procedure has. Separates
+            "cannot search" from "cannot check".
 
 Verification is exact and needs no annotation:
-  valid     -- Q identifiable in G - A                       (1 oracle call)
-  minimal   -- no proper subset of A restores identifiability (|A| calls, Lemma 4)
-  in F      -- A is an element of the frontier
-  recall    -- |proposed ∩ F| / |F|, for condition `all`
+  valid    Q identifiable in G - A                          (1 oracle call)
+  minimal  no proper subset of A restores identifiability   (|A| calls, Lemma 4)
+  in F     A is an element of the frontier
+  recall   |proposed within F| / |F|, for condition `all`
 
-TRIVIAL BASELINE, reported next to every validity number: proposing ALL bidirected
-edges is always valid (Lemma 3) and almost never minimal. Validity alone is
-therefore not evidence of anything.
-
-Our system is 1.0 on validity and minimality by construction.
+Proposing all bidirected edges is always valid (Lemma 3) and almost never
+minimal, so validity alone is not evidence; that trivial baseline is reported
+next to every validity number. A procedure that calls ID is 1.0 on validity and
+minimality by construction.
 
 Stages:
     python src/run_repair.py --stage frontiers
@@ -260,11 +259,11 @@ def _one_shot(client, inst, condition):
 
 
 def _with_oracle(client, inst, budget, instance_timeout_s=900.0):
-    """Multi-turn: the model may CALL the oracle before answering.
+    """Multi-turn: the model may call the oracle before answering.
 
-    A plain text protocol rather than SDK function-calling: it is deterministic,
-    fully logged in the transcript, and gives the model exactly the primitive our
-    system has. Oracle answers come from the real two-implementation oracle.
+    A plain text protocol rather than SDK function-calling, so the exchange is
+    deterministic and fully logged in the transcript. Oracle answers come from the
+    real two-implementation oracle.
     """
     import re
 
@@ -279,9 +278,9 @@ def _with_oracle(client, inst, budget, instance_timeout_s=900.0):
     proposals, perr = [], None
     api_ok, api_error, last = True, None, ""
 
-    # Two independent bounds, because a tool loop against a paid API must not be
-    # able to run away: `budget` caps oracle calls, `range(budget + 2)` caps turns,
-    # and this deadline caps wall-clock even if every turn returns promptly.
+    # Three independent bounds, so a tool loop against a paid API cannot run away:
+    # `budget` caps oracle calls, `range(budget + 2)` caps turns, and this deadline
+    # caps wall-clock even if every turn returns promptly.
     deadline = time.perf_counter() + instance_timeout_s
     for _turn in range(budget + 2):
         if time.perf_counter() > deadline:
@@ -340,10 +339,10 @@ def stage_ask(args) -> dict:
     if args.limit:
         step = max(1, len(rows) // args.limit)
         rows = rows[::step][:args.limit]
-    # The response depends on max_output_tokens -- for thinking models the budget
-    # is shared with the reasoning trace, and at 8192 pro was truncated before it
-    # emitted the JSON block on 56% of instances. So the cache must be keyed by the
-    # token budget too, or a rerun would silently serve the truncated replies back.
+    # The response depends on max_output_tokens: for thinking models the budget is
+    # shared with the reasoning trace, and at 8192 pro was truncated before emitting
+    # the JSON block on 56% of instances. The cache is keyed by the token budget too,
+    # or a rerun would serve the truncated replies back.
     client = GeminiClient(model=args.model, temperature=0.0,
                           max_output_tokens=args.max_tokens,
                           log_tag=f"repair_{args.condition}_t{args.max_tokens}")

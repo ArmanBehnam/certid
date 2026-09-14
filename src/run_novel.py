@@ -1,10 +1,11 @@
 """Build instances in the hand-authored novel domains.
 
-Identical construction to Phase 3 -- same latent projection, same An(Y) restriction,
-same spurious injection, same certified gating label -- but over DAGs authored in
-`novel_domains.py` rather than the five published networks.
+The same construction as the published set, over DAGs authored in
+`novel_domains.py`: same latent projection, An(Y) restriction, spurious injection
+and certified gating label.
 
-Results from these are reported SEPARATELY and never pooled with the published set.
+Results from these are reported separately and never pooled with the published
+set.
 
 Run:  python src/run_novel.py --per-domain 20 --workers 6
 """

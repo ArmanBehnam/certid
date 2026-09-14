@@ -1,21 +1,20 @@
-"""Phase 1 theorem checks (A-D).
+"""Theorem checks A to D.
 
 Adm(G,Q) = { A subset of bidirected(G) : Q identifiable in G - A }.
 
-  Check A (Corollary 2, upward closure)
-      A subset A' subset bidirected(G)  and  identifiable(G-A)
-      =>  identifiable(G-A')
-  Check B (Lemma 3, nonemptiness)
-      identifiable(G - bidirected(G))  always
-  Check C (Lemma 4, greedy minimisation)
+  A (Corollary 2, upward closure)
+      A subset A' subset bidirected(G) and identifiable(G-A) => identifiable(G-A')
+  B (Lemma 3, nonemptiness)
+      identifiable(G - bidirected(G)) always
+  C (Lemma 4, greedy minimisation)
       greedy deletion from bidirected(G) lands in Adm, and no single-element
       deletion from the result stays in Adm
-  Check D (Section 3.1, directed edges break monotonicity)
-      exists G, Q with Q identifiable in G but NOT identifiable in G minus one
-      directed edge. Searched systematically over all small graphs.
+  D (directed edges break monotonicity)
+      there exist G, Q with Q identifiable in G but not in G minus one directed
+      edge. Searched systematically over all small graphs.
 
-A violation of A, B or C means a theorem in the paper is wrong. This script does
-not try to work around one; it records the counterexample and reports it.
+A violation of A, B or C means a theorem is wrong. This script records the
+counterexample and reports it rather than working around it.
 
 Writes results/01_verification.json.
 """
@@ -49,10 +48,10 @@ def subsets_of(edges, rng: random.Random, k: int):
 
 
 def greedy_minimise(oracle: Oracle, g: ADMG, x: str, y: str) -> tuple:
-    """Lemma 4: start from deleting everything, put edges back while staying in Adm.
+    """Lemma 4: delete everything, then put edges back while staying in Adm.
 
-    Returns the resulting deletion set A (a sorted tuple of bidirected edges).
-    Edges are considered in a fixed (sorted) order so the result is deterministic.
+    Returns the deletion set A as a sorted tuple. Edges are considered in sorted order
+    so the result is deterministic.
     """
     A = list(g.bidirected)
     for e in sorted(g.bidirected):
@@ -175,12 +174,11 @@ def check_ABC(args) -> dict:
 
 
 def check_D(max_n: int = 4) -> dict:
-    """Systematic search: Q identifiable in G, NOT identifiable in G minus a directed edge.
+    """Search for Q identifiable in G but not in G minus a directed edge.
 
-    Exhaustive over all ADMGs on a fixed topological order V0 < ... < V(n-1) --
-    every DAG is isomorphic to one with this order, so fixing it loses nothing for
-    the purpose of finding a minimal example -- crossed with all ordered (X, Y).
-    Reports the smallest example by (n, total edge count).
+    Exhaustive over ADMGs on a fixed topological order V0 < ... < V(n-1), which loses
+    nothing up to relabelling, crossed with all ordered (X, Y). Reports the smallest
+    example by (n, total edge count).
     """
     oracle = Oracle()
     t0 = time.perf_counter()

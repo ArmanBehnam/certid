@@ -1,16 +1,16 @@
-"""Phantom-latent injection: spurious edges with the same generative shape as real ones.
+"""Phantom-latent injection: spurious edges with the same shape as real ones.
 
-The leak in the first construction was that real edges arrived as cliques from a
-latent while spurious edges were drawn uniformly among unconnected pairs. Those
-leave different fingerprints -- real pairs shared observed parents (0.896 vs
-0.082), sat on higher-degree vertices, and clustered -- so a graph-only scorer hit
-AUC 0.821 without reading a single variable name.
+In the first construction real edges arrived as cliques from a latent while
+spurious edges were drawn uniformly among unconnected pairs. The two leave
+different fingerprints: real pairs shared observed parents (mean 0.896 against
+0.082), sat on higher-degree vertices and clustered, so a graph-only scorer
+reached AUC 0.821 without reading a variable name.
 
-Fix: inject spurious edges the same way real ones arrive. A phantom latent is an
-imagined unobserved vertex; its child set is chosen to MATCH a real latent's child
-set on the pairwise structural profile, then every pair among it becomes a
-spurious edge. Same shape, different provenance, so structure carries no signal
-about which is which -- and `verify_band` checks that rather than assuming it.
+Spurious edges are therefore injected the same way real ones arrive. A phantom
+latent is an imagined unobserved vertex whose child set is matched to a real
+latent's on the pairwise structural profile; every pair within it becomes a
+spurious edge. `verify_band` checks that structure carries no signal rather than
+assuming it.
 """
 
 from __future__ import annotations
@@ -106,8 +106,7 @@ def _scales(vertices, parents, children, dist, rng, n_sample=400):
 
 
 class MatchContext:
-    """Per-graph precomputation. Building this once per instance instead of once
-    per candidate is the difference between a usable build and an unusable one."""
+    """Per-graph precomputation, built once per instance rather than per candidate."""
 
     __slots__ = ("vertices", "parents", "children", "dist", "scales")
 
@@ -146,13 +145,13 @@ def sample_phantom_clique(
     best, best_d = None, float("inf")
     vs = ctx.vertices
 
-    # A real clique is a SIBLING SET -- the observed children of a hidden root.
-    # Sibling sets are structurally distinctive: similar depth, short directed
-    # distances, shared children. Uniform random sets almost never look like that,
-    # which is why directed_distance and n_common_children kept leaking. So draw
-    # most candidates from observed sibling sets too: children of a VISIBLE parent.
-    # Same shape; the difference is that their common cause is in the graph, so a
-    # bidirected edge between them asserts confounding the reference model denies.
+    # A real clique is a sibling set: the observed children of a hidden root.
+    # Sibling sets are structurally distinctive (similar depth, short directed
+    # distances, shared children) and uniform random sets rarely look like that,
+    # which is why directed_distance and n_common_children leaked. Most candidates
+    # are therefore drawn from observed sibling sets: children of a visible parent.
+    # Same shape, but their common cause is in the graph, so a bidirected edge
+    # between them asserts confounding the reference model denies.
     sibling_pools = [sorted(cs) for cs in children.values() if len(cs) >= size]
     for j in range(n_candidates):
         if sibling_pools and j % 2 == 0:
@@ -170,19 +169,17 @@ def sample_phantom_clique(
     return best
 
 
-# Discrete features on which the matched spurious pair must agree EXACTLY.
-# These are the ones that leaked and that take few distinct values, so equality
-# is attainable when the graph contains a twin at all.
+# Discrete features the matched spurious pair must agree on exactly: the ones
+# that leaked, and few enough distinct values that equality is attainable.
 EXACT_MATCH_FEATURES = (
     "n_common_parents",
     "n_common_children",
     "directed_adjacent",
     "directed_distance",
-    # deg_sum and deg_min together determine the unordered degree pair, so matching
-    # both exactly makes {deg_u, deg_v} identical as a multiset between classes.
-    # Without them deg_u sat at 0.59 and deg_v at 0.44 -- an asymmetry that exists
-    # only because u,v are canonicalised alphabetically, i.e. the residual signal
-    # was riding on the name ordering rather than on structure.
+    # deg_sum and deg_min together fix the unordered degree pair, making
+    # {deg_u, deg_v} identical as a multiset between classes. Without them deg_u
+    # sat at 0.59 and deg_v at 0.44, an asymmetry that exists only because u,v are
+    # canonicalised alphabetically: the residual signal rode on name ordering.
     "deg_sum",
     "deg_min",
 )
@@ -209,13 +206,12 @@ def match_spurious_pairs(
     Returns (spurious_pairs, n_matched_approximately).
 
     Clique-level matching was too coarse: a real clique is the observed reach of a
-    hidden root, which can span a directed path, while no candidate clique
-    reproduced that -- `directed_distance` stayed at AUC 0.70. Matching pair for
-    pair against the ENTIRE candidate set is exhaustive at these graph sizes
-    (O(n^2) candidates, n <= ~20) and targets exactly the quantity `verify_band`
-    measures.
+    hidden root and can span a directed path, which no candidate clique reproduced,
+    leaving `directed_distance` at AUC 0.70. Matching pair against the entire
+    candidate set is exhaustive at these sizes (O(n^2) candidates, n <= ~20) and
+    targets exactly what `verify_band` measures.
 
-    Counts match one-for-one, so the two classes are balanced by construction.
+    Counts match one for one, so the classes are balanced by construction.
     """
     parents, children, dist, scales = ctx.parents, ctx.children, ctx.dist, ctx.scales
     vs = ctx.vertices
@@ -238,13 +234,11 @@ def match_spurious_pairs(
             if p in used:
                 continue
             cf = cand_feats[p]
-            # EXACT match required on the discrete features. Nearest-neighbour was
-            # not enough: in a graph of 8-15 observed vertices there is often no
-            # pair that merely resembles a given real pair, and the residual
-            # difference showed up as directed_distance AUC 0.65. Requiring
-            # equality makes those feature distributions identical between classes
-            # by construction; a real pair with no exact twin causes the instance
-            # to be REJECTED rather than approximately matched.
+            # Exact match on the discrete features. Nearest-neighbour was not enough: in a
+            # graph of 8-15 observed vertices there is often no pair merely resembling a
+            # given real pair, and the residual showed up as directed_distance AUC 0.65.
+            # Equality makes those distributions identical between classes; a real pair
+            # with no exact twin rejects the instance rather than matching approximately.
             if any(cf[f] != tf[f] for f in EXACT_MATCH_FEATURES):
                 continue
             d = sum(
@@ -254,12 +248,10 @@ def match_spurious_pairs(
             if d < best_d:
                 best_d, best = d, p
         if best is None:
-            # OPTION 3: fall back to nearest-neighbour for this pair instead of
-            # discarding the whole instance. Requiring an exact twin for EVERY real
-            # pair drove acceptance to 1.52%, mean k to 2.55 and left 8 usable
-            # ranking instances -- the band was bought by destroying the object of
-            # study. Best-effort keeps instances the size worth studying and leaves
-            # a declared structural residual instead.
+            # Fall back to nearest-neighbour for this pair rather than discarding the whole
+            # instance. Requiring an exact twin for every real pair drove acceptance to
+            # 1.52%, mean k to 2.55 and left 8 usable ranking instances. Best-effort keeps
+            # instances of the size worth studying and leaves a declared residual instead.
             for p in candidates:
                 if p in used:
                     continue

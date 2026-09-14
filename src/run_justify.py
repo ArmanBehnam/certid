@@ -1,25 +1,17 @@
-"""Justification-prompt variant: are the models unable to justify, or just not asked?
+"""Justification-prompt variant: cannot the models justify, or were they not asked?
 
-Paper section 5.5 reports that two of three frontier models return every correct
-refusal as exactly 25 characters -- the bare verdict line -- and that the third is
-silent on 74% of its own. It then concedes that a prompt explicitly asking for a
-justification would likely change this, and that we did not run one. The
-chain-of-thought faithfulness literature (Turpin et al.; Lanham et al.; Wang et al.
-2026) makes that concession a liability: a reviewer will ask whether the models
-cannot justify or were merely not asked.
+Under the plain verdict prompt two of three models return every correct refusal as
+the bare 25-character verdict line, and the third is silent on 74% of its own. That
+says nothing about capability unless a prompt that asks for a justification is also
+run, which is what this is.
 
-This answers it. ONE change to the prompt: after the verdict, ask for a brief
-justification naming the structural reason. Everything else is held fixed --
-the same 300 non-identifiable instances of the main pool, the same
-`parse_verdict`, the same temperature, the same 32,768-token budget.
-
-Deliberately NOT changed:
-  * the instance set
-  * `parse_verdict` -- if the verdict line format shifts under the new prompt,
-    that shows up as a PARSE FAILURE and is reported as one, rather than being
-    absorbed by loosening the parser
-  * `PATTERNS` and `analyse` -- imported from refusal_reasoning so the citation
-    rates are computed by identical code on both runs
+One change: after the verdict, ask for a brief justification naming the structural
+reason. Held fixed are the same 300 non-identifiable instances of the main pool,
+the same temperature and token budget, `parse_verdict`, and the `PATTERNS` and
+`analyse` imported from refusal_reasoning, so citation rates on both runs are
+computed by identical code. Leaving `parse_verdict` alone matters: if the verdict
+format shifts under the new prompt, it surfaces as a parse failure instead of
+being absorbed by a looser parser.
 
 Run:
     python src/run_justify.py --stage ask --model gemini-3.7-flash
@@ -47,8 +39,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS = ["gemini-3.7-flash", "gemini-3.1-pro-preview", "gpt-5.5-2026-04-23"]
 OPENAI_MODELS = {"gpt-5.5-2026-04-23"}
 
-# The verdict half is byte-identical to run_idbench.PROMPT's verdict half. Only
-# the trailing instruction differs: a justification is requested.
+# The verdict half is byte-identical to run_idbench.PROMPT; only the trailing
+# instruction differs, requesting a justification.
 JUSTIFY_PROMPT = """You are given a causal graph (an acyclic directed mixed graph) and a causal query.
 
 {graph}
@@ -139,8 +131,11 @@ def stage_ask(args) -> dict:
 
 
 def _verdict_stats(rows: list[dict]) -> dict:
-    """Accuracy on this all-non-identifiable set. Every instance's truth is False,
-    so accuracy == correct-refusal rate and any positive is a false claim."""
+    """Accuracy on this all-non-identifiable set.
+
+    Every instance's truth is False, so accuracy equals the correct-refusal rate and
+    any positive is a false claim.
+    """
     usable = [r for r in rows if r.get("predicted_identifiable") is not None]
     n = len(usable)
     correct = [r for r in usable if r["predicted_identifiable"] is False]

@@ -1,20 +1,19 @@
 """Independent re-verification of results/03_instances.jsonl.
 
-Every invariant below was also enforced during construction. This re-checks them
-from the written file against the oracle, so a bug in the builder's bookkeeping
-cannot silently define the ground truth the whole of Phase 4 rests on.
+Every invariant below was enforced during construction; this re-checks them from
+the written file against the oracle, so a bug in the builder's bookkeeping cannot
+silently define the ground truth the edge task rests on.
 
-Checks per instance:
+Per instance:
   1. real and spurious edge sets are disjoint and together are exactly the
      bidirected edges of the stored graph
   2. every real edge is a bidirected edge of the stored projected graph
-  3. Q is NOT identifiable in the stored graph (all instances are broken)
+  3. Q is not identifiable in the stored graph
   4. gating_label agrees with a fresh oracle call on the projected graph
-  5. repairable  -> gold is spurious-only, admissible, and minimal
-                    (no single edge can be put back)
-  6. unrepairable -> deleting EVERY spurious edge still leaves Q unidentifiable,
-                    which is what certifies "abstain"
-  7. counts of gold-consistent / deletes-real frontier elements match the file
+  5. repairable: gold is spurious-only, admissible and minimal
+  6. unrepairable: deleting every spurious edge still leaves Q unidentifiable,
+     which is what certifies abstain
+  7. counts of gold-consistent and deletes-real frontier elements match the file
   8. a sampled frontier element is admissible and minimal
 
 Run:  python src/verify_phase3.py [--limit N]

@@ -1,21 +1,19 @@
-"""Phase 2: frontier structure.
+"""Frontier structure: validation of the pruned enumeration, and a grid sweep.
 
-Two jobs.
+Validation runs the pruned enumeration against genuine exhaustive (all 2^k subsets
+sent to the oracle) at the largest feasible k, k in {12, 13}, i.e. 4096-8192
+subsets per instance, and requires exact set equality of the frontier rather than
+matching cardinality. Small k barely exercises the pruning, so agreement there
+would prove little.
 
-1. VALIDATION. Run the pruned enumeration against genuine exhaustive (all 2^k
-   subsets sent to the oracle) at the largest k that is feasible -- k in {12,13},
-   i.e. 4096-8192 subsets per instance -- and require EXACT SET EQUALITY of the
-   frontier, not matching cardinality. Small k barely exercises the pruning, so
-   agreement there would prove little.
+The grid enumerates the frontier of at least 500 non-identifiable instances per
+(n, p_bi) cell and records per instance: |bidirected(G)|, |F|, the size of every
+frontier element, whether all elements share a size, and the oracle cost split
+into true calls against subsets resolved by upward closure.
 
-2. GRID. Over cells of (n, p_bi), enumerate the frontier of >=500 non-identifiable
-   instances per cell and record, per instance: |bidirected(G)|, |F|, the size of
-   every frontier element, whether all elements share a size, and the oracle cost
-   split into true calls vs subsets resolved by upward closure.
-
-Instances with k > 15 cannot be done exhaustively and are rejected; the rejection
-rate is reported per cell because it truncates every |F| number in that cell.
-Those instances are covered separately by randomised greedy, which needs no cap.
+Instances with k > 15 cannot be done exhaustively and are rejected. The rejection
+rate is reported per cell because it truncates every |F| number there; those
+instances are covered separately by randomised greedy, which needs no cap.
 
 Run:
     python src/run_phase2.py --stage validate --instances 300
@@ -168,9 +166,9 @@ def _grid_worker(job):
             subsets_total=res.subsets_total,
         ))
 
-    # Separately: instances the k cap excluded, via randomised greedy (no cap).
-    # Only attempted where k > MAX_EXHAUSTIVE_K is actually reachable -- for n=6
-    # the maximum possible k is 15, so there is nothing to sample.
+    # Instances the k cap excluded, via randomised greedy, which has no cap. Only
+    # attempted where k > MAX_EXHAUSTIVE_K is reachable: for n=6 the maximum
+    # possible k is 15, so there is nothing to sample.
     st_big = AcceptanceStats()
     max_possible_k = n * (n - 1) // 2
     big_k_status = "ok"
@@ -253,9 +251,9 @@ def _summarise_cell(cell: dict) -> dict:
 
 def stage_grid(per_cell: int, workers: int, chunks_per_cell: int = 4) -> dict:
     t0 = time.perf_counter()
-    # Chunk each cell across several jobs. One worker per cell would leave the
-    # slow cells (large n, large p_bi, so k near the cap) serialised while the
-    # cheap cells finish immediately.
+    # Chunk each cell across several jobs. One worker per cell would leave the slow
+    # cells (large n and p_bi, so k near the cap) serialised while the cheap cells
+    # finish immediately.
     jobs = []
     for i, n in enumerate(GRID_N):
         for j, p_bi in enumerate(GRID_P_BI):
@@ -356,10 +354,9 @@ def _greedy_recall_worker(job):
         if inst is None:
             continue
         g, x, y = inst.graph, [inst.x], [inst.y]
-        # Ground truth: the pruned enumeration, which was shown set-equal to
-        # genuine exhaustive on 294 instances at k=12,13 (0 mismatches). Its
-        # correctness argument does not depend on k, so it is usable above 15
-        # where full exhaustive would cost 2^k oracle calls.
+        # Ground truth is the pruned enumeration, shown set-equal to genuine exhaustive
+        # on 294 instances at k=12,13. Its correctness argument does not depend on k, so
+        # it is usable above 15 where full exhaustive would cost 2^k oracle calls.
         try:
             truth = set(frontier_pruned(g, x, y, Oracle(), max_k=None,
                                         query_budget=400_000).frontier)
@@ -369,8 +366,8 @@ def _greedy_recall_worker(job):
         if not truth:
             continue
         row = dict(n=n, p_bi=p_bi, k=len(g.bidirected), true_frontier=len(truth))
-        # one rng stream, reused across levels by taking prefixes: level R uses
-        # the first R restarts, so levels are nested and comparable
+        # one rng stream, reused across levels by taking prefixes: level R uses the first
+        # R restarts, so levels are nested and comparable
         o = Oracle()
         rg = random.Random(seed * 31 + len(rows))
         found: set[int] = set()

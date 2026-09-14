@@ -1,15 +1,14 @@
 """Plottable data for the scale-experiment figure.
 
-Per model x graph size: accuracy and false-claim rate with percentile bootstrap
-CIs over instances, recomputed from the per-instance records (never from the
-metrics JSONs -- see PROVENANCE.md section 1).
+Per model and graph size: accuracy and false-claim rate with percentile bootstrap
+CIs over instances, recomputed from the per-instance records rather than the
+metrics JSONs (PROVENANCE.md section 1).
 
-Two denominators, reported separately because they differ by 2x:
-  * accuracy is over all scored instances in the cell (~100)
-  * false-claim rate is over the NON-IDENTIFIABLE scored instances (~50),
-    since a false claim is only possible there.
-The CI for false-claim is therefore wider, and the CSV carries both n's so the
-error bars can be sized from the right one.
+The two denominators differ by a factor of two and are reported separately:
+accuracy is over all scored instances in the cell, about 100; false-claim rate is
+over the non-identifiable scored instances, about 50, since a false claim is only
+possible there. The false-claim CI is correspondingly wider, and the CSV carries
+both counts so error bars can be sized from the right one.
 
 Writes results/08_scale_figure.csv.
 """

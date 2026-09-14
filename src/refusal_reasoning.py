@@ -1,16 +1,16 @@
-"""Reason quality on CORRECT refusals: what does a model say when it is right?
+"""Reason quality on correct refusals: what does a model say when it is right?
 
 A correct refusal is an instance where the query is provably not identifiable and
 the model said so. The question is whether the verdict came with an inspectable
-justification naming a real obstruction (a bow arc, a hedge, a c-component), or
-with nothing at all.
+justification naming a real obstruction (a bow arc, a hedge, a c-component) or
+with nothing.
 
-This is descriptive only. The keyword rates below say how often a term APPEARS,
-not whether the obstruction cited is the correct one for that graph -- checking
-that requires reading the graph, and was done by hand on a handful of cases
-(recorded in `hand_checked` below). No correctness rate is claimed or implied.
+Descriptive only. The keyword rates say how often a term appears, not whether the
+obstruction cited is the right one for that graph; checking that means reading the
+graph, done by hand on the few cases in `hand_checked`. No correctness rate is
+claimed.
 
-Patterns are written out in the output so the percentages are reproducible.
+Patterns are written into the output so the percentages are reproducible.
 
 Run:  python src/refusal_reasoning.py
 """
@@ -26,9 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 MODELS = ["gemini-3.7-flash", "gemini-3.1-pro-preview", "gpt-5.5-2026-04-23"]
 
-# Raw per-instance records per model. All three ran the SAME prompt on the SAME
-# 600-instance main pool, so the comparison is like-for-like; only the filename
-# convention differs, because the second vendor was added later.
+# Raw per-instance records per model. All three ran the same prompt on the same
+# 600-instance main pool; only the filename convention differs, because the
+# second vendor was added later.
 SOURCES = {
     "gemini-3.7-flash": "06_idbench__gemini-3.7-flash__named.jsonl",
     "gemini-3.1-pro-preview": "06_idbench__gemini-3.1-pro-preview__named.jsonl",
@@ -46,9 +46,9 @@ PATTERNS = {
     "collider": r"collider",
 }
 
-# Cases verified BY HAND against the graph. Two of five sampled could be fully
+# Cases verified by hand against the graph. Two of five sampled could be fully
 # checked from the reply text; the other three were reasoned but not resolvable
-# within the excerpt read. This is a spot check, not an audit.
+# within the excerpt read. A spot check, not an audit.
 HAND_CHECKED = [
     {
         "model": "gemini-3.1-pro-preview",
@@ -98,10 +98,9 @@ def analyse(rows: list[dict]) -> dict:
         if any(re.search(p, (r.get("response") or "").lower())
                for p in PATTERNS.values())
     )
-    # The mean is misleading on its own: the length distribution is bimodal. A
-    # reply of exactly "VERDICT: NOT IDENTIFIABLE" is 25 characters and carries no
-    # justification at all, so count those separately rather than letting a long
-    # minority pull the mean up and imply the model reasons routinely.
+    # The length distribution is bimodal, so the mean alone misleads: a reply of
+    # exactly the 25-character verdict line carries no justification at all.
+    # Those are counted separately.
     verdict_only = sum(1 for x in lengths if x <= 30)
     return {
         "n_correct_refusals": n,

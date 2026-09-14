@@ -1,18 +1,12 @@
-"""Phase 4 scoring runner. Scoring is expensive; evaluation is cheap.
+"""Scoring runner: scoring is expensive, evaluation is cheap.
 
-This script only PRODUCES SCORES and writes them to results/04_scores/. All
-metrics are computed separately by report_phase4.py, so the evaluation can be
-re-run and revised without paying for inference again.
+Produces scores only, into results/04_scores/. Metrics are computed separately, so
+the evaluation can be revised without paying for inference again.
 
 Conditions:
-  published  -- the five published networks (results/03_instances.jsonl)
-  scrambled  -- same structure, variable names replaced by V1..Vn (ablation)
-  novel      -- hand-authored domains (results/05_novel_instances.jsonl)
-
-Run:
-    python src/run_phase4.py --stage baselines --condition published
-    python src/run_phase4.py --stage llm --condition published --model Qwen/Qwen2.5-0.5B-Instruct
-    python src/run_phase4.py --stage cot --condition published --model ... --subsample 150
+  published  the five published networks (results/03_instances.jsonl)
+  scrambled  same structure, variable names replaced by V1..Vn
+  novel      hand-authored domains (results/05_novel_instances.jsonl)
 """
 
 from __future__ import annotations

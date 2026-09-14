@@ -1,19 +1,16 @@
 """Numeric estimand check for every identifiable known-answer case.
 
-For each case the paper calls identifiable:
-  1. build N random discrete SCMs compatible with the ADMG (latents materialised),
-  2. compute the exact ground-truth interventional distribution by mutilation,
-  3. evaluate y0's returned estimand against the exact observational distribution,
-  4. compare.
+For each case: build N random discrete SCMs compatible with the ADMG, compute the
+exact interventional distribution by mutilation, evaluate y0's returned estimand
+against the exact observational distribution, and compare. A correct estimand must
+match in every compatible SCM; one that does not refutes it. Ground truth comes
+from the SCM, not from any identification algorithm, so the check is independent
+of both packages.
 
-A correct estimand must match the truth in EVERY compatible SCM. One SCM where it
-does not refutes it. This check is independent of both packages: the ground truth
-comes from the SCM, not from any identification algorithm.
-
-The harness itself is validated first on three closed forms whose correctness is
-not in question (back-door adjustment, front-door, and naive conditioning, the
-last of which must FAIL). If those validations do not come out right, nothing
-below is trustworthy and the script says so.
+The harness is validated first on three closed forms whose correctness is not in
+question: back-door adjustment, front-door, and naive conditioning, which must
+fail. If those do not come out right, nothing below is trustworthy and the script
+says so.
 
 Writes results/01_estimand_checks.json.
 """

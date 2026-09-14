@@ -1,23 +1,18 @@
 """Designed repeat-sampling: how stable is a temperature-0 verdict?
 
-Paper section 5.3 currently reports 7 verdict flips out of 301 repeated prompts
-(2.33%). That set is OPPORTUNISTIC -- those prompts happened to be issued twice
-during development, typically after an error or a resumed run, so the repeated
-subset is not random and may correlate with difficulty. A reviewer can fairly
-object to it.
+The flip rate measured from the call logs is opportunistic: those prompts happened
+to be issued twice during development, typically after an error or a resumed run,
+so the repeated subset is not random and may correlate with difficulty. This is
+the designed replacement.
 
-This replaces it with a designed measurement:
   * 200 instances from the main pool, stratified 100 identifiable / 100 not
   * 3 samples per instance per model, temperature 0
-  * FRESH calls -- the client is constructed with use_cache=False, so repeats of
-    an identical prompt are not served from the response cache. Without that the
+  * fresh calls, with the client constructed use_cache=False. Without that the
     three samples would be identical by construction and measure nothing.
 
-Reported:
-  * fraction of instances whose 3 samples are not unanimous, with bootstrap CI
-  * pairwise verdict flip rate (comparable to the opportunistic 2.33%)
-  * whether disagreement concentrates in any difficulty stratum
-  * accuracy of 3-sample majority vote vs single-sample accuracy
+Reported: the fraction of instances whose 3 samples are not unanimous with a
+bootstrap CI, the pairwise flip rate, whether disagreement concentrates in any
+difficulty stratum, and 3-sample majority vote against single-sample accuracy.
 
 Run:
     python src/run_repeat.py --stage ask --model gemini-3.7-flash

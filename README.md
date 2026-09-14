@@ -29,9 +29,9 @@ pip install --no-deps ananke-causal==0.5.0
 ```
 
 The second `pip install` is deliberate. `ananke-causal` declares `numpy<2` and
-`pandas<2`, which have no wheels for Python 3.12 and fail to build. Its
-identification code is correct against the modern versions, so it is installed
-without its declared dependencies. Do not merge it into `requirements.txt`.
+`pandas<2`, which have no wheels for Python 3.12. Its identification code runs
+correctly against the modern versions, so it is installed without its declared
+dependencies. Do not merge it into `requirements.txt`.
 
 Verify the install:
 
@@ -39,12 +39,12 @@ Verify the install:
 python src/probe_implementations.py 200 50
 ```
 
-This runs both implementations on six textbook cases and 200 random graphs and
-prints the agreement count. It takes about 20 seconds and needs no key.
+Both implementations on six textbook cases and 200 random graphs, printing the
+agreement count. About 20 seconds, no key.
 
-`requirements.txt` pins the packages the code imports. Their own dependencies
-are resolved by pip at install time and may differ in patch version from the
-original environment; none of the reported numbers depend on them.
+`requirements.txt` pins the packages the code imports. Their own dependencies are
+resolved by pip and may differ in patch version from the original environment; no
+reported number depends on them.
 
 For the local open-weights scorers (small-model table only):
 
@@ -63,17 +63,16 @@ environment or from `.env`.
 
 ## Two ways to reproduce a number
 
-Every number in the paper can be recomputed without any API key. The model
-responses are stored verbatim in `results/*.jsonl`, and the `score` and `report`
-stages below read those files. This is the path a reviewer should use.
+Every number can be recomputed without an API key: the model responses are stored
+verbatim in `results/*.jsonl`, and the `score` and `report` stages read those
+files. That is the path to use.
 
 Re-running an `ask` stage sends new requests to a hosted model. It costs money,
 takes hours for the larger runs, and does not return the same responses (see
-"Reproducibility of API results" below). Nothing in the paper depends on
-re-running an `ask` stage.
+"Reproducibility of API results"). No reported number depends on re-running one.
 
-All commands are run from the repository root. Runtimes are wall clock on a
-16-core CPU machine.
+All commands run from the repository root. Runtimes are wall clock on a 16-core
+CPU machine.
 
 ## Regenerating the instances
 
@@ -87,23 +86,21 @@ python src/run_phase3.py --per-network 40 --workers 14 --chunks-per-network 2   
 python src/run_novel.py                                  # novel-domain edge task, about 2 min
 ```
 
-Each script writes to `results/` and overwrites the shipped file of the same
-name. Generation is seeded; the seeds are constants at the top of each script.
-In a fresh environment, `06_idbench_instances.jsonl` and
-`08_scale_instances.jsonl` rebuilt byte for byte identical to the shipped files
-(checked by SHA-256).
+Each script writes to `results/` and overwrites the shipped file of the same name.
+Generation is seeded, with the seeds as constants at the top of each script. In a
+fresh environment `06_idbench_instances.jsonl` and `08_scale_instances.jsonl`
+rebuilt byte for byte identical to the shipped files, checked by SHA-256.
 
-The published family and the semi-synthetic instances load five Bayesian
-networks through `pgmpy.utils.get_example_model`, which downloads them from the
-bnlearn repository on first use and caches them. The first run of
-`run_idbench.py --stage build` or `run_phase3.py` therefore needs network access.
-Later runs do not.
+The published family and the semi-synthetic instances load five Bayesian networks
+through `pgmpy.utils.get_example_model`, which downloads them from the bnlearn
+repository on first use and caches them, so the first run of `run_idbench.py
+--stage build` or `run_phase3.py` needs network access.
 
 ## Reproducing each result
 
-Listed by result. Each line names the script, the file it writes, whether a
-hosted-model key is needed, and the measured runtime. Scripts with a `--stage`
-option run one stage per invocation; stages must run in the order shown.
+By result: the script, the file it writes, whether a hosted-model key is needed,
+and the measured runtime. Scripts with a `--stage` option run one stage per
+invocation, in the order shown.
 
 **Implementation survey and cross-implementation agreement.**
 `python src/probe_implementations.py` writes `results/00_implementations_probe.json`.
@@ -133,9 +130,8 @@ No key for any of these.
 **Semi-synthetic construction and the structural band.**
 `python src/run_phase3.py --per-network 40 --workers 14 --chunks-per-network 2`, 8 min.
 `python src/check_band.py results/03_instances.jsonl` writes `results/03_band_check.json`, under 1 min.
-This script exits with code 3 when the structural AUC is outside the band it
-tests for. The shipped build is outside the band (pooled AUC 0.6515), so exit
-code 3 is the expected result and is not a failure of the script.
+That script exits 3 when the structural AUC is outside the band it tests for. The
+shipped build is outside it (pooled AUC 0.6515), so exit 3 is expected.
 `python src/verify_phase3.py` re-verifies every instance against a fresh oracle.
 No key.
 
@@ -202,20 +198,18 @@ expression `y0` returns, per outcome cell.
 **Truncation audit.**
 `python src/truncation_audit.py` writes `results/13_truncation_audit.json`. No key,
 under 1 min. Joins every verdict row of the main pool, the scale grid, the
-justification variant and the repeat-sampling study to its record in
-`logs/llm/` and reports which responses were cut off by the output budget, by
-which route each verdict was parsed, and the shipped metrics both as they stand
-and with the truncated responses excluded. The shipped metrics files are not
-changed.
+justification variant and the repeat-sampling study to its record in `logs/llm/`,
+and reports which responses the output budget cut off, by which route each verdict
+was parsed, and the shipped metrics both as they stand and with truncated
+responses excluded. No shipped metrics file is changed.
 
 ## The two identification implementations
 
-Labels come from `src/oracle.py`. It runs the same query through `y0` 0.2.11
-(`y0.algorithm.identify.identify_outcomes`) and `ananke-causal` 0.5.0
-(`ananke.identification.OneLineID`). If the two verdicts differ it writes both
-graph encodings and both answers to `logs/` and raises. It never picks a winner.
-Every result file that used the oracle records `disagreements` and
-`backend_errors` in its `oracle` block; both are zero throughout.
+Labels come from `src/oracle.py`, which runs the same query through `y0` 0.2.11
+(`identify_outcomes`) and `ananke-causal` 0.5.0 (`OneLineID`). If the verdicts
+differ it writes both graph encodings and both answers to `logs/` and raises,
+never picking a winner. Every result file that used the oracle records
+`disagreements` and `backend_errors`; both are zero throughout.
 
 To check agreement yourself:
 
@@ -225,34 +219,34 @@ python src/run_known_answers.py
 ```
 
 The first compares the two implementations on 20,000 random graphs. The second
-compares both against verdicts and, where a paper states one, estimands taken
-from the primary literature, listed with sources in `src/known_answers.py`.
+compares both against verdicts, and where a paper states one against estimands,
+taken from the primary literature and listed with sources in
+`src/known_answers.py`.
 
-Two limitations are recorded in `results/PROVENANCE.md`. `y0` returned a
-numerically incorrect estimand on two of the known-answer cases; the artifact
-never consumes a `y0` estimand for any reported number. And the estimand grader
-checks `P(y | do(x=1))` only, on two random SCM draws, with an absolute
-tolerance of 1e-9.
+Two limitations are recorded in `results/PROVENANCE.md`. `y0` returns a
+numerically incorrect estimand on five instances, two from the known-answer set
+and three from the main pool; the artifact never consumes a `y0` estimand for any
+reported number. And the estimand grader checks `P(y | do(x=1))` only, on two
+random SCM draws, with an absolute tolerance of 1e-9.
 
 ## Reproducibility of API results
 
 Results from hosted models are not exactly reproducible, for two reasons.
 
-Two of the three endpoints are floating aliases. `gemini-3.7-flash` and
-`gemini-3.1-pro-preview` name whatever model the vendor serves under those
-strings on the day of the call, and the Gemini API does not return a served-model
-identifier. `gpt-5.5-2026-04-23` is a dated snapshot, and the OpenAI API echoes
-it on every response; the echoed identifier is logged per call.
+Two of the three endpoints are floating aliases: `gemini-3.7-flash` and
+`gemini-3.1-pro-preview` name whatever the vendor serves under those strings on
+the day of the call, and the Gemini API returns no served-model identifier.
+`gpt-5.5-2026-04-23` is a dated snapshot, and the OpenAI API echoes it on every
+response; the echo is logged per call.
 
 Verdicts are not stable under repetition at temperature zero. On 200 instances
 with three fresh samples each, `gemini-3.7-flash` gave non-unanimous verdicts on
 4.5% of instances and `gemini-3.1-pro-preview` on 2.5%. The measurement is in
 `results/09_repeat_sampling.json`.
 
-For this reason every hosted-model figure in the paper is derived from the
-stored responses in `results/`, and the paper reports them as single samples.
-`results/PROVENANCE.md` records which files back which numbers, which runs were
-superseded, and why.
+Every hosted-model figure is therefore derived from the stored responses in
+`results/` and reported as a single sample. `results/PROVENANCE.md` records which
+files back which numbers, and which runs were superseded.
 
 ## Directory layout
 

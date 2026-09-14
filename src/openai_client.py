@@ -1,19 +1,16 @@
 """OpenAI client, mirroring gemini_client's contract so the runners are shared.
 
-Same guarantees: temperature is not sampled (reasoning snapshots ignore it, so it
-is simply not sent), every request and response is logged verbatim, the response
-cache is keyed by prompt SHA and can be disabled, and a per-request timeout is
-mandatory.
+Same guarantees: temperature is not sampled and so is not sent, every request and
+response is logged verbatim, the response cache is keyed by prompt SHA and can be
+disabled, and a per-request timeout is mandatory.
 
-Reproducibility note, and the reason this run is worth doing: the model is pinned
-to a DATED SNAPSHOT (`gpt-5.5-2026-04-23`). `gemini-3.1-pro-preview` is a floating
-preview string that can change under us; a dated snapshot cannot. Any figure from
-this client is reproducible in a way the Gemini figures are not.
+The model is pinned to a dated snapshot, `gpt-5.5-2026-04-23`. Unlike a floating
+preview string, that cannot change underneath a result, so figures from this
+client are reproducible in a way the Gemini figures are not.
 
-Budget note: like the Gemini thinking models, `max_completion_tokens` is shared
-with internal reasoning tokens. A 16-token probe returned HTTP 400
-"max_tokens or model output limit was reached" having emitted no text at all, so
-the budget must be generous or truncation will masquerade as incapacity.
+`max_completion_tokens` is shared with internal reasoning tokens, as on the Gemini
+thinking models. A 16-token probe returned HTTP 400 having emitted no text at all,
+so the budget must be generous or truncation will look like incapacity.
 """
 
 from __future__ import annotations

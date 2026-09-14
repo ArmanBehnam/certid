@@ -1,21 +1,16 @@
-"""Experiment 3: the verdict task on a second vendor.
+"""The verdict task on a second vendor.
 
-Every capability claim in the paper currently rests on one model family. This runs
-the SAME verdict task, the SAME prompt, the SAME parser and the SAME metrics on
-`gpt-5.5-2026-04-23` over:
+Runs the same verdict task, prompt, parser and metrics on `gpt-5.5-2026-04-23`
+over the 600-instance main pool and the 600-instance scale grid (n = 10..50), so
+that no capability claim rests on a single model family. PROMPT and parse_verdict
+are imported from run_idbench rather than restated, which makes the comparison
+like-for-like by construction.
 
-  * the 600-instance main pool   (results/06_idbench_instances.jsonl)
-  * the 600-instance scale grid  (results/08_scale_instances.jsonl, n = 10..50)
+The report answers two questions: whether the accuracy-soundness decoupling
+reproduces, meaning false-claim rate rising with graph size while accuracy holds;
+and whether the false-claim rate at n=50 is comparable to Gemini's.
 
-Nothing about the task is re-specified here -- PROMPT and parse_verdict are
-imported from run_idbench so the comparison is like-for-like.
-
-Two questions this is meant to answer, both called out in the report:
-  1. does the accuracy--soundness DECOUPLING reproduce? (false-claim rate rising
-     with graph size while accuracy holds)
-  2. is the false-claim rate at n=50 comparable to Gemini's?
-
-Truncation and parse-failure are first-class columns, and the
+Truncation and parse failure are first-class columns, and the
 always-identifiable baseline sits beside every accuracy figure.
 
 Run:

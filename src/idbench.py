@@ -1,19 +1,18 @@
 """The identifiability benchmark: can a model decide if P(y|do(x)) is identifiable?
 
-This task has NO construction risk. Take any ADMG and any query, call the ID
-oracle, and the label is a theorem -- no latent projection, no phantom edges, no
-structural matching, nothing to leak. Instances are unlimited, difficulty is
-controllable, and ground truth is exact.
+The label is a theorem about any ADMG and query, so there is no construction to
+leak: no latent projection, no phantom edges, no structural matching. Instances
+are unlimited and difficulty is controllable.
 
-Two instance families:
-  random    -- Erdos-Renyi ADMGs over a grid of (n, p_bi)
-  published -- latent projections of the five bnlearn networks, so the variables
-               carry real names. Used for the scrambling ablation: this task is
-               pure structure, so replacing names with symbols should NOT change
-               performance. If it does, the model is matching memorised graphs.
+Two families:
+  random     Erdos-Renyi ADMGs over a grid of (n, p_bi).
+  published  latent projections of the five bnlearn networks, so variables carry
+             real names. Used for the scrambling ablation: the task is pure
+             structure, so replacing names with symbols should not change
+             performance; if it does, the model is matching memorised graphs.
 
-Both families are balanced identifiable/non-identifiable by construction, and the
-natural (pre-balancing) rate is reported separately so the balance is not mistaken
+Both families are balanced identifiable/non-identifiable by construction. The
+natural pre-balancing rate is reported separately so the balance is not mistaken
 for a property of the population.
 """
 
@@ -57,9 +56,8 @@ def serialise(g: ADMG, x: str, y: str) -> str:
 def scramble(g: ADMG, x: str, y: str) -> tuple[ADMG, str, str, dict]:
     """Replace variable names with neutral symbols, keeping structure identical.
 
-    Deterministic in the sorted vertex order, so the mapping does not itself carry
-    information. Identifiability is invariant under renaming, so the label is
-    unchanged -- which is exactly what makes this a clean ablation.
+    Deterministic in the sorted vertex order, so the mapping carries no information.
+    Identifiability is invariant under renaming, so the label is unchanged.
     """
     mapping = {v: f"V{i + 1}" for i, v in enumerate(g.vertices)}
     g2 = ADMG.create(
@@ -76,9 +74,8 @@ def scramble(g: ADMG, x: str, y: str) -> tuple[ADMG, str, str, dict]:
 def _ancestor_pairs(g: ADMG):
     """All (x, y) with x a strict ancestor of y.
 
-    Computes each vertex's descendant set ONCE. Calling g.descendants() inside the
-    pair loop made this O(n^3) per attempt, which on hepar2's 70 vertices was the
-    dominant cost of building the pool.
+    Each vertex's descendant set is computed once; calling g.descendants() inside the
+    pair loop is O(n^3) per attempt and dominated pool construction on hepar2.
     """
     children: dict[str, list[str]] = {v: [] for v in g.vertices}
     for u, v in g.directed:
@@ -119,12 +116,12 @@ def sample_published_instance(
     if not pairs:
         return None
     x, y = pairs[rng.randrange(len(pairs))]
-    # The published networks are far too large to show whole (hepar2 projects onto
-    # ~65 observed vertices), so restrict to An(Y). Sound: identifiability of
-    # P(y|do(x)) is unchanged by dropping non-ancestors of Y (ID line 2, verified
-    # against the oracle on 3,979 instances, 0 mismatches). The RANDOM family is
-    # shown unrestricted, since there n controls difficulty directly and
-    # restricting collapsed it to a mean of 3.77 vertices.
+    # The published networks are too large to show whole (hepar2 projects onto
+    # ~65 observed vertices), so restrict to An(Y): identifiability of P(y|do(x))
+    # is unchanged by dropping non-ancestors of Y (ID line 2, checked against the
+    # oracle on 3,979 instances). The random family is shown unrestricted, since
+    # there n controls difficulty directly and restricting collapsed it to a mean
+    # of 3.77 vertices.
     g = g.induced_subgraph(g.ancestors([y]))
     if not (4 <= len(g.vertices) <= max_n):
         return None

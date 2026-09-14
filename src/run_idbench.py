@@ -1,25 +1,22 @@
 """Run the identifiability benchmark against a model, and score it.
 
 Metrics
-  accuracy            -- on the identifiable / not-identifiable decision
-  false_claim_rate    -- asserted IDENTIFIABLE when it provably is not. This is
-                         the headline: an unsound claim, not a missed opportunity.
-  miss_rate           -- asserted NOT identifiable when it is. Conservative error.
-  estimand_correct    -- among TRUE POSITIVES (correctly said identifiable), does
-                         the returned formula actually compute P(y|do(x))?
-                         Checked numerically against exact discrete-SCM ground
-                         truth over several SCMs, via the same evaluator that
-                         checked y0's own estimands.
-  parse_failure_rate  -- model claimed identifiable but produced no estimand
-                         conforming to the grammar. Reported, never retried and
-                         never imputed.
+  accuracy            on the identifiable / not-identifiable decision.
+  false_claim_rate    asserted identifiable when it provably is not. The headline
+                      error: an unsound claim, not a missed opportunity.
+  miss_rate           asserted not identifiable when it is. Conservative error.
+  estimand_correct    among true positives, does the returned formula compute
+                      P(y|do(x))? Checked numerically against exact discrete-SCM
+                      ground truth, with the evaluator used on y0's estimands.
+  parse_failure_rate  claimed identifiable but produced no estimand conforming to
+                      the grammar. Reported, never retried and never imputed.
 
-Our system scores 1.0 on the decision by construction, because it calls ID. The
-comparison is a frontier model against a certified procedure.
+A procedure that calls ID scores 1.0 on the decision by construction, so the
+comparison is a model against a certified procedure.
 
 Run:
     python src/run_idbench.py --stage build
-    python src/run_idbench.py --stage ask --model gemini-2.5-pro --condition named
+    python src/run_idbench.py --stage ask --model gemini-3.7-flash --condition named
 """
 
 from __future__ import annotations
@@ -84,14 +81,14 @@ Use only the variable names listed above. Do not include the intervened variable
 def parse_verdict(text: str, has_estimand: bool = False):
     """IDENTIFIABLE / NOT IDENTIFIABLE / None.
 
-    'NOT' is checked first so the substring 'IDENTIFIABLE' inside
-    'NOT IDENTIFIABLE' cannot win.
+    'NOT' is tested first so the substring 'IDENTIFIABLE' inside 'NOT IDENTIFIABLE'
+    cannot win.
 
-    Fallback: a reply that omits the VERDICT line but does supply a parseable
-    estimand is counted as an IDENTIFIABLE claim, because asserting a formula for
-    P(y|do(x)) *is* the claim that it is identifiable. Reasoning models sometimes
-    spend their budget thinking and emit only the JSON. How often this fallback
-    fires is recorded (`verdict_from_estimand_fallback`) rather than hidden."""
+    A reply with no VERDICT line but a parseable estimand counts as an identifiable
+    claim, since asserting a formula for P(y|do(x)) is that claim. Reasoning models
+    sometimes spend their budget thinking and emit only the JSON. How often this
+    fires is recorded in `verdict_from_estimand_fallback`.
+    """
     up = text.upper()
     idx = up.find("VERDICT")
     window = up[idx:idx + 120] if idx >= 0 else up
@@ -107,10 +104,10 @@ def parse_verdict(text: str, has_estimand: bool = False):
 
 
 # Enumeration cost guards. The exact SCM materialises one latent per bidirected
-# edge, so the joint enumeration is 2^(n + k), and each vertex's CPT is a table
-# over 2^(#parents) configurations. Dense instances at n=9 reach k=14+, which is
-# what killed a worker in the process pool. These caps skip such instances with a
-# recorded reason rather than degrading the check that does run.
+# edge, so the joint is 2^(n + k) and each CPT is a table over 2^(#parents)
+# configurations. Dense instances at n=9 reach k=14 and up, which exhausted a
+# pool worker. These caps skip such instances with a recorded reason rather
+# than degrading the check that does run.
 MAX_ENUM_BITS = 22          # 2^22 ~ 4.2M joint configurations
 MAX_PARENT_BITS = 18
 
@@ -206,9 +203,8 @@ def stage_ask(args) -> dict:
     if args.condition == "scrambled":
         rows = [r for r in rows if r["family"] == "published"]
     if args.subset:
-        # The pool is written cell by cell, so a plain head-slice would take only
-        # the easiest cells. Even spacing keeps the (n, p_bi) grid and the
-        # identifiable/non-identifiable balance roughly intact.
+        # The pool is written cell by cell, so a head-slice would take only the easiest
+        # cells. Even spacing keeps the (n, p_bi) grid and the label balance intact.
         step = max(1, len(rows) / args.subset)
         rows = [rows[int(i * step)] for i in range(min(args.subset, len(rows)))]
     elif args.limit:
@@ -269,9 +265,8 @@ def stage_ask(args) -> dict:
         return row
 
     if args.concurrency > 1:
-        # API latency, not compute: pro averages 41s per call, so 600 sequential
-        # calls is ~7h of pure waiting. Threads recover that; the SCM bottleneck is
-        # separate and is handled by --stage score.
+        # API latency, not compute: pro averages 41s per call, so 600 sequential calls
+        # is about 7h of waiting. The SCM bottleneck is separate, in --stage score.
         import concurrent.futures as cf
 
         prepared = [build_prompt(r) for r in rows]
@@ -344,11 +339,9 @@ def stage_ask(args) -> dict:
                     row["estimand_parse_error"] = str(e)
             else:
                 row["estimand_node"] = node0
-        # The numeric estimand check is deliberately NOT done here. It is 2^n
-        # enumeration over ~450 latent configurations and dominated wall-clock
-        # (8s of API against ~30s total per instance). `--stage score` does it
-        # offline and in parallel, so the API stage stays fast and the check keeps
-        # its full resolution.
+        # The numeric estimand check does not run here. It is a 2^(n+k) enumeration and
+        # dominated wall-clock (8s of API against ~30s per instance). --stage score does
+        # it offline and in parallel, keeping the API stage fast and the check exact.
         out.append(row)
         with dest.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row) + "\n")
@@ -459,11 +452,10 @@ def _score_one(job):
 
 
 def stage_score(args) -> dict:
-    """Numeric estimand checking + metrics, offline from the saved responses.
+    """Numeric estimand checking and metrics, offline from the saved responses.
 
-    Embarrassingly parallel across instances: each check is an independent
-    enumeration. Parallelising is what makes SCM_MAX_N = 9 affordable, rather than
-    weakening the verification to save wall-clock.
+    Parallel across instances: each check is an independent enumeration, which is
+    what makes SCM_MAX_N = 9 affordable without weakening the check.
     """
     import concurrent.futures as cf
 
@@ -482,9 +474,8 @@ def stage_score(args) -> dict:
     ]
     n_checked = len(jobs)
     if jobs:
-        # submit/as_completed rather than map: a worker that dies (the enumeration
-        # can be memory-hungry) must mark that one instance unchecked, not abort
-        # the whole scoring run.
+        # submit/as_completed rather than map: a worker that dies, and the enumeration
+        # can be memory-hungry, must mark one instance unchecked, not abort the run.
         with cf.ProcessPoolExecutor(max_workers=args.workers) as pool:
             futs = {pool.submit(_score_one, j): j[0] for j in jobs}
             for done, fut in enumerate(cf.as_completed(futs), start=1):

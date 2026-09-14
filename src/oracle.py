@@ -1,20 +1,13 @@
 """The identification oracle.
 
-`Oracle.is_identifiable(G, X, Y)` asks BOTH ananke and y0 whether P(Y | do(X)) is
-identifiable in the ADMG G.
+`Oracle.is_identifiable(G, X, Y)` asks both ananke and y0 whether P(Y | do(X)) is
+identifiable in G. On disagreement it dumps both graph encodings and both answers
+to logs/ and raises; it never picks a winner.
 
-  * They agree   -> return the answer.
-  * They disagree -> dump a full diagnostic (both graph encodings, both answers,
-                     both tracebacks) to logs/ and raise OracleDisagreement.
-
-Per the brief: on disagreement we stop. We do not pick a winner.
-
-Counters. Three different numbers get reported and they are not interchangeable:
-  queries        - calls to is_identifiable(), including cache hits
-  cache_hits     - queries answered from the memo table
-  backend_calls  - actual invocations of a package (= 2 * cache misses)
-Phase 2 additionally counts subsets resolved by upward closure, which never reach
-this class at all.
+The three counters are not interchangeable: `queries` counts calls including
+cache hits, `cache_hits` those served from the memo table, and `backend_calls`
+actual package invocations (two per cache miss). Subsets that run_phase2 resolves
+by upward closure never reach this class.
 """
 
 from __future__ import annotations
@@ -36,7 +29,7 @@ class OracleDisagreement(RuntimeError):
 
 
 class OracleBackendError(RuntimeError):
-    """A backend raised. We do not silently treat this as 'not identifiable'."""
+    """A backend raised; never silently read as 'not identifiable'."""
 
 
 # --------------------------------------------------------------------- backends
@@ -168,11 +161,10 @@ class Oracle:
         return val
 
     def get_hedge(self, g: ADMG, x: Iterable[str], y: Iterable[str]):
-        """Failure witness from y0 (ananke exposes none).
+        """Failure witness from y0; ananke exposes none. None if identifiable.
 
-        y0 raises Unidentifiable(districts, districts_without_treatment) at ID line 5;
-        its own docstring says a hedge is always recoverable from that pair of
-        c-components. Returns None when the effect is identifiable.
+        y0 raises Unidentifiable(districts, districts_without_treatment) at ID
+        line 5, the c-component pair a hedge is recoverable from.
         """
         from y0.algorithm.identify import Unidentifiable, identify
         from y0.algorithm.identify.utils import Identification

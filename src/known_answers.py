@@ -1,25 +1,25 @@
 """Hand-encoded known-answer set with verdicts taken from published papers.
 
-PROVENANCE RULE: every `expected` value in this file is the verdict *stated in a
-paper*, not a value produced by any software package. Graph structures were read
-off the published figures (rendered from the source PDFs at high resolution) or
-transcribed from R code printed in the paper. No case here was lifted from any
-package's test suite or example library.
+Every `expected` value is the verdict stated in a paper, not one produced by any
+package. Graph structures were read off published figures rendered at high
+resolution from the source PDFs, or transcribed from R code printed in the paper.
+No case is lifted from a package's test suite or example library.
 
-This set exists to catch a shared-lineage error: ananke and y0 are both Python
+The set exists to catch a shared-lineage error: ananke and y0 are both Python
 transcriptions of the same Shpitser-Pearl pseudocode, so their agreeing with each
-other is weak evidence. Agreement with an independently published verdict is not.
+other is weak evidence, while agreement with an independently published verdict is
+not.
 
 Fields:
-  name       - identifier
-  source     - citation, precise enough to check
-  locator    - figure / code block within the source
-  vertices, directed, bidirected - the ADMG
-  treatments, outcomes - the query P(outcomes | do(treatments))
-  expected   - True = paper says identifiable, False = paper says not identifiable
-  quote      - verbatim words from the source establishing `expected`
-  estimand   - the estimand printed in the paper, if any (else None)
-  notes      - anything a reader needs in order to check the transcription
+  name        identifier
+  source      citation, precise enough to check
+  locator     figure or code block within the source
+  vertices, directed, bidirected   the ADMG
+  treatments, outcomes             the query P(outcomes | do(treatments))
+  expected    True if the paper says identifiable
+  quote       verbatim words from the source establishing `expected`
+  estimand    the estimand printed in the paper, if any
+  notes       what a reader needs in order to check the transcription
 """
 
 from __future__ import annotations
@@ -90,21 +90,9 @@ CANONICAL = [
     ),
 ]
 
-# ---------------------------------------------------------------------------
-# B. Shpitser & Pearl (2008), JMLR 9:1941-1979,
-#    "Complete Identification Methods for the Causal Hierarchy".
-#
-#    Figure 1 caption, verbatim: "Causal graphs where P(y|do(x)) is not identifiable"
-#    Figure 2 caption, verbatim: "Causal graphs admitting identifiable effect P(y|do(x))"
-#
-#    The brief asked for Shpitser & Pearl (2006). This is the peer-reviewed journal
-#    version by the same authors covering the same algorithm; the figures carry the
-#    verdicts explicitly in their captions, which the 2006 AAAI version does not do
-#    as cleanly. Substitution is deliberate and noted in the report.
-#
-#    Structures read from the figures rendered at 600-1600 dpi from the JMLR PDF.
-#    Dashed arcs with two arrowheads = bidirected; solid single-headed = directed.
-# ---------------------------------------------------------------------------
+#    The 2008 JMLR paper is used rather than the 2006 AAAI version by the same
+#    authors on the same algorithm: its figure captions carry the verdicts
+#    explicitly, which the AAAI version does not do as cleanly.
 
 _SP08 = "Shpitser & Pearl (2008), JMLR 9:1941-1979"
 _SP08_F1_QUOTE = "Causal graphs where P(y|do(x)) is not identifiable"
@@ -183,10 +171,9 @@ SHPITSER_PEARL_2008 = [
          bidirected=[["X", "Z2"], ["Z1", "Y"]],
          treatments=["X"], outcomes=["Y"], expected=True, quote=_SP08_F2_QUOTE,
          estimand=None, notes=""),
-    # Figure 2(g) is DELIBERATELY OMITTED. Its bidirected structure could not be read
-    # with certainty from the published figure even at 1600 dpi: the number of dashed
-    # endpoints at X, Z2, Z3 and Y is ambiguous. Encoding a guess would defeat the
-    # purpose of this file.
+    # Figure 2(g) is omitted: its bidirected structure could not be read with
+    # certainty even at 1600 dpi, since the number of dashed endpoints at X, Z2, Z3
+    # and Y is ambiguous. Encoding a guess would defeat the purpose of this file.
 ]
 
 # ---------------------------------------------------------------------------
@@ -254,19 +241,9 @@ TIKKA_KARVANEN_2017 = [
                "four edges are directed and the graph is Markovian. Joint intervention."),
 ]
 
-# ---------------------------------------------------------------------------
-# D. The Napkin graph.
-#    Guo, Liu, Benkeser & Nabi (2026), "Causal Inference with the Napkin Graph",
-#    arXiv:2512.19861v2. Figure 1(a).
-#
-#    The paper gives the latent DAG; the ADMG below is its latent projection:
-#      "the path X <- U1 -> W <- U2 -> Y forms a collider at W"  =>  W<->X, W<->Y
-#    plus observed W -> Z -> X -> Y.
-#
-#    Caution on lineage: R. Nabi is an ananke author. The napkin's identifiability is
-#    however far older (Pearl & Mackenzie 2018) and this paper derives the functional
-#    independently by do-calculus / semiparametric theory rather than by running ID.
-# ---------------------------------------------------------------------------
+#    Lineage caution: R. Nabi is an ananke author. The napkin's identifiability
+#    is far older (Pearl & Mackenzie 2018), and this paper derives the
+#    functional independently by do-calculus rather than by running ID.
 
 _NAPKIN = "Guo, Liu, Benkeser & Nabi (2026), arXiv:2512.19861v2, Figure 1(a) and Lemma 1"
 

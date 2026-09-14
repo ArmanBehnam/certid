@@ -1,12 +1,10 @@
-"""Numerically evaluate a y0 symbolic estimand against an explicit distribution.
+"""Evaluate a y0 symbolic estimand against an explicit distribution.
 
-Checking that y0 and ananke both say "identifiable" is a verdict check.  This
-lets us make the stronger claim the brief asks for: that the expression y0
-returns actually equals P(y | do(x)) in an SCM we built ourselves, and therefore
-agrees with the estimand published in the paper.
+Agreement on the verdict is weaker than agreement on the expression: this checks
+that what y0 returns equals P(y | do(x)) in an explicit SCM.
 
-Handles the four y0 DSL node types that ID can emit: Probability, Product, Sum,
-Fraction.  Summation ranges bind (and shadow) variables in the environment.
+Handles the four y0 node types ID can emit: Probability, Product, Sum, Fraction.
+Summation ranges bind and shadow variables in the environment.
 """
 
 from __future__ import annotations

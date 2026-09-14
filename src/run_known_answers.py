@@ -1,9 +1,9 @@
 """Run every published known-answer case through both backends.
 
-Reports, per case: what each package said, what the paper said, and whether they
-match. A case where BOTH packages agree with each other but DISAGREE with the
+Reports per case what each package said, what the paper said, and whether they
+match. A case where both packages agree with each other but disagree with the
 published verdict is the shared-lineage failure this set exists to detect, and is
-called out separately and loudly.
+called out separately.
 
 Writes results/01_known_answers.json.
 """

@@ -1,14 +1,13 @@
 """Random ADMG instance generation.
 
 Erdos-Renyi over a sampled topological order: directed edge with probability
-p_dir, bidirected with probability p_bi, both only forward in the order (so the
-directed part is acyclic by construction).
+p_dir, bidirected with p_bi, both forward only, so the directed part is acyclic
+by construction.
 
-`sample_nonidentifiable_instance` additionally requires X to be a strict ancestor
-of Y and the query to be NOT identifiable, and reports the acceptance rate.
+`sample_nonidentifiable_instance` additionally requires X a strict ancestor of Y
+and the query not identifiable, and reports the acceptance rate.
 
-All randomness comes from an explicitly passed `random.Random`; no global state.
-Sets are never iterated where order could affect output.
+Randomness comes from an explicitly passed `random.Random`.
 """
 
 from __future__ import annotations
@@ -48,8 +47,8 @@ class AcceptanceStats:
             "rejected_identifiable": self.rejected_identifiable,
             "accepted": self.accepted,
             "acceptance_rate": (self.accepted / self.drawn) if self.drawn else None,
-            # what fraction of otherwise-valid draws the k cap threw away; this is
-            # the truncation bias on every |F| number computed from this cell
+            # fraction of otherwise-valid draws the k cap discarded: the
+            # truncation bias on every |F| number from this cell
             "truncation_rate_given_valid": (
                 self.rejected_too_many_bidirected
                 / (self.rejected_too_many_bidirected + self.accepted

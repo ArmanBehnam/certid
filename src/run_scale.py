@@ -1,32 +1,28 @@
 """The scale experiment: does a capability boundary appear as graphs get larger?
 
-Every previous number is at mean 8.85 vertices. Identification is polynomial, so
-certified labels stay free at any size, making scale the one untested axis on which
-a boundary could still exist.
+The main pool averages 8.85 vertices. Identification is polynomial, so certified
+labels stay free at any size, making scale the one axis where a boundary could
+still be hiding.
 
-DENSITY. Holding p_bi constant would put 315 bidirected edges on an n=50 graph,
-which is not "comparable density" in any useful sense -- everything would be
-non-identifiable. Instead EDGES PER VERTEX are held constant, which is both the
-meaningful notion here and how real graphs scale (bounded degree, not bounded
-density):
+Density. Holding p_bi constant would put 315 bidirected edges on an n=50 graph and
+make everything non-identifiable, so edges per vertex are held constant instead,
+which is how real graphs scale:
 
     p_dir = 3.1 / (n - 1)      -> ~1.55 directed edges per vertex
     p_bi  = 2.0 / (n - 1)      -> ~1.0 bidirected edges per vertex
 
-At n=9 that reproduces the existing pool (measured: 1.54 directed/vertex,
-k/n = 1.016, p_bi 0.257). Both p_bi and k/n are reported per size so the choice
-is visible rather than buried.
+At n=9 this reproduces the main pool (measured 1.54 directed per vertex,
+k/n = 1.016, p_bi 0.257). Both p_bi and k/n are reported per size.
 
-TASKS. Verdict and repair (one-shot and oracle) only.
-  * asked-for-all is dropped: recall was the least informative cell per token.
-  * the numeric estimand check is dropped: it needs 2^(n+k) enumeration, was
-    already unverifiable on 42% of true positives at n~9, and would degrade to
-    near-zero coverage here. Reporting it on a shrinking checkable subset would be
-    worse than not reporting it.
+Tasks are verdict and repair (one-shot and oracle). Asked-for-all is dropped as
+the least informative cell per token. The numeric estimand check is dropped
+because it needs 2^(n+k) enumeration, was already unavailable on 42% of true
+positives at n~9, and would fall to near-zero coverage here; reporting it on a
+shrinking checkable subset would mislead.
 
-TRUNCATION is a first-class column. `finish_reason == MAX_TOKENS` is recorded per
-instance. An accuracy collapse that coincides with rising truncation is a context
-limitation, not a capability boundary, and the table must let the reader tell.
+Truncation is a first-class column: `finish_reason == MAX_TOKENS` is recorded per
+instance, so an accuracy collapse that tracks rising truncation can be read as a
+context limit rather than a capability boundary.
 
 Stages:
     python src/run_scale.py --stage build
@@ -88,11 +84,11 @@ def _build_worker(job):
         pairs = ancestor_pairs(g)
         if not pairs:
             continue
-        # The graph is presented WHOLE -- no An(Y) restriction. Restricting was sound
-        # (ID line 2) but it collapsed the sizes this experiment exists to test:
-        # size_cell 30 came back at mean 11.0 vertices, so it measured n~11.
-        # Y is also chosen among vertices with LARGE ancestor sets, so the relevant
-        # subproblem grows with n rather than staying small inside a big graph.
+        # The graph is presented whole, with no An(Y) restriction. Restricting is sound
+        # (ID line 2) but collapsed the sizes this experiment exists to test: size_cell
+        # 30 came back at mean 11.0 vertices. Y is chosen among vertices with large
+        # ancestor sets, so the relevant subproblem grows with n rather than staying
+        # small inside a big graph.
         anc = {v: len(g.ancestors([v])) for v in g.vertices}
         best = sorted(anc.values(), reverse=True)
         cutoff = best[max(0, len(best) // 4 - 1)] if best else 0
@@ -116,11 +112,10 @@ def _build_worker(job):
                 g.induced_subgraph(g.ancestors([y])).bidirected),
         ))
     rows = got[True] + got[False]
-    # Frontiers are NOT computed here. At n=50 with k~50, randomised greedy is
-    # ~2000 ID calls per instance on a 50-vertex graph, which made the build run
-    # for over half an hour. It is needed only for the repair task's
-    # exact-frontier-match column, so it moved to the report stage, where it runs
-    # in parallel and only over instances actually asked.
+    # Frontiers are computed in the report stage, not here. At n=50 with k~50,
+    # randomised greedy is about 2000 ID calls per instance, which made the build
+    # run for over half an hour. Only the repair task's exact-frontier-match column
+    # needs them, and there they run in parallel over instances actually asked.
     return dict(n=n, rows=rows, drawn=drawn,
                 natural_identifiable_rate=round(natural_id / natural_tot, 4)
                 if natural_tot else None,
@@ -323,11 +318,11 @@ def _repair_score_worker(row):
     chk = verify_repair(g, row["x"], row["y"], prop, o) if prop else None
     n_frontier = None
     if chk is not None:
-        # Frontier estimate computed here, not at build time (see _build_worker).
-        # Capped by k: at k=50 this is 40 restarts x 50 edges = ~2000 ID calls on a
-        # 50-vertex graph. VALIDITY and MINIMALITY are exact oracle checks and are
-        # never skipped; only `in_frontier` -- which is a greedy ESTIMATE at these
-        # sizes regardless -- is left unmeasured, and its coverage is reported.
+        # Frontier estimate computed here rather than at build time. Capped by k: at
+        # k=50 this is 40 restarts x 50 edges, about 2000 ID calls on a 50-vertex graph.
+        # Validity and minimality are exact oracle checks and are never skipped; only
+        # `in_frontier`, a greedy estimate at these sizes anyway, is left unmeasured,
+        # and its coverage is reported.
         if len(g.bidirected) <= FRONTIER_MAX_K:
             rr = random.Random(SEED + 977 * (row.get("instance_index") or 0))
             masks, _q = randomised_greedy(

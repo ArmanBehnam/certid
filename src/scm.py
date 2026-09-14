@@ -1,21 +1,14 @@
-"""Exact discrete SCM over an ADMG, for numerically checking published estimands.
+"""Exact discrete SCM over an ADMG, for checking estimands numerically.
 
-Why this exists.  Verifying that a package agrees with a paper's *verdict* is a
-weak check: it passes whenever both say "identifiable".  The strong check is
-whether the paper's published estimand actually computes P(y | do(x)).  So:
+Agreement on the verdict is a weak check; the strong one is whether a formula
+computes P(y | do(x)). Build a random discrete SCM inducing the ADMG (one latent
+per bidirected edge, feeding both endpoints), compute P(V) and P(y | do(x)) by
+full enumeration, and evaluate the formula against P(V).
 
-  1. build a random discrete SCM whose induced graph is the ADMG we transcribed
-     (one latent variable per bidirected edge, feeding both endpoints),
-  2. compute the observational joint P(V) and the true interventional
-     distribution P(y | do(x)) exactly, by enumeration -- no sampling,
-  3. evaluate the paper's estimand against P(V) and compare to the truth.
+This also catches transcription errors: a misread edge makes a published formula
+disagree with the truth on the graph as encoded.
 
-This doubles as a check on our *transcription*: if we read an edge off a figure
-incorrectly, the published formula will not reproduce the true interventional
-distribution on the graph we built, and the case fails loudly.
-
-Everything is exact rational-ish arithmetic in float64 over full enumeration, so
-there is no Monte Carlo error to reason about; tolerances are pure floating point.
+Enumeration is exact, so tolerances are floating point only.
 """
 
 from __future__ import annotations
@@ -30,8 +23,8 @@ from graphs import ADMG
 class DiscreteSCM:
     """Random discrete SCM inducing a given ADMG.
 
-    Each bidirected edge u <-> v becomes a latent U_uv that is a parent of both
-    u and v -- exactly the semantics of a bidirected arc in a semi-Markovian model.
+    Each bidirected edge u <-> v becomes a latent U_uv parenting both endpoints,
+    the semantics of a bidirected arc in a semi-Markovian model.
     """
 
     def __init__(self, g: ADMG, rng: random.Random, card: int = 2, floor: float = 0.12):
@@ -53,7 +46,7 @@ class DiscreteSCM:
             s = sum(w)
             return [x / s for x in w]
 
-        # CPT for every observed variable, and a marginal for every latent
+        # a CPT per observed variable, a marginal per latent
         self.cpt: dict[str, dict[tuple, list[float]]] = {}
         for v in self.obs:
             self.cpt[v] = {
@@ -65,10 +58,10 @@ class DiscreteSCM:
     # ------------------------------------------------------------------ core
 
     def _enumerate(self, do: dict[str, int] | None = None) -> dict[tuple, float]:
-        """Exact joint over observed variables, marginalising the latents.
+        """Exact joint over the observed variables, marginalising the latents.
 
-        `do` fixes variables, severing them from their parents (both directed and
-        latent) -- the standard mutilation semantics.
+        `do` fixes variables and severs them from their directed and latent
+        parents.
         """
         do = do or {}
         out: dict[tuple, float] = {}
@@ -155,15 +148,11 @@ def max_abs_diff(a: dict[tuple, float], b: dict[tuple, float]) -> float:
 
 
 class ArraySCM:
-    """DiscreteSCM exposed as dense numpy arrays, which is what the estimand
-    evaluators consume.
+    """DiscreteSCM as dense numpy arrays, the form the estimand evaluators take.
 
-    `observational()` returns the full joint over the observed variables, indexed
-    in `order` = list(g.vertices). `interventional(do, outcomes)` returns the
-    exact mutilation ground truth marginalised to `outcomes`.
-
-    Both are computed by full enumeration, so there is no sampling error and the
-    only tolerance is floating point.
+    `observational()` is the joint over the observed variables indexed in
+    `order` = list(g.vertices); `interventional(do, outcomes)` is the mutilation
+    ground truth marginalised to `outcomes`.
     """
 
     def __init__(self, g: ADMG, seed: int, n_levels: int = 2):

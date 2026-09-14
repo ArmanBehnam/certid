@@ -1,11 +1,12 @@
-"""Real-world case studies: published DAGs with latent variables, run through the
-full pipeline -- latent projection, both ID implementations, frontier, and a
-numerical estimand check where the authors state an estimand.
+"""Published DAGs with latent variables, run through the full pipeline.
 
-Every graph here is transcribed from the authors' own figure or prose and the
-source is recorded per candidate. Edges whose presence could not be settled from
-the primary source are listed under `uncertain` and evaluated as VARIANTS so the
-report can say whether any conclusion depends on them.
+Latent projection, both ID implementations, the frontier, and a numerical estimand
+check where the authors state an estimand.
+
+Every graph is transcribed from the authors' figure or prose, with the source
+recorded per candidate. Edges that could not be settled from the primary source
+are listed under `uncertain` and evaluated as variants, so the report can say
+whether any conclusion depends on them.
 
 Run:  python src/case_study.py
 """
@@ -31,11 +32,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SEEDS = [101, 102, 103, 104, 105]
 
 
-# ---------------------------------------------------------------- candidates
-#
-# Each candidate is a DAG over observed + latent vertices exactly as the authors
-# drew it. `latent` names the vertices the authors mark unmeasured. The ADMG we
-# analyse is the latent projection onto the observed vertices.
+# Each candidate is a DAG over observed and latent vertices as the authors drew
+# it. `latent` names the vertices they mark unmeasured; the ADMG analysed is the
+# latent projection onto the observed vertices.
 
 ROBINS_2000_BASE = dict(
     source=(
@@ -59,7 +58,7 @@ ROBINS_2000_BASE = dict(
            "also P(Y | do(A1)) and P(Y | do(A0)) for comparison",
 )
 
-# Figure 1a: arrows FROM the unmeasured U INTO treatment are present.
+# Figure 1a: arrows from the unmeasured U into treatment are present.
 ROBINS_1A_EDGES = [
     ("U0", "L0"), ("U0", "A0"), ("U0", "L1"), ("U0", "U1"), ("U0", "A1"), ("U0", "Y"),
     ("L0", "A0"), ("L0", "L1"), ("L0", "A1"), ("L0", "Y"),
@@ -72,7 +71,7 @@ ROBINS_1A_EDGES = [
 # causal risk factors into the treatment variables have been removed."
 ROBINS_1B_EDGES = [e for e in ROBINS_1A_EDGES if not (e[0] in ("U0", "U1") and e[1] in ("A0", "A1"))]
 
-# Edges I could not settle from the scan. Evaluated as variants.
+# Edges not settled from the scan; evaluated as variants.
 ROBINS_UNCERTAIN = [("A0", "Y"), ("L0", "U1")]
 
 CANDIDATES = {
@@ -97,7 +96,7 @@ G_FORMULA_JOINT = {
         {"type": "p", "vars": ["L0"], "given": []},
     ]},
 }
-# The naive alternative the paper says is WRONG: adjust for everything, incl. L1
+# The naive alternative the paper rejects: adjust for everything, including L1.
 NAIVE_ADJUST_JOINT = {
     "type": "sum", "over": ["L0", "L1"],
     "body": {"type": "product", "factors": [

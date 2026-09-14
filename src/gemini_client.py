@@ -1,11 +1,11 @@
 """Gemini client: temperature 0, every request and response logged verbatim.
 
-Determinism caveat, stated plainly because it matters for the paper: temperature 0
-makes the API's sampling greedy but does NOT make a hosted model bit-reproducible,
-and preview model names can change under us. So every call is logged in full to
-logs/llm/ with the model string and the response text, and the paper must report
-the model string and the run date. This is weaker than the local open-weights
-guarantee, and that difference is a property of the vendor, not of our harness.
+Temperature 0 makes sampling greedy but does not make a hosted model
+bit-reproducible, and preview model names can change. Every call is therefore
+logged in full to logs/llm/ with the model string and the response text, and any
+figure derived from it has to be reported with the model string and run date.
+This is weaker than the local open-weights guarantee, and the difference is a
+property of the vendor rather than of the harness.
 """
 
 from __future__ import annotations
@@ -38,11 +38,10 @@ class GeminiClient:
         key = api_key or os.environ.get("GEMINI_API_KEY")
         if not key:
             raise RuntimeError("GEMINI_API_KEY is not set")
-        # HARD REQUIREMENT: a per-request timeout. Without one a single hung
-        # connection blocks its worker thread forever and the whole run stalls with
-        # no error -- which is exactly what happened: one pro job sat for 25 hours
-        # having burned 79 CPU-seconds, and a scale run stopped at 599/600 for 88
-        # minutes. Neither raised anything. The SDK does not default to a timeout.
+        # A per-request timeout is required. The SDK does not default to one, and a
+        # single hung connection blocks its worker thread indefinitely with no error:
+        # one pro job sat for 25 hours having burned 79 CPU-seconds, and a scale run
+        # stopped at 599/600 for 88 minutes. Neither raised.
         from google.genai import types as _types
 
         self.request_timeout_s = request_timeout_s
@@ -60,14 +59,13 @@ class GeminiClient:
         self.n_preloaded = 0
         self.n_errors = 0
         self.total_seconds = 0.0
-        # use_cache=False issues a fresh API call for every request, including
-        # repeats of an identical prompt within the same run. Required by the
-        # repeat-sampling measurement: serving a cached reply would make the
-        # samples identical by construction and measure nothing.
+        # use_cache=False issues a fresh call for every request, including repeats of an
+        # identical prompt within a run. The repeat-sampling measurement needs it:
+        # cached replies would be identical by construction and measure nothing.
         self.use_cache = use_cache
         self._cache: dict[str, dict] = {}
-        # API calls are I/O bound, so the ask stage issues them from a thread pool.
-        # Both the log file and the counters are shared, hence the locks.
+        # API calls are I/O bound, so the ask stage issues them from a thread pool; the
+        # log file and the counters are shared, hence the locks.
         self._log_lock = threading.Lock()
         self._state_lock = threading.Lock()
         if use_cache:
@@ -76,9 +74,8 @@ class GeminiClient:
     def _preload_cache(self) -> None:
         """Re-use successful responses already logged for this (tag, model).
 
-        Every call is logged verbatim, so a run that is interrupted can resume
-        without paying for the same prompts again. Only ok=True records are
-        reused; failures are retried.
+        Every call is logged verbatim, so an interrupted run resumes without paying for
+        the same prompts again. Only ok=True records are reused; failures are retried.
         """
         if not self.log_path.exists():
             return
@@ -113,8 +110,11 @@ class GeminiClient:
         return types.GenerateContentConfig(**kw)
 
     def generate(self, prompt: str, retries: int = 4) -> dict:
-        """Returns {text, ok, error, seconds, prompt_sha}. Identical prompts are
-        served from an in-process cache so repeated instances cost one call."""
+        """Returns {text, ok, error, seconds, prompt_sha}.
+
+        Identical prompts are served from an in-process cache, so repeated instances cost
+        one call.
+        """
         sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:16]
         if self.use_cache:
             with self._state_lock:
@@ -136,11 +136,10 @@ class GeminiClient:
                 text = resp.text or ""
                 out = dict(ok=True, text=text, error=None, seconds=round(dt, 3),
                            prompt_sha=sha, attempt=attempt)
-                # finish_reason distinguishes TRUNCATION from every other parse
-                # failure. Truncation already inverted one finding (frontier recall
-                # 0.697 -> 0.906 once parse errors fell from 25.3% to 0.3%), so an
-                # accuracy drop that merely tracks truncation must be visible as
-                # such rather than reported as a capability limit.
+                # finish_reason separates truncation from other parse failures. Truncation
+                # already inverted one finding (frontier recall 0.697 -> 0.906 once parse errors
+                # fell from 25.3% to 0.3%), so an accuracy drop that tracks truncation must be
+                # visible as such rather than read as a capability limit.
                 try:
                     cand = resp.candidates[0]
                     fr = getattr(cand, "finish_reason", None)

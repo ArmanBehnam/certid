@@ -1,13 +1,13 @@
-"""Hand-authored DAGs in domains NOT drawn from the five published networks.
+"""Hand-authored DAGs in domains outside the five published networks.
 
 asia, child, insurance, alarm and hepar2 have been public for decades and are
 plausibly memorised. These six domains are authored here, so nothing about them
 can have been seen during pretraining in this form. Results on them are reported
-SEPARATELY and never pooled with the published-network results.
+separately and never pooled with the published-network results.
 
-Each DAG is a plain causal story in its domain, with interpretable variable names.
-Acyclicity is enforced by ADMG.create at load time. They are deliberately of a
-similar size to child/insurance so instance construction behaves comparably.
+Each DAG is a plain causal story with interpretable variable names, of a size
+similar to child and insurance so instance construction behaves comparably.
+Acyclicity is enforced by ADMG.create at load time.
 """
 
 from __future__ import annotations

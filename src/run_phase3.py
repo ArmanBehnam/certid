@@ -1,6 +1,7 @@
-"""Phase 3 runner: build semi-synthetic instances and report Gate 3.
+"""Build the semi-synthetic instances and summarise them.
 
-Writes results/03_instances.jsonl (one instance per line) and results/03_summary.json.
+Writes results/03_instances.jsonl, one instance per line, and
+results/03_summary.json.
 
 Run:
     python src/run_phase3.py --per-network 150 --workers 14
@@ -33,13 +34,12 @@ SEED = 20260815
 MAX_REAL = 10
 MAX_SPURIOUS = 6
 MAX_TOTAL_K = 14   # keeps frontier enumeration affordable
-# The unrepairable class (projected graph already non-identifiable) needs enough
-# real confounding to arise. Measured rate rises with the latent count:
-# e.g. insurance 6.7% at 1 latent -> 48.7% at 8. Range chosen to supply both
-# classes; the achieved balance and the pre-quota natural rate are both reported.
-# Measured unrepairable rate under the rebuilt construction rises with the latent
-# count (child: 1.7% at 2 latents -> 70.6% at 14; insurance: 27.8% -> 70.7% at 20).
-# asia saturates around 4 because root-closed sets run out on 8 vertices.
+# The unrepairable class, where the projected graph is already non-identifiable,
+# needs enough real confounding to arise, and its measured rate rises with the
+# latent count (child 1.7% at 2 latents to 70.6% at 14; insurance 27.8% to 70.7%
+# at 20). asia saturates around 4 because root-closed sets run out on 8 vertices.
+# The range is chosen to supply both classes; the achieved balance and the
+# pre-quota natural rate are both reported.
 N_LATENT_CHOICES = [2, 3, 4, 6, 8, 10, 14, 20]
 
 
@@ -51,9 +51,11 @@ def _hist(vals):
 
 
 def _worker(job):
-    """Quota sampler: fill both gating classes, and separately record the rate at
-    which each class arises naturally, so the balanced evaluation set does not
-    hide how common each case actually is."""
+    """Quota sampler: fill both gating classes.
+
+    Records separately the rate at which each class arises naturally, so the balanced
+    evaluation set does not hide how common each case is.
+    """
     seed, name, target_rep, target_unrep, max_attempts = job
     rng = random.Random(seed)
     verts, edges = load_network(name)
@@ -148,8 +150,8 @@ def summarise(rows: list[dict]) -> dict:
 def _natural_summary(agg: dict) -> dict:
     """Rate at which each gating class arises before the balancing quota.
 
-    The evaluation set is deliberately balanced; this records what the underlying
-    population looks like so the balance is not mistaken for a finding.
+    The evaluation set is balanced; this records the underlying population so the
+    balance is not mistaken for a finding.
     """
     out = {}
     tot_r = tot_u = 0

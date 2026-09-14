@@ -1,18 +1,15 @@
 """Numeric evaluator for y0 estimand expressions.
 
-Evaluates a y0 `Expression` against an exact discrete joint distribution, so that a
-returned estimand can be compared to SCM ground truth. This is arithmetic over an
-expression the package produced; it is NOT a reimplementation of the ID algorithm.
+Arithmetic over an expression the package produced, evaluated against an exact
+discrete joint so it can be compared with SCM ground truth. Not a
+reimplementation of the ID algorithm.
 
-Syntactic comparison against a paper's printed estimand is not workable -- Tikka &
-Karvanen note their own package returns correct-but-more-cumbersome expressions --
-so equivalence is checked numerically instead.
+Equivalence is checked numerically because correct estimands come back in
+cumbersome but equivalent forms that a syntactic comparison would reject.
 
-Representation: every sub-expression evaluates to a FULL array of shape
-(n_levels,) * n_vars, i.e. a function of a complete assignment to the observed
-variables. Keeping full shape throughout matters: `Sum[Z]` of something that does
-not depend on Z must multiply it by n_levels, which a keepdims-shaped array would
-silently get wrong.
+Every sub-expression evaluates to a full array of shape (n_levels,) * n_vars.
+Full shape matters: `Sum[Z]` over a body that does not mention Z must multiply by
+n_levels, which a keepdims-shaped array gets wrong.
 """
 
 from __future__ import annotations
@@ -85,11 +82,10 @@ def compare_to_truth(
     outcomes: list[str],
     truth: np.ndarray,
 ) -> dict:
-    """Evaluate `expr` under the assignment do(.) and compare to `truth`.
+    """Evaluate `expr` under do(.) and compare with `truth`.
 
-    Returns a dict with the max absolute deviation and diagnostics. A correct
-    estimand must (a) not depend on variables other than the outcomes once the
-    treatments are fixed, and (b) equal the mutilation ground truth.
+    A correct estimand is constant along every non-outcome axis once the
+    treatments are fixed, and equals the mutilation ground truth.
     """
     try:
         val = evaluate(expr, joint, order)
@@ -105,12 +101,10 @@ def compare_value_to_truth(
     outcomes: list[str],
     truth: np.ndarray,
 ) -> dict:
-    """Compare an already-evaluated full-shape array to mutilation ground truth.
+    """Compare an evaluated full-shape array with mutilation ground truth.
 
-    Split out of `compare_to_truth` so that estimands which did NOT come from y0 --
-    in particular ones a language model produced, parsed from the restricted DSL --
-    are judged by exactly the same checks: constant along non-outcome axes, and
-    numerically equal to the truth.
+    Split out so that estimands not produced by y0, in particular model output
+    parsed from the restricted DSL, face identical checks.
     """
     idx: list = [slice(None)] * len(order)
     for v, k in do.items():

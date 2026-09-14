@@ -1,16 +1,10 @@
-"""ADMG representation and adapters to each ID implementation.
+"""ADMG representation and adapters to the two ID implementations.
 
-An ADMG has vertices, directed edges (u -> v) and bidirected edges (u <-> v),
-where a bidirected edge denotes an unobserved common cause of u and v.
+A bidirected edge u <-> v denotes an unobserved common cause of u and v.
 
-Canonical form (required for determinism and for memoisation keys):
-  * vertices           : tuple of str, sorted
-  * directed           : tuple of (u, v) pairs, sorted
-  * bidirected         : tuple of (u, v) pairs with u < v, sorted
-
-Nothing in this module ever iterates a set where order can affect output.
-Python randomises str hashing per process, so unsorted set iteration would
-silently break run-to-run reproducibility.
+Everything is stored sorted: vertices, directed pairs, and bidirected pairs with
+u < v. This is the memoisation key, and str hashing is randomised per process, so
+unsorted set iteration would break run-to-run reproducibility.
 """
 
 from __future__ import annotations
@@ -20,7 +14,7 @@ from typing import Iterable, Sequence
 
 
 def _canon_bi(pair: Sequence[str]) -> tuple[str, str]:
-    """Canonical orientation of an unordered bidirected edge."""
+    """Orient an unordered bidirected edge as (min, max)."""
     u, v = pair
     if u == v:
         raise ValueError(f"self-loop bidirected edge on {u!r}")
@@ -33,7 +27,7 @@ class ADMG:
     directed: tuple[tuple[str, str], ...]
     bidirected: tuple[tuple[str, str], ...]
 
-    # ---------------------------------------------------------------- build
+    # ------------------------------------------------------------------ build
 
     @classmethod
     def create(
@@ -90,7 +84,7 @@ class ADMG:
         return seen == len(self.vertices)
 
     def ancestors(self, vs: Iterable[str]) -> tuple[str, ...]:
-        """Ancestors of `vs` in the directed part, inclusive of `vs`."""
+        """Ancestors of `vs`, inclusive."""
         frontier = list(sorted(set(vs)))
         out = set(frontier)
         while frontier:
@@ -115,7 +109,7 @@ class ADMG:
     # ------------------------------------------------------------- deletion
 
     def remove_bidirected(self, edges: Iterable[Sequence[str]]) -> "ADMG":
-        """G - A, where A is a set of bidirected edges."""
+        """G - A for a set A of bidirected edges."""
         drop = {_canon_bi(e) for e in edges}
         unknown = drop - set(self.bidirected)
         if unknown:
@@ -138,11 +132,10 @@ class ADMG:
         )
 
     def induced_subgraph(self, keep: Iterable[str]) -> "ADMG":
-        """G[keep]: keep those vertices and every edge with both ends in them.
+        """G[keep], with every edge whose ends are both in `keep`.
 
-        Restricting to An(Y) leaves P(y|do(x)) identifiability unchanged -- that is
-        line 2 of the ID algorithm. Verified against the oracle on 3,979 random
-        instances (3,774 with An(Y) a strict subset), 0 mismatches.
+        Restricting to An(Y) leaves identifiability of P(y|do(x)) unchanged (ID
+        line 2); checked against the oracle on 3,979 instances, 0 mismatches.
         """
         keep = set(keep)
         unknown = keep - set(self.vertices)
@@ -161,7 +154,7 @@ class ADMG:
     # ------------------------------------------------------------ identity
 
     def key(self) -> tuple:
-        """Hashable canonical key, for memoising oracle calls."""
+        """Hashable key for memoising oracle calls."""
         return (self.vertices, self.directed, self.bidirected)
 
     def to_dict(self) -> dict:
@@ -181,14 +174,7 @@ class ADMG:
         return f"ADMG(V={list(self.vertices)}; {di}; {bi})"
 
 
-# ====================================================================
-# Adapters
-# ====================================================================
-#
-# ananke : ananke.graphs.ADMG(vertices=[...], di_edges=[(u,v)], bi_edges=[(u,v)])
-# y0     : y0.graph.NxMixedGraph.from_edges(directed=[(u,v)], undirected=[(u,v)])
-#          -- NOTE: NxMixedGraph.from_edges does NOT carry isolated vertices,
-#             so isolated vertices must be added explicitly.
+# ---------------------------------------------------------------- adapters
 
 
 def to_ananke(g: ADMG):
@@ -216,7 +202,7 @@ def to_y0(g: ADMG):
         directed=[tuple(e) for e in g.directed],
         undirected=[tuple(e) for e in g.bidirected],
     )
-    # from_str_edges drops vertices with no incident edge; restore them.
+    # from_str_edges drops vertices with no incident edge
     from y0.dsl import Variable
 
     for v in g.vertices:

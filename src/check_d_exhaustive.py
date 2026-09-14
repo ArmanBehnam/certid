@@ -1,23 +1,21 @@
-"""Check D, exhaustive: can deleting a DIRECTED edge destroy identifiability?
+"""Check D, exhaustive: can deleting a directed edge destroy identifiability?
 
-The paper (Section 3.1) claims yes -- that Adm's upward-closure argument does not
-carry over to directed edges, because there exists G, X, Y with
+The upward-closure argument for Adm does not carry over to directed edges, so
+there should exist G, X, Y with
 
-    P(y | do(x)) identifiable in G,   but NOT identifiable in G - e
+    P(y | do(x)) identifiable in G,   but not identifiable in G - e
 
-for some directed edge e.  This script searches for such a witness exhaustively.
+for some directed edge e. This searches for a witness exhaustively.
 
-Search space for a given n: every ADMG on vertices V0..V(n-1) whose directed
-edges all point forward in that order.  Every DAG has a topological order, so
-fixing one loses nothing up to relabelling; X and Y then range over all ordered
-pairs, which covers every query up to isomorphism.
+For a given n the space is every ADMG on V0..V(n-1) whose directed edges point
+forward in that order; every DAG has a topological order, so fixing one loses
+nothing up to relabelling, and X, Y range over all ordered pairs.
 
-Two sound prunings (neither is a heuristic):
-  1. di_mask = 0 is skipped: no directed edge to delete.
-  2. Pairs with Y not a descendant of X are skipped.  There P(y|do(x)) = P(y) in
-     both G and G-e, so both are identifiable and no witness can live there.
-     --verify-pruning re-checks this against the oracle on a random sample
-     instead of taking it on faith.
+Two sound prunings, neither heuristic:
+  1. di_mask = 0 has no directed edge to delete.
+  2. Pairs with Y not a descendant of X cannot hold a witness, since
+     P(y|do(x)) = P(y) in both G and G-e. --verify-pruning re-checks this against
+     the oracle on a random sample rather than taking it on faith.
 
 Run:
     python src/check_d_exhaustive.py --n 5 --workers 14
@@ -79,9 +77,9 @@ def _worker(job):
             desc_del[e] = {v: set(gd.descendants([v])) for v in verts}
 
         for x, y in pairs:
-            # Q identifiable in G is downward closed in the bidirected mask
-            # (Corollary 2, verified by Check A).  A witness needs G identifiable,
-            # so every superset of a non-identifiable mask can be skipped whole.
+            # Q identifiable in G is downward closed in the bidirected mask (Corollary 2,
+            # checked by Check A). A witness needs G identifiable, so every superset of a
+            # non-identifiable mask can be skipped whole.
             minimal_nonid: list[int] = []
             for bm in bi_order:
                 if monotone_prune and any(m & bm == m for m in minimal_nonid):

@@ -1,11 +1,12 @@
-"""Figure for Phase 2: the distribution of |F|.
+"""Figure: the distribution of |F|.
 
-Reads results/02_frontier_stats.json and writes figures/02_frontier_distribution.{png,pdf}.
-Recomputes nothing -- every number drawn here is read from the results file.
+Reads results/02_frontier_stats.json and writes
+figures/02_frontier_distribution.{png,pdf}. Every number drawn is read from the
+results file.
 
-Colour: one blue hue plus greys throughout, except panel (d) which carries two
-series and uses categorical slots 1-2 (worst adjacent CVD dE 9.1, passes). Static
-paper figure, so no hover layer and no dark mode.
+One blue hue plus greys throughout, except panel (d), which carries two series and
+uses categorical slots 1-2 (worst adjacent CVD dE 9.1). A static paper figure, so
+no hover layer and no dark mode.
 """
 
 from __future__ import annotations
@@ -65,9 +66,9 @@ def main() -> None:
     pooled, cells = d["pooled"], d["cells"]
     cfg = d["config"]
 
-    # Panel (d) needs the |F| >= 2 conditional statistics, which live in the
-    # derived file. Unconditional "all same size" is trivially true whenever
-    # |F| = 1 and would overstate how blind the cardinality baseline is.
+    # Panel (d) needs the |F| >= 2 conditional statistics from the derived file.
+    # Unconditional 'all same size' is trivially true whenever |F| = 1 and would
+    # overstate how blind the cardinality baseline is.
     derived_path = ROOT / "results" / "02_frontier_derived.json"
     derived = (json.loads(derived_path.read_text(encoding="utf-8"))
                if derived_path.exists() else None)

@@ -1,15 +1,13 @@
-"""Derived Phase 2 statistics, computed from the per-instance rows.
+"""Derived frontier statistics, computed from the per-instance rows.
 
-Two of the headline questions need conditioning that the raw cell summaries do
-not do:
+Two headline questions need conditioning the raw cell summaries do not apply:
 
   * "all frontier elements share a size" is trivially true when |F| = 1, which
-    inflates it. The decision-relevant version conditions on |F| >= 2 -- those are
-    the instances where a ranking actually has to happen.
-  * "the cardinality baseline cannot separate the elements" is exactly
-    |F| >= 2 AND all elements the same size. Reported separately, and split out
-    for the all-singletons case (every frontier element is one bidirected edge),
-    which is the shape the Gate 1 greedy histogram predicted.
+    inflates it. The decision-relevant version conditions on |F| >= 2, the
+    instances where a ranking has to happen.
+  * "the cardinality baseline cannot separate the elements" is exactly |F| >= 2
+    and all elements the same size. Reported separately, and split out for the
+    all-singletons case where every element is one bidirected edge.
 
 Reads results/02_frontier_stats.json, writes results/02_frontier_derived.json.
 Recomputes nothing from the oracle.

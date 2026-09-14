@@ -1,47 +1,40 @@
 """Truncation and verdict-route audit of the verdict runs, from the verbatim logs.
 
-Why this exists. Two of the verdict result files cannot show, on their own,
-which responses were cut off by the output budget:
+Two result files cannot show on their own which responses the output budget cut
+off. The main-pool runs predate the Gemini client recording finish_reason and
+carry no token usage, so the rows show that pro has 3 failed calls and 8 responses
+without a VERDICT line, but not why. In the pro scale grid, 599 of 600 rows were
+served from the log cache, which then carried no finish_reason, so `truncated` is
+None and the metrics' truncation_rate reads 0.0.
 
-  * results/06_idbench__<model>__named.jsonl (main pool). The run predates the
-    Gemini client recording finish_reason, and the rows carry no token usage.
-    The shipped rows show gemini-3.1-pro-preview with 3 failed calls and 8
-    responses without a VERDICT line, but not why the 8 have none.
-  * results/08_scale__gemini-3.1-pro-preview__verdict__t32768.jsonl (scale
-    grid). 599 of its 600 rows were served from the log cache, which at the time
-    did not carry finish_reason, so the rows' `truncated` field is None and the
-    metrics' truncation_rate reads 0.0 for that model.
-
-The logs (logs/llm/) carry token usage for every call, and finish_reason for
-every call made after it was added. For a thinking model the output budget is
-shared between thinking and visible text, so a response whose output + thoughts
-count sits at the budget ceiling was cut off by the budget. This script joins
-every result row to its log record (same prompt bytes, same response text) and
-classifies it, then recomputes the shipped metrics as they stand and as they
-would be with truncated responses excluded. It changes no shipped file.
+The logs carry token usage for every call and finish_reason for every call after
+it was added. For a thinking model the budget is shared between thinking and
+visible text, so a response whose output-plus-thoughts count sits at the ceiling
+was cut off by the budget. Each result row is joined to its log record by prompt
+bytes and response text, classified, and the shipped metrics are recomputed both
+as they stand and with truncated responses excluded. No shipped file is changed.
 
 Classification of a row that received a response:
-  truncated        output + thoughts >= budget - CAP_SLACK, or the log says
-                   finish_reason is MAX_TOKENS / length
-  format_failure   not truncated, and no verdict could be parsed
-  ok               everything else
+  truncated       output + thoughts >= budget - CAP_SLACK, or finish_reason is
+                  MAX_TOKENS / length
+  format_failure  not truncated, and no verdict could be parsed
+  ok              everything else
 plus api_error for rows whose call failed.
 
-Verdict route. parse_verdict (run_idbench.py) decides in this order: a window of
-120 characters after the first occurrence of "VERDICT" (or the whole text if the
-word is absent) is searched for a negated form, then for "IDENTIFIABLE"; failing
-both, a response that supplied an estimand block counts as a claim of
-identifiability. Every stored verdict is therefore reached by one of three
-routes, which this script replays and records per row:
-  verdict_line       the word VERDICT is present and the window decided
-  whole_text_fallback  VERDICT absent; the keyword search over the whole text decided
-  estimand_fallback  neither decided; the estimand block did
+Verdict route. parse_verdict searches a 120-character window after the first
+"VERDICT" (or the whole text if the word is absent) for a negated form, then for
+"IDENTIFIABLE"; failing both, an estimand block counts as a claim. Every stored
+verdict is therefore reached by one of three routes, replayed and recorded here:
+
+  verdict_line         the word is present and the window decided
+  whole_text_fallback  absent; the keyword search over the whole text decided
+  estimand_fallback    neither decided; the estimand block did
+
 The main-pool Gemini runner counts an estimand block only if it parses under the
-estimand grammar; the scale-grid and second-vendor runners count any JSON object
-in a fenced block. `strict_format_line` additionally records whether the reply
-contains a line that is exactly "VERDICT: IDENTIFIABLE" or "VERDICT: NOT
-IDENTIFIABLE". Route counts are reported per outcome cell (false claim, correct
-refusal, correct claim, miss), overall and per size on the scale grid.
+grammar; the scale-grid and second-vendor runners count any JSON object in a
+fenced block. `strict_format_line` records whether a reply contains a line that is
+exactly "VERDICT: IDENTIFIABLE" or "VERDICT: NOT IDENTIFIABLE". Route counts are
+reported per outcome cell, overall and per size on the scale grid.
 
 Run:    python src/truncation_audit.py
 Writes: results/13_truncation_audit.json
@@ -125,8 +118,11 @@ def load_jsonl(rel: str) -> list[dict]:
 
 
 def total_tokens(rec: dict) -> int | None:
-    """Visible plus reasoning tokens. Gemini logs them separately; the OpenAI
-    output count already includes reasoning."""
+    """Visible plus reasoning tokens.
+
+    Gemini logs the two separately; the OpenAI output count already includes
+    reasoning.
+    """
     u = rec.get("usage")
     if not u:
         return None
