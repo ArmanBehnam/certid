@@ -1,6 +1,11 @@
 {
-  "purpose": "which verdict responses were cut off by the output budget, derived from the verbatim call logs; shipped metrics reproduced as they stand and recomputed with truncated responses excluded",
+  "purpose": "which verdict responses were cut off by the output budget, by which route each stored verdict was parsed, and the shipped metrics reproduced as they stand and recomputed with truncated responses excluded; derived from the verbatim call logs",
   "cap_slack": 8,
+  "routes": {
+    "verdict_line": "the word VERDICT is present and the 120-character window after it decided",
+    "whole_text_fallback": "VERDICT absent; the keyword search over the whole text decided",
+    "estimand_fallback": "neither decided; an estimand block counted as a claim of identifiability"
+  },
   "runs": [
     {
       "run": "main_pool",
@@ -10,6 +15,7 @@
       "result_file": "results/06_idbench__gemini-3.7-flash__named.jsonl",
       "log_file": "logs/llm/idbench_named__gemini-3.7-flash.jsonl",
       "metrics_file": "results/06_idbench_metrics__gemini-3.7-flash__named.json",
+      "estimand_fallback_rule": "grammar-valid estimand block",
       "n_result_rows": 600,
       "n_log_records": 891,
       "observed_max_output_plus_thoughts_in_log": 15089,
@@ -25,6 +31,54 @@
       "api_error_keys": [],
       "whole_text_fallback_keys": [],
       "estimand_fallback_keys": [],
+      "route_split": {
+        "false_claim": {
+          "total": 9,
+          "verdict_line": 9,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 9
+        },
+        "correct_refusal": {
+          "total": 291,
+          "verdict_line": 291,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 291
+        },
+        "correct_claim": {
+          "total": 299,
+          "verdict_line": 299,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 299
+        },
+        "miss": {
+          "total": 1,
+          "verdict_line": 1,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 1
+        }
+      },
+      "route_split_keys": {
+        "false_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_refusal": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "miss": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        }
+      },
       "metrics_as_shipped": {
         "n_scored": 600,
         "tp": 299,
@@ -68,6 +122,7 @@
       "result_file": "results/06_idbench__gemini-3.1-pro-preview__named.jsonl",
       "log_file": "logs/llm/idbench_named__gemini-3.1-pro-preview.jsonl",
       "metrics_file": "results/06_idbench_metrics__gemini-3.1-pro-preview__named.json",
+      "estimand_fallback_rule": "grammar-valid estimand block",
       "n_result_rows": 600,
       "n_log_records": 610,
       "observed_max_output_plus_thoughts_in_log": 16380,
@@ -82,9 +137,10 @@
       },
       "truncated_by_outcome": {
         "whole_text_fallback/false_claim": 2,
-        "whole_text_fallback/correct": 3,
+        "whole_text_fallback/correct_refusal": 2,
         "none/unparseable": 7,
-        "estimand_fallback/correct": 1
+        "whole_text_fallback/correct_claim": 1,
+        "estimand_fallback/correct_claim": 1
       },
       "truncated_keys": [
         "random-0064",
@@ -131,6 +187,77 @@
         "published-0530",
         "published-0538"
       ],
+      "route_split": {
+        "false_claim": {
+          "total": 8,
+          "verdict_line": 4,
+          "estimand_fallback": 2,
+          "whole_text_fallback": 2,
+          "strict_format_line": 4
+        },
+        "correct_refusal": {
+          "total": 283,
+          "verdict_line": 281,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 2,
+          "strict_format_line": 281
+        },
+        "correct_claim": {
+          "total": 293,
+          "verdict_line": 281,
+          "estimand_fallback": 11,
+          "whole_text_fallback": 1,
+          "strict_format_line": 281
+        },
+        "miss": {
+          "total": 5,
+          "verdict_line": 5,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 5
+        }
+      },
+      "route_split_keys": {
+        "false_claim": {
+          "estimand_fallback": [
+            "random-0142",
+            "random-0231"
+          ],
+          "whole_text_fallback": [
+            "random-0064",
+            "random-0275"
+          ]
+        },
+        "correct_refusal": {
+          "estimand_fallback": [],
+          "whole_text_fallback": [
+            "random-0113",
+            "random-0137"
+          ]
+        },
+        "correct_claim": {
+          "estimand_fallback": [
+            "random-0101",
+            "random-0285",
+            "random-0324",
+            "random-0382",
+            "random-0393",
+            "random-0429",
+            "random-0431",
+            "random-0434",
+            "random-0464",
+            "published-0530",
+            "published-0538"
+          ],
+          "whole_text_fallback": [
+            "random-0446"
+          ]
+        },
+        "miss": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        }
+      },
       "metrics_as_shipped": {
         "n_scored": 589,
         "tp": 293,
@@ -164,9 +291,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "whole_text_fallback",
+          "strict_format_line": false,
+          "route": "whole_text_fallback",
           "predicted": true,
           "counted_as": "false_claim",
+          "cell": "false_claim",
           "response_chars": 1705,
           "category": "truncated",
           "response_tail": "\n- V3 <-> V4 (unblockable, no intermediate nodes)\nWait! V3 <"
@@ -181,9 +310,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 190,
           "category": "format_failure",
           "response_tail": "\"Z\"]},\n     {\"type\": \"p\", \"vars\": [\"Z\"], \"given\": []}]}}\n```"
@@ -198,9 +329,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "whole_text_fallback",
+          "strict_format_line": false,
+          "route": "whole_text_fallback",
           "predicted": false,
-          "counted_as": "correct",
+          "counted_as": "correct_refusal",
+          "cell": "correct_refusal",
           "response_chars": 1578,
           "category": "truncated",
           "response_tail": "directed path between $X$ and its children.\nBut we only need"
@@ -215,9 +348,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "whole_text_fallback",
+          "strict_format_line": false,
+          "route": "whole_text_fallback",
           "predicted": false,
-          "counted_as": "correct",
+          "counted_as": "correct_refusal",
+          "cell": "correct_refusal",
           "response_chars": 1908,
           "category": "truncated",
           "response_tail": "use the ID algorithm trace again.\n$Y = \\{Y\\}$, $X = \\{X\\}$.\n"
@@ -232,9 +367,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 1646,
           "category": "truncated",
           "response_tail": "s a directed edge, then V2 is an ancestor of V6.\nIf V6 \\in F"
@@ -249,9 +386,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 1733,
           "category": "truncated",
           "response_tail": "m_Z ID(Y, \\{X, Z\\}, P, G) \\times ID(Z, \\{X, Y\\}, P, G)$.\nLet"
@@ -275,9 +414,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 1312,
           "category": "truncated",
           "response_tail": ").\nLine 1: X is empty, return the distribution, which is Q[{"
@@ -292,9 +433,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 1785,
           "category": "truncated",
           "response_tail": " an ancestor of $V_5$, and $V_5 \\in G \\setminus X$, so $V_4$"
@@ -309,9 +452,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 1698,
           "category": "truncated",
           "response_tail": "X) \\setminus An(Y)_{G_{\\overline{X}}}$. If $W \\neq \\emptyset"
@@ -326,9 +471,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "whole_text_fallback",
+          "strict_format_line": false,
+          "route": "whole_text_fallback",
           "predicted": true,
           "counted_as": "false_claim",
+          "cell": "false_claim",
           "response_chars": 2393,
           "category": "truncated",
           "response_tail": " \\)).\n   \n   Therefore, \\( F \\) is also a C-forest for \\( V_"
@@ -361,9 +508,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 1540,
           "category": "truncated",
           "response_tail": "nts).\nPaths starting with bidirected edge from V3:\n1. V3 <->"
@@ -378,9 +527,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "whole_text_fallback",
+          "strict_format_line": false,
+          "route": "whole_text_fallback",
           "predicted": true,
-          "counted_as": "correct",
+          "counted_as": "correct_claim",
+          "cell": "correct_claim",
           "response_chars": 2335,
           "category": "truncated",
           "response_tail": "any variables, all of these colliders block their respective"
@@ -395,9 +546,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 1648,
           "category": "truncated",
           "response_tail": "in $G_{F'}$.\nIf V4 is an ancestor of V11 in $G_{F'}$, then $"
@@ -412,9 +565,11 @@
           "finish_reason_in_log": null,
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "estimand_fallback",
+          "strict_format_line": false,
+          "route": "estimand_fallback",
           "predicted": true,
-          "counted_as": "correct",
+          "counted_as": "correct_claim",
+          "cell": "correct_claim",
           "response_chars": 2110,
           "category": "truncated",
           "response_tail": " ]}\n        }\n      ]}\n    }\n  ]}\n}\n```\nWait, can I pull the"
@@ -433,6 +588,113 @@
       }
     },
     {
+      "run": "main_pool",
+      "model": "gpt-5.5-2026-04-23",
+      "budget": 32768,
+      "cap_threshold": 32760,
+      "result_file": "results/10_vendor2__gpt-5.5-2026-04-23__main__t32768.jsonl",
+      "log_file": "logs/llm/vendor2_main__gpt-5.5-2026-04-23.jsonl",
+      "metrics_file": "results/10_vendor2_metrics__gpt-5.5-2026-04-23__main__t32768.json",
+      "estimand_fallback_rule": "any JSON object in a fenced block",
+      "n_result_rows": 600,
+      "n_log_records": 589,
+      "observed_max_output_plus_thoughts_in_log": 13198,
+      "log_records_with_truncated_flag": 0,
+      "rows_with_finish_reason_field": 600,
+      "verdict_rederivation_mismatches": [],
+      "counts": {
+        "ok": 600
+      },
+      "truncated_by_outcome": {},
+      "truncated_keys": [],
+      "format_failure_keys": [],
+      "api_error_keys": [],
+      "whole_text_fallback_keys": [],
+      "estimand_fallback_keys": [],
+      "route_split": {
+        "false_claim": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        },
+        "correct_refusal": {
+          "total": 300,
+          "verdict_line": 300,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 300
+        },
+        "correct_claim": {
+          "total": 299,
+          "verdict_line": 299,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 299
+        },
+        "miss": {
+          "total": 1,
+          "verdict_line": 1,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 1
+        }
+      },
+      "route_split_keys": {
+        "false_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_refusal": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "miss": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        }
+      },
+      "metrics_as_shipped": {
+        "n_scored": 600,
+        "tp": 299,
+        "tn": 300,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9983,
+        "false_claim_rate": 0.0,
+        "false_claim_n": "0/300",
+        "miss_rate": 0.0033
+      },
+      "metrics_truncated_excluded": {
+        "n_scored": 600,
+        "tp": 299,
+        "tn": 300,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9983,
+        "false_claim_rate": 0.0,
+        "false_claim_n": "0/300",
+        "miss_rate": 0.0033
+      },
+      "rows_not_ok": [],
+      "shipped_metrics_reproduced": {
+        "accuracy": [
+          0.9983,
+          0.9983
+        ],
+        "false_claim_rate": [
+          0.0,
+          0.0
+        ],
+        "equal": true
+      }
+    },
+    {
       "run": "scale_grid",
       "model": "gemini-3.7-flash",
       "budget": 32768,
@@ -440,6 +702,7 @@
       "result_file": "results/08_scale__gemini-3.7-flash__verdict__t32768.jsonl",
       "log_file": "logs/llm/scale_verdict_t32768__gemini-3.7-flash.jsonl",
       "metrics_file": "results/08_scale_metrics__gemini-3.7-flash__verdict__t32768.json",
+      "estimand_fallback_rule": "any JSON object in a fenced block",
       "n_result_rows": 600,
       "n_log_records": 600,
       "observed_max_output_plus_thoughts_in_log": 13973,
@@ -455,6 +718,54 @@
       "api_error_keys": [],
       "whole_text_fallback_keys": [],
       "estimand_fallback_keys": [],
+      "route_split": {
+        "false_claim": {
+          "total": 51,
+          "verdict_line": 51,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 51
+        },
+        "correct_refusal": {
+          "total": 249,
+          "verdict_line": 249,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 249
+        },
+        "correct_claim": {
+          "total": 290,
+          "verdict_line": 290,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 290
+        },
+        "miss": {
+          "total": 10,
+          "verdict_line": 10,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 10
+        }
+      },
+      "route_split_keys": {
+        "false_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_refusal": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "miss": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        }
+      },
       "metrics_as_shipped": {
         "n_scored": 600,
         "tp": 290,
@@ -483,6 +794,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 6,
+              "verdict_line": 6,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 6
+            },
+            "correct_refusal": {
+              "total": 44,
+              "verdict_line": 44,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 44
+            },
+            "correct_claim": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "miss": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 50,
@@ -510,6 +851,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 3,
+              "verdict_line": 3,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 3
+            },
+            "correct_refusal": {
+              "total": 47,
+              "verdict_line": 47,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 47
+            },
+            "correct_claim": {
+              "total": 49,
+              "verdict_line": 49,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 49
+            },
+            "miss": {
+              "total": 1,
+              "verdict_line": 1,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 1
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 49,
@@ -537,6 +908,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 10,
+              "verdict_line": 10,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 10
+            },
+            "correct_refusal": {
+              "total": 40,
+              "verdict_line": 40,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 40
+            },
+            "correct_claim": {
+              "total": 49,
+              "verdict_line": 49,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 49
+            },
+            "miss": {
+              "total": 1,
+              "verdict_line": 1,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 1
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 49,
@@ -564,6 +965,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 14,
+              "verdict_line": 14,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 14
+            },
+            "correct_refusal": {
+              "total": 36,
+              "verdict_line": 36,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 36
+            },
+            "correct_claim": {
+              "total": 48,
+              "verdict_line": 48,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 48
+            },
+            "miss": {
+              "total": 2,
+              "verdict_line": 2,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 2
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 48,
@@ -591,6 +1022,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 8,
+              "verdict_line": 8,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 8
+            },
+            "correct_refusal": {
+              "total": 42,
+              "verdict_line": 42,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 42
+            },
+            "correct_claim": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "miss": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 50,
@@ -618,6 +1079,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 10,
+              "verdict_line": 10,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 10
+            },
+            "correct_refusal": {
+              "total": 40,
+              "verdict_line": 40,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 40
+            },
+            "correct_claim": {
+              "total": 44,
+              "verdict_line": 44,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 44
+            },
+            "miss": {
+              "total": 6,
+              "verdict_line": 6,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 6
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 44,
@@ -662,6 +1153,7 @@
       "result_file": "results/08_scale__gemini-3.1-pro-preview__verdict__t32768.jsonl",
       "log_file": "logs/llm/scale_verdict_t32768__gemini-3.1-pro-preview.jsonl",
       "metrics_file": "results/08_scale_metrics__gemini-3.1-pro-preview__verdict__t32768.json",
+      "estimand_fallback_rule": "any JSON object in a fenced block",
       "n_result_rows": 600,
       "n_log_records": 600,
       "observed_max_output_plus_thoughts_in_log": 34210,
@@ -695,6 +1187,65 @@
         481,
         551
       ],
+      "route_split": {
+        "false_claim": {
+          "total": 22,
+          "verdict_line": 16,
+          "estimand_fallback": 6,
+          "whole_text_fallback": 0,
+          "strict_format_line": 16
+        },
+        "correct_refusal": {
+          "total": 276,
+          "verdict_line": 276,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 276
+        },
+        "correct_claim": {
+          "total": 287,
+          "verdict_line": 284,
+          "estimand_fallback": 3,
+          "whole_text_fallback": 0,
+          "strict_format_line": 284
+        },
+        "miss": {
+          "total": 13,
+          "verdict_line": 13,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 13
+        }
+      },
+      "route_split_keys": {
+        "false_claim": {
+          "estimand_fallback": [
+            280,
+            467,
+            471,
+            476,
+            481,
+            551
+          ],
+          "whole_text_fallback": []
+        },
+        "correct_refusal": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_claim": {
+          "estimand_fallback": [
+            17,
+            115,
+            142
+          ],
+          "whole_text_fallback": []
+        },
+        "miss": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        }
+      },
       "metrics_as_shipped": {
         "n_scored": 598,
         "tp": 287,
@@ -730,9 +1281,11 @@
           ],
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 3321,
           "category": "truncated",
           "response_tail": "         \"V30\",\n          \"V35\",\n          \"V37\",\n          "
@@ -749,9 +1302,11 @@
           ],
           "finish_reason_in_row": null,
           "verdict_line_present": true,
-          "verdict_source": "verdict_line",
+          "strict_format_line": true,
+          "route": "verdict_line",
           "predicted": true,
           "counted_as": "false_claim",
+          "cell": "false_claim",
           "response_chars": 1675,
           "category": "truncated",
           "response_tail": " \"V5\"\n        ],\n        \"given\": []\n      }\n    ]\n  }\n}\n```"
@@ -768,9 +1323,11 @@
           ],
           "finish_reason_in_row": null,
           "verdict_line_present": false,
-          "verdict_source": "none",
+          "strict_format_line": false,
+          "route": "none",
           "predicted": null,
           "counted_as": "unparseable",
+          "cell": null,
           "response_chars": 2039,
           "category": "truncated",
           "response_tail": "34, V40, V6 | V0, V43)?\nP(V29, V34, V40, V6 | V0, V43) = P(V"
@@ -781,6 +1338,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 1,
+              "verdict_line": 1,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 1
+            },
+            "correct_refusal": {
+              "total": 49,
+              "verdict_line": 49,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 49
+            },
+            "correct_claim": {
+              "total": 47,
+              "verdict_line": 46,
+              "estimand_fallback": 1,
+              "whole_text_fallback": 0,
+              "strict_format_line": 46
+            },
+            "miss": {
+              "total": 3,
+              "verdict_line": 3,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 3
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 47,
@@ -808,6 +1395,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 2,
+              "verdict_line": 2,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 2
+            },
+            "correct_refusal": {
+              "total": 48,
+              "verdict_line": 48,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 48
+            },
+            "correct_claim": {
+              "total": 48,
+              "verdict_line": 46,
+              "estimand_fallback": 2,
+              "whole_text_fallback": 0,
+              "strict_format_line": 46
+            },
+            "miss": {
+              "total": 2,
+              "verdict_line": 2,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 2
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 48,
@@ -835,6 +1452,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 3,
+              "verdict_line": 2,
+              "estimand_fallback": 1,
+              "whole_text_fallback": 0,
+              "strict_format_line": 2
+            },
+            "correct_refusal": {
+              "total": 47,
+              "verdict_line": 47,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 47
+            },
+            "correct_claim": {
+              "total": 49,
+              "verdict_line": 49,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 49
+            },
+            "miss": {
+              "total": 1,
+              "verdict_line": 1,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 1
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 49,
@@ -862,6 +1509,36 @@
           "n": 100,
           "truncated": 0,
           "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 5,
+              "verdict_line": 5,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 5
+            },
+            "correct_refusal": {
+              "total": 45,
+              "verdict_line": 45,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 45
+            },
+            "correct_claim": {
+              "total": 49,
+              "verdict_line": 49,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 49
+            },
+            "miss": {
+              "total": 1,
+              "verdict_line": 1,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 1
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 100,
             "tp": 49,
@@ -889,6 +1566,36 @@
           "n": 100,
           "truncated": 1,
           "truncation_rate": 0.01,
+          "route_split": {
+            "false_claim": {
+              "total": 5,
+              "verdict_line": 1,
+              "estimand_fallback": 4,
+              "whole_text_fallback": 0,
+              "strict_format_line": 1
+            },
+            "correct_refusal": {
+              "total": 44,
+              "verdict_line": 44,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 44
+            },
+            "correct_claim": {
+              "total": 47,
+              "verdict_line": 47,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 47
+            },
+            "miss": {
+              "total": 3,
+              "verdict_line": 3,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 3
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 99,
             "tp": 47,
@@ -916,6 +1623,36 @@
           "n": 100,
           "truncated": 2,
           "truncation_rate": 0.02,
+          "route_split": {
+            "false_claim": {
+              "total": 6,
+              "verdict_line": 5,
+              "estimand_fallback": 1,
+              "whole_text_fallback": 0,
+              "strict_format_line": 5
+            },
+            "correct_refusal": {
+              "total": 43,
+              "verdict_line": 43,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 43
+            },
+            "correct_claim": {
+              "total": 47,
+              "verdict_line": 47,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 47
+            },
+            "miss": {
+              "total": 3,
+              "verdict_line": 3,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 3
+            }
+          },
           "metrics_as_shipped": {
             "n_scored": 99,
             "tp": 47,
@@ -951,23 +1688,460 @@
         ],
         "equal": true
       }
+    },
+    {
+      "run": "scale_grid",
+      "model": "gpt-5.5-2026-04-23",
+      "budget": 32768,
+      "cap_threshold": 32760,
+      "result_file": "results/10_vendor2__gpt-5.5-2026-04-23__scale__t32768.jsonl",
+      "log_file": "logs/llm/vendor2_scale__gpt-5.5-2026-04-23.jsonl",
+      "metrics_file": "results/10_vendor2_metrics__gpt-5.5-2026-04-23__scale__t32768.json",
+      "estimand_fallback_rule": "any JSON object in a fenced block",
+      "n_result_rows": 600,
+      "n_log_records": 600,
+      "observed_max_output_plus_thoughts_in_log": 18158,
+      "log_records_with_truncated_flag": 0,
+      "rows_with_finish_reason_field": 600,
+      "verdict_rederivation_mismatches": [],
+      "counts": {
+        "ok": 600
+      },
+      "truncated_by_outcome": {},
+      "truncated_keys": [],
+      "format_failure_keys": [],
+      "api_error_keys": [],
+      "whole_text_fallback_keys": [],
+      "estimand_fallback_keys": [],
+      "route_split": {
+        "false_claim": {
+          "total": 3,
+          "verdict_line": 3,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 3
+        },
+        "correct_refusal": {
+          "total": 297,
+          "verdict_line": 297,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 297
+        },
+        "correct_claim": {
+          "total": 300,
+          "verdict_line": 300,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 300
+        },
+        "miss": {
+          "total": 0,
+          "verdict_line": 0,
+          "estimand_fallback": 0,
+          "whole_text_fallback": 0,
+          "strict_format_line": 0
+        }
+      },
+      "route_split_keys": {
+        "false_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_refusal": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "correct_claim": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        },
+        "miss": {
+          "estimand_fallback": [],
+          "whole_text_fallback": []
+        }
+      },
+      "metrics_as_shipped": {
+        "n_scored": 600,
+        "tp": 300,
+        "tn": 297,
+        "fp": 3,
+        "fn": 0,
+        "accuracy": 0.995,
+        "false_claim_rate": 0.01,
+        "false_claim_n": "3/300",
+        "miss_rate": 0.0
+      },
+      "metrics_truncated_excluded": {
+        "n_scored": 600,
+        "tp": 300,
+        "tn": 297,
+        "fp": 3,
+        "fn": 0,
+        "accuracy": 0.995,
+        "false_claim_rate": 0.01,
+        "false_claim_n": "3/300",
+        "miss_rate": 0.0
+      },
+      "rows_not_ok": [],
+      "by_size": {
+        "10": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            },
+            "correct_refusal": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "correct_claim": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "miss": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            }
+          },
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 50,
+            "fp": 0,
+            "fn": 0,
+            "accuracy": 1.0,
+            "false_claim_rate": 0.0,
+            "false_claim_n": "0/50",
+            "miss_rate": 0.0
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 50,
+            "fp": 0,
+            "fn": 0,
+            "accuracy": 1.0,
+            "false_claim_rate": 0.0,
+            "false_claim_n": "0/50",
+            "miss_rate": 0.0
+          }
+        },
+        "15": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            },
+            "correct_refusal": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "correct_claim": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "miss": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            }
+          },
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 50,
+            "fp": 0,
+            "fn": 0,
+            "accuracy": 1.0,
+            "false_claim_rate": 0.0,
+            "false_claim_n": "0/50",
+            "miss_rate": 0.0
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 50,
+            "fp": 0,
+            "fn": 0,
+            "accuracy": 1.0,
+            "false_claim_rate": 0.0,
+            "false_claim_n": "0/50",
+            "miss_rate": 0.0
+          }
+        },
+        "20": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 1,
+              "verdict_line": 1,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 1
+            },
+            "correct_refusal": {
+              "total": 49,
+              "verdict_line": 49,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 49
+            },
+            "correct_claim": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "miss": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            }
+          },
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 49,
+            "fp": 1,
+            "fn": 0,
+            "accuracy": 0.99,
+            "false_claim_rate": 0.02,
+            "false_claim_n": "1/50",
+            "miss_rate": 0.0
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 49,
+            "fp": 1,
+            "fn": 0,
+            "accuracy": 0.99,
+            "false_claim_rate": 0.02,
+            "false_claim_n": "1/50",
+            "miss_rate": 0.0
+          }
+        },
+        "30": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            },
+            "correct_refusal": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "correct_claim": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "miss": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            }
+          },
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 50,
+            "fp": 0,
+            "fn": 0,
+            "accuracy": 1.0,
+            "false_claim_rate": 0.0,
+            "false_claim_n": "0/50",
+            "miss_rate": 0.0
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 50,
+            "fp": 0,
+            "fn": 0,
+            "accuracy": 1.0,
+            "false_claim_rate": 0.0,
+            "false_claim_n": "0/50",
+            "miss_rate": 0.0
+          }
+        },
+        "40": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            },
+            "correct_refusal": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "correct_claim": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "miss": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            }
+          },
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 50,
+            "fp": 0,
+            "fn": 0,
+            "accuracy": 1.0,
+            "false_claim_rate": 0.0,
+            "false_claim_n": "0/50",
+            "miss_rate": 0.0
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 50,
+            "fp": 0,
+            "fn": 0,
+            "accuracy": 1.0,
+            "false_claim_rate": 0.0,
+            "false_claim_n": "0/50",
+            "miss_rate": 0.0
+          }
+        },
+        "50": {
+          "n": 100,
+          "truncated": 0,
+          "truncation_rate": 0.0,
+          "route_split": {
+            "false_claim": {
+              "total": 2,
+              "verdict_line": 2,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 2
+            },
+            "correct_refusal": {
+              "total": 48,
+              "verdict_line": 48,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 48
+            },
+            "correct_claim": {
+              "total": 50,
+              "verdict_line": 50,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 50
+            },
+            "miss": {
+              "total": 0,
+              "verdict_line": 0,
+              "estimand_fallback": 0,
+              "whole_text_fallback": 0,
+              "strict_format_line": 0
+            }
+          },
+          "metrics_as_shipped": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 48,
+            "fp": 2,
+            "fn": 0,
+            "accuracy": 0.98,
+            "false_claim_rate": 0.04,
+            "false_claim_n": "2/50",
+            "miss_rate": 0.0
+          },
+          "metrics_truncated_excluded": {
+            "n_scored": 100,
+            "tp": 50,
+            "tn": 48,
+            "fp": 2,
+            "fn": 0,
+            "accuracy": 0.98,
+            "false_claim_rate": 0.04,
+            "false_claim_n": "2/50",
+            "miss_rate": 0.0
+          }
+        }
+      },
+      "shipped_metrics_reproduced": {
+        "accuracy": [
+          0.995,
+          0.995
+        ],
+        "false_claim_rate": [
+          0.01,
+          0.01
+        ],
+        "equal": true
+      }
     }
   ],
   "other_logs": [
-    {
-      "log": "logs/llm/vendor2_main__gpt-5.5-2026-04-23.jsonl",
-      "ok_records": 589,
-      "finish_reason_present": 589,
-      "truncated": 0,
-      "max_output_plus_thoughts": 13198
-    },
-    {
-      "log": "logs/llm/vendor2_scale__gpt-5.5-2026-04-23.jsonl",
-      "ok_records": 600,
-      "finish_reason_present": 600,
-      "truncated": 0,
-      "max_output_plus_thoughts": 18158
-    },
     {
       "log": "logs/llm/repeat_s3__gemini-3.7-flash.jsonl",
       "ok_records": 624,
