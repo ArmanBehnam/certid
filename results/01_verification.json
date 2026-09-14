@@ -1,0 +1,86 @@
+{
+  "abc": {
+    "config": {
+      "seed": 20260815,
+      "instances_requested": 1000,
+      "n_range": [
+        6,
+        12
+      ],
+      "p_dir": 0.35,
+      "p_bi": 0.25,
+      "a_samples_per_instance": 5,
+      "max_bidirected": 15
+    },
+    "instances_used": 994,
+    "instances_per_n": {
+      "6": 142,
+      "7": 142,
+      "8": 142,
+      "9": 142,
+      "10": 142,
+      "11": 142,
+      "12": 142
+    },
+    "generation": {
+      "drawn": 2866,
+      "rejected_no_ancestor_pair": 0,
+      "rejected_no_bidirected": 606,
+      "rejected_identifiable": 1266,
+      "accepted": 994,
+      "acceptance_rate": 0.3468248429867411
+    },
+    "check_A_upward_closure": {
+      "nested_pairs_tested": 4970,
+      "violations": 0,
+      "examples": []
+    },
+    "check_B_nonemptiness": {
+      "instances_tested": 994,
+      "violations": 0,
+      "examples": []
+    },
+    "check_C_greedy_minimisation": {
+      "instances_tested": 994,
+      "violations": 0,
+      "examples": [],
+      "greedy_result_size_mean": 1.3601609657947686,
+      "greedy_result_size_hist": {
+        "1": 729,
+        "2": 196,
+        "3": 49,
+        "4": 16,
+        "5": 4
+      }
+    },
+    "oracle": {
+      "queries": 22527,
+      "cache_hits": 5327,
+      "cache_misses": 17200,
+      "backend_calls": 34400,
+      "disagreements": 0,
+      "backend_errors": 0,
+      "backend_seconds": 90.683
+    },
+    "wall_clock_seconds": 92.84
+  },
+  "check_D_directed_edge_breaks_monotonicity": {
+    "search_space": "all ADMGs on fixed topological order, n = 2..4, all ordered (X,Y) pairs; stopped at first n with a hit",
+    "queries_searched": 48724,
+    "stopped_at_n": null,
+    "examples_found": 0,
+    "smallest_example": null,
+    "n_examples_of_minimal_size": 0,
+    "all_minimal_size_examples": [],
+    "oracle": {
+      "queries": 164113,
+      "cache_hits": 114570,
+      "cache_misses": 49543,
+      "backend_calls": 99086,
+      "disagreements": 0,
+      "backend_errors": 0,
+      "backend_seconds": 41.555
+    },
+    "wall_clock_seconds": 42.62
+  }
+}

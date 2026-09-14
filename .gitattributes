@@ -1,0 +1,3 @@
+# Store every file byte-for-byte. No line-ending conversion on any platform,
+# so data/SHA256SUMS verifies everywhere and the instance files stay identical.
+* -text

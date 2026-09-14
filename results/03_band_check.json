@@ -1,0 +1,49 @@
+{
+  "instances_file": "03_instances.jsonl",
+  "n_instances": 200,
+  "band_check": {
+    "band": [
+      0.45,
+      0.55
+    ],
+    "pooled_structural_auc": 0.6515,
+    "pooled_in_band": false,
+    "per_feature_auc": {
+      "deg_sum": 0.5739,
+      "deg_min": 0.5335,
+      "deg_max": 0.5802,
+      "bi_deg_min": 0.4101,
+      "bi_deg_max": 0.4803,
+      "bi_deg_sum": 0.4416,
+      "directed_adjacent": 0.5498,
+      "directed_distance": 0.6374,
+      "n_common_parents": 0.4716,
+      "n_common_children": 0.4075,
+      "touches_query": 0.5618,
+      "n_vertices": 0.5051,
+      "k_bidirected": 0.4824
+    },
+    "features_out_of_band": [
+      "directed_distance",
+      "n_common_children",
+      "bi_deg_min",
+      "deg_max",
+      "deg_sum",
+      "touches_query",
+      "bi_deg_sum"
+    ],
+    "n_features_out_of_band": 7,
+    "passes": false,
+    "n_items": 927
+  },
+  "ambiguity": {
+    "n_items": 927,
+    "n_distinct_pairs": 258,
+    "n_pairs_with_both_labels": 37,
+    "frac_pairs_with_both_labels": 0.1434,
+    "n_items_in_ambiguous_pairs": 217,
+    "frac_items_in_ambiguous_pairs": 0.2341,
+    "max_achievable_auc_name_only": 0.9862,
+    "note": "max_achievable_auc_name_only is the ceiling for any scorer that sees only (network, u, v). Scorer AUCs should be read against it, not against 1.0."
+  }
+}

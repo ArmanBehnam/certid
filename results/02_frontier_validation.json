@@ -1,0 +1,21 @@
+{
+  "instances": 294,
+  "k_range": [
+    12,
+    13
+  ],
+  "k_histogram": {
+    "12": 136,
+    "13": 158
+  },
+  "exact_set_equality_holds": true,
+  "n_frontier_mismatches": 0,
+  "n_minimality_violations": 0,
+  "mismatches": [],
+  "exhaustive_oracle_calls": 1851392,
+  "pruned_oracle_calls": 933577,
+  "subsets_resolved_by_closure": 917815,
+  "closure_ratio": 0.49574320295215707,
+  "speedup_vs_exhaustive": 1.9831165506433857,
+  "wall_clock_seconds": 1256.01
+}

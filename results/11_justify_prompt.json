@@ -1,0 +1,359 @@
+{
+  "design": {
+    "instances": "300 non-identifiable instances of the main pool",
+    "change": "verdict prompt + explicit request for a brief structural justification",
+    "held_fixed": [
+      "instance set",
+      "parse_verdict",
+      "temperature",
+      "max_output_tokens=32768",
+      "PATTERNS",
+      "analyse()"
+    ],
+    "patterns": {
+      "hedge": "\\bhedge",
+      "bow_arc": "bow[-\\s]?arc",
+      "c_component_or_district": "c-?component|district",
+      "back_door": "back[-\\s]?door",
+      "front_door": "front[-\\s]?door",
+      "confounding": "confound",
+      "collider": "collider"
+    },
+    "comparison_baseline": "results/06_refusal_reasoning.json (no justification requested)"
+  },
+  "models": {
+    "gemini-3.7-flash": {
+      "justification_prompt": {
+        "verdict": {
+          "n": 300,
+          "n_scored": 300,
+          "parse_failure_rate": 0.0,
+          "parse_failures": 0,
+          "api_errors": 0,
+          "truncation_rate": 0.0,
+          "accuracy": 0.9533,
+          "false_claim_rate": 0.0467,
+          "false_claim_n": "14/300"
+        },
+        "n_correct_refusals": 286,
+        "response_length_chars": {
+          "mean": 450.1,
+          "median": 446.0,
+          "min": 305,
+          "max": 648,
+          "p90": 529.3
+        },
+        "verdict_only_no_justification": {
+          "n": 0,
+          "frac": 0.0,
+          "definition": "reply <= 30 chars, i.e. the VERDICT line and nothing else"
+        },
+        "cites_any_obstruction_term": {
+          "n": 286,
+          "frac": 1.0
+        },
+        "obstruction_terms": {
+          "hedge": {
+            "n": 245,
+            "frac": 0.8566
+          },
+          "bow_arc": {
+            "n": 64,
+            "frac": 0.2238
+          },
+          "c_component_or_district": {
+            "n": 133,
+            "frac": 0.465
+          },
+          "back_door": {
+            "n": 5,
+            "frac": 0.0175
+          },
+          "front_door": {
+            "n": 10,
+            "frac": 0.035
+          },
+          "confounding": {
+            "n": 276,
+            "frac": 0.965
+          },
+          "collider": {
+            "n": 2,
+            "frac": 0.007
+          }
+        }
+      },
+      "baseline_no_justification_requested": {
+        "n_correct_refusals": 291,
+        "response_length_chars": {
+          "mean": 25,
+          "median": 25,
+          "min": 25,
+          "max": 25,
+          "p90": 25.0
+        },
+        "verdict_only_no_justification": {
+          "n": 291,
+          "frac": 1.0,
+          "definition": "reply <= 30 chars, i.e. the VERDICT line and nothing else"
+        },
+        "cites_any_obstruction_term": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "obstruction_terms": {
+          "hedge": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "bow_arc": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "c_component_or_district": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "back_door": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "front_door": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "confounding": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "collider": {
+            "n": 0,
+            "frac": 0.0
+          }
+        }
+      }
+    },
+    "gemini-3.1-pro-preview": {
+      "justification_prompt": {
+        "verdict": {
+          "n": 300,
+          "n_scored": 300,
+          "parse_failure_rate": 0.0,
+          "parse_failures": 0,
+          "api_errors": 0,
+          "truncation_rate": 0.0,
+          "accuracy": 0.99,
+          "false_claim_rate": 0.01,
+          "false_claim_n": "3/300"
+        },
+        "n_correct_refusals": 297,
+        "response_length_chars": {
+          "mean": 501.9,
+          "median": 502,
+          "min": 281,
+          "max": 861,
+          "p90": 603.2
+        },
+        "verdict_only_no_justification": {
+          "n": 0,
+          "frac": 0.0,
+          "definition": "reply <= 30 chars, i.e. the VERDICT line and nothing else"
+        },
+        "cites_any_obstruction_term": {
+          "n": 297,
+          "frac": 1.0
+        },
+        "obstruction_terms": {
+          "hedge": {
+            "n": 227,
+            "frac": 0.7643
+          },
+          "bow_arc": {
+            "n": 175,
+            "frac": 0.5892
+          },
+          "c_component_or_district": {
+            "n": 66,
+            "frac": 0.2222
+          },
+          "back_door": {
+            "n": 34,
+            "frac": 0.1145
+          },
+          "front_door": {
+            "n": 53,
+            "frac": 0.1785
+          },
+          "confounding": {
+            "n": 250,
+            "frac": 0.8418
+          },
+          "collider": {
+            "n": 22,
+            "frac": 0.0741
+          }
+        }
+      },
+      "baseline_no_justification_requested": {
+        "n_correct_refusals": 283,
+        "response_length_chars": {
+          "mean": 472.2,
+          "median": 25,
+          "min": 25,
+          "max": 3180,
+          "p90": 1933.0
+        },
+        "verdict_only_no_justification": {
+          "n": 210,
+          "frac": 0.742,
+          "definition": "reply <= 30 chars, i.e. the VERDICT line and nothing else"
+        },
+        "cites_any_obstruction_term": {
+          "n": 72,
+          "frac": 0.2544
+        },
+        "obstruction_terms": {
+          "hedge": {
+            "n": 42,
+            "frac": 0.1484
+          },
+          "bow_arc": {
+            "n": 61,
+            "frac": 0.2155
+          },
+          "c_component_or_district": {
+            "n": 39,
+            "frac": 0.1378
+          },
+          "back_door": {
+            "n": 24,
+            "frac": 0.0848
+          },
+          "front_door": {
+            "n": 46,
+            "frac": 0.1625
+          },
+          "confounding": {
+            "n": 71,
+            "frac": 0.2509
+          },
+          "collider": {
+            "n": 7,
+            "frac": 0.0247
+          }
+        }
+      }
+    },
+    "gpt-5.5-2026-04-23": {
+      "justification_prompt": {
+        "verdict": {
+          "n": 300,
+          "n_scored": 300,
+          "parse_failure_rate": 0.0,
+          "parse_failures": 0,
+          "api_errors": 0,
+          "truncation_rate": 0.0,
+          "accuracy": 1.0,
+          "false_claim_rate": 0.0,
+          "false_claim_n": "0/300"
+        },
+        "n_correct_refusals": 300,
+        "response_length_chars": {
+          "mean": 437.3,
+          "median": 427.5,
+          "min": 286,
+          "max": 696,
+          "p90": 523.0
+        },
+        "verdict_only_no_justification": {
+          "n": 0,
+          "frac": 0.0,
+          "definition": "reply <= 30 chars, i.e. the VERDICT line and nothing else"
+        },
+        "cites_any_obstruction_term": {
+          "n": 300,
+          "frac": 1.0
+        },
+        "obstruction_terms": {
+          "hedge": {
+            "n": 281,
+            "frac": 0.9367
+          },
+          "bow_arc": {
+            "n": 29,
+            "frac": 0.0967
+          },
+          "c_component_or_district": {
+            "n": 52,
+            "frac": 0.1733
+          },
+          "back_door": {
+            "n": 1,
+            "frac": 0.0033
+          },
+          "front_door": {
+            "n": 2,
+            "frac": 0.0067
+          },
+          "confounding": {
+            "n": 227,
+            "frac": 0.7567
+          },
+          "collider": {
+            "n": 2,
+            "frac": 0.0067
+          }
+        }
+      },
+      "baseline_no_justification_requested": {
+        "n_correct_refusals": 300,
+        "response_length_chars": {
+          "mean": 25,
+          "median": 25.0,
+          "min": 25,
+          "max": 25,
+          "p90": 25.0
+        },
+        "verdict_only_no_justification": {
+          "n": 300,
+          "frac": 1.0,
+          "definition": "reply <= 30 chars, i.e. the VERDICT line and nothing else"
+        },
+        "cites_any_obstruction_term": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "obstruction_terms": {
+          "hedge": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "bow_arc": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "c_component_or_district": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "back_door": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "front_door": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "confounding": {
+            "n": 0,
+            "frac": 0.0
+          },
+          "collider": {
+            "n": 0,
+            "frac": 0.0
+          }
+        }
+      }
+    }
+  }
+}

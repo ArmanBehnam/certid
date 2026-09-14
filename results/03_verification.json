@@ -1,0 +1,16 @@
+{
+  "instances_checked": 600,
+  "instances_with_violations": 0,
+  "total_violations": 0,
+  "all_invariants_hold": true,
+  "failures": [],
+  "oracle": {
+    "queries": 3647,
+    "cache_hits": 1565,
+    "cache_misses": 2082,
+    "backend_calls": 4164,
+    "disagreements": 0,
+    "backend_errors": 0,
+    "backend_seconds": 38.468
+  }
+}

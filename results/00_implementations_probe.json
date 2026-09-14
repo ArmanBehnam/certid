@@ -1,0 +1,125 @@
+{
+  "seed": 20260815,
+  "versions": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "y0": "0.2.11",
+    "ananke-causal": "0.5.0",
+    "pgmpy": "1.1.2",
+    "sympy": "1.14.0",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "networkx": "3.6.1"
+  },
+  "canonical_cases": [
+    {
+      "name": "bow_arc",
+      "note": "Pearl's bow arc. The archetypal non-identifiable instance.",
+      "expected": false,
+      "graph": "ADMG(V=['X', 'Y']; X->Y; X<->Y)",
+      "ananke": false,
+      "ananke_matches_expected": true,
+      "y0": false,
+      "y0_matches_expected": true
+    },
+    {
+      "name": "front_door",
+      "note": "Pearl (1995) front-door criterion; P(y|do(x)) has a closed form.",
+      "expected": true,
+      "graph": "ADMG(V=['M', 'X', 'Y']; M->Y, X->M; X<->Y)",
+      "ananke": true,
+      "ananke_matches_expected": true,
+      "y0": true,
+      "y0_matches_expected": true
+    },
+    {
+      "name": "instrumental_variable",
+      "note": "IV graph. P(y|do(x)) is not nonparametrically identifiable.",
+      "expected": false,
+      "graph": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X; X<->Y)",
+      "ananke": false,
+      "ananke_matches_expected": true,
+      "y0": false,
+      "y0_matches_expected": true
+    },
+    {
+      "name": "markovian_chain",
+      "note": "No latent confounding: everything is identifiable (truncated factorisation).",
+      "expected": true,
+      "graph": "ADMG(V=['M', 'X', 'Y']; M->Y, X->M; )",
+      "ananke": true,
+      "ananke_matches_expected": true,
+      "y0": true,
+      "y0_matches_expected": true
+    },
+    {
+      "name": "y_not_descendant",
+      "note": "Y is not a descendant of X, so P(y|do(x)) = P(y).",
+      "expected": true,
+      "graph": "ADMG(V=['X', 'Y']; ; X<->Y)",
+      "ananke": true,
+      "ananke_matches_expected": true,
+      "y0": true,
+      "y0_matches_expected": true
+    },
+    {
+      "name": "backdoor_observed",
+      "note": "Observed confounder Z: backdoor adjustment applies.",
+      "expected": true,
+      "graph": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X, Z->Y; )",
+      "ananke": true,
+      "ananke_matches_expected": true,
+      "y0": true,
+      "y0_matches_expected": true
+    }
+  ],
+  "hedge_probe": {
+    "y0_hedge_bow_arc": [
+      "[Y, X]",
+      "{frozenset({Y})}"
+    ],
+    "ananke_id": false,
+    "ananke_public_attrs": [
+      "Gystar",
+      "draw_swig",
+      "export_intermediates",
+      "fixing_orders",
+      "functional",
+      "graph",
+      "id",
+      "outcomes",
+      "swig",
+      "treatments",
+      "ystar"
+    ],
+    "ananke_ystar": "{'Y'}",
+    "ananke_fixing_orders": "{}"
+  },
+  "benchmark": {
+    "ananke": {
+      "n_calls": 500,
+      "n_ok": 500,
+      "total_seconds": 0.5185,
+      "ms_per_call": 1.037,
+      "calls_per_second": 964.3
+    },
+    "y0": {
+      "n_calls": 500,
+      "n_ok": 500,
+      "total_seconds": 0.5217,
+      "ms_per_call": 1.0435,
+      "calls_per_second": 958.3
+    }
+  },
+  "cross_check": {
+    "instances_requested": 20000,
+    "instances_compared": 19537,
+    "n_identifiable": 12482,
+    "n_not_identifiable": 7055,
+    "n_disagreements": 0,
+    "disagreement_rate": 0.0,
+    "disagreements": [],
+    "n_errors": 0,
+    "errors": []
+  }
+}

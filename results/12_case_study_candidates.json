@@ -1,0 +1,1146 @@
+{
+  "robins2000_fig1a": {
+    "key": "robins2000_fig1a",
+    "name": "Robins, Hern\u00e1n & Brumback 2000, Fig. 1a",
+    "source": "Robins JM, Hern\u00e1n MA, Brumback B. Marginal structural models and causal inference in epidemiology. Epidemiology 2000;11(5):550-560. Figure 1. Companion applied paper: Hern\u00e1n, Brumback, Robins, same issue, 561-570 (zidovudine and HIV survival).",
+    "figure_read_from": "scanned PDF page 551, rendered at 6x and read directly",
+    "authors_claim": "treatment confounded by unmeasured U; effect NOT estimable without further assumptions",
+    "variants": {
+      "base": {
+        "extra_edges": [],
+        "admg": {
+          "vertices": [
+            "A0",
+            "A1",
+            "L0",
+            "L1",
+            "Y"
+          ],
+          "directed": [
+            "A0->A1",
+            "A0->L1",
+            "A0->Y",
+            "A1->Y",
+            "L0->A0",
+            "L0->A1",
+            "L0->L1",
+            "L0->Y",
+            "L1->A1",
+            "L1->Y"
+          ],
+          "bidirected": [
+            "A0<->A1",
+            "A0<->L0",
+            "A0<->L1",
+            "A0<->Y",
+            "A1<->L0",
+            "A1<->L1",
+            "A1<->Y",
+            "L0<->L1",
+            "L0<->Y",
+            "L1<->Y"
+          ]
+        },
+        "queries": {
+          "P(Y | do(A0,A1))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 5,
+              "sizes": [
+                6,
+                6,
+                6,
+                6,
+                7
+              ],
+              "elements": [
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y",
+                  "L1<->Y"
+                ]
+              ],
+              "oracle_queries": 985
+            }
+          },
+          "P(Y | do(A1))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 8,
+              "sizes": [
+                4,
+                4,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6
+              ],
+              "elements": [
+                [
+                  "A0<->A1",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L1",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ]
+              ],
+              "oracle_queries": 882
+            }
+          },
+          "P(Y | do(A0))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 2,
+              "sizes": [
+                4,
+                6
+              ],
+              "elements": [
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "L0<->L1",
+                  "L0<->Y"
+                ]
+              ],
+              "oracle_queries": 954
+            }
+          }
+        }
+      },
+      "A0->Y": {
+        "extra_edges": [
+          [
+            "A0",
+            "Y"
+          ]
+        ],
+        "admg": {
+          "vertices": [
+            "A0",
+            "A1",
+            "L0",
+            "L1",
+            "Y"
+          ],
+          "directed": [
+            "A0->A1",
+            "A0->L1",
+            "A0->Y",
+            "A1->Y",
+            "L0->A0",
+            "L0->A1",
+            "L0->L1",
+            "L0->Y",
+            "L1->A1",
+            "L1->Y"
+          ],
+          "bidirected": [
+            "A0<->A1",
+            "A0<->L0",
+            "A0<->L1",
+            "A0<->Y",
+            "A1<->L0",
+            "A1<->L1",
+            "A1<->Y",
+            "L0<->L1",
+            "L0<->Y",
+            "L1<->Y"
+          ]
+        },
+        "queries": {
+          "P(Y | do(A0,A1))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 5,
+              "sizes": [
+                6,
+                6,
+                6,
+                6,
+                7
+              ],
+              "elements": [
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y",
+                  "L1<->Y"
+                ]
+              ],
+              "oracle_queries": 985
+            }
+          },
+          "P(Y | do(A1))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 8,
+              "sizes": [
+                4,
+                4,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6
+              ],
+              "elements": [
+                [
+                  "A0<->A1",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L1",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ]
+              ],
+              "oracle_queries": 882
+            }
+          },
+          "P(Y | do(A0))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 2,
+              "sizes": [
+                4,
+                6
+              ],
+              "elements": [
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "L0<->L1",
+                  "L0<->Y"
+                ]
+              ],
+              "oracle_queries": 954
+            }
+          }
+        }
+      },
+      "L0->U1": {
+        "extra_edges": [
+          [
+            "L0",
+            "U1"
+          ]
+        ],
+        "admg": {
+          "vertices": [
+            "A0",
+            "A1",
+            "L0",
+            "L1",
+            "Y"
+          ],
+          "directed": [
+            "A0->A1",
+            "A0->L1",
+            "A0->Y",
+            "A1->Y",
+            "L0->A0",
+            "L0->A1",
+            "L0->L1",
+            "L0->Y",
+            "L1->A1",
+            "L1->Y"
+          ],
+          "bidirected": [
+            "A0<->A1",
+            "A0<->L0",
+            "A0<->L1",
+            "A0<->Y",
+            "A1<->L0",
+            "A1<->L1",
+            "A1<->Y",
+            "L0<->L1",
+            "L0<->Y",
+            "L1<->Y"
+          ]
+        },
+        "queries": {
+          "P(Y | do(A0,A1))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 5,
+              "sizes": [
+                6,
+                6,
+                6,
+                6,
+                7
+              ],
+              "elements": [
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y",
+                  "L1<->Y"
+                ]
+              ],
+              "oracle_queries": 985
+            }
+          },
+          "P(Y | do(A1))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 8,
+              "sizes": [
+                4,
+                4,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6
+              ],
+              "elements": [
+                [
+                  "A0<->A1",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L1",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ]
+              ],
+              "oracle_queries": 882
+            }
+          },
+          "P(Y | do(A0))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 2,
+              "sizes": [
+                4,
+                6
+              ],
+              "elements": [
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "L0<->L1",
+                  "L0<->Y"
+                ]
+              ],
+              "oracle_queries": 954
+            }
+          }
+        }
+      },
+      "A0->Y+L0->U1": {
+        "extra_edges": [
+          [
+            "A0",
+            "Y"
+          ],
+          [
+            "L0",
+            "U1"
+          ]
+        ],
+        "admg": {
+          "vertices": [
+            "A0",
+            "A1",
+            "L0",
+            "L1",
+            "Y"
+          ],
+          "directed": [
+            "A0->A1",
+            "A0->L1",
+            "A0->Y",
+            "A1->Y",
+            "L0->A0",
+            "L0->A1",
+            "L0->L1",
+            "L0->Y",
+            "L1->A1",
+            "L1->Y"
+          ],
+          "bidirected": [
+            "A0<->A1",
+            "A0<->L0",
+            "A0<->L1",
+            "A0<->Y",
+            "A1<->L0",
+            "A1<->L1",
+            "A1<->Y",
+            "L0<->L1",
+            "L0<->Y",
+            "L1<->Y"
+          ]
+        },
+        "queries": {
+          "P(Y | do(A0,A1))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 5,
+              "sizes": [
+                6,
+                6,
+                6,
+                6,
+                7
+              ],
+              "elements": [
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y",
+                  "L1<->Y"
+                ]
+              ],
+              "oracle_queries": 985
+            }
+          },
+          "P(Y | do(A1))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 8,
+              "sizes": [
+                4,
+                4,
+                6,
+                6,
+                6,
+                6,
+                6,
+                6
+              ],
+              "elements": [
+                [
+                  "A0<->A1",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->L1",
+                  "A1<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L1",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L0<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L1",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->L0",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "A1<->Y",
+                  "L0<->L1",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ],
+                [
+                  "A0<->Y",
+                  "A1<->Y",
+                  "L0<->Y",
+                  "L1<->Y"
+                ]
+              ],
+              "oracle_queries": 882
+            }
+          },
+          "P(Y | do(A0))": {
+            "ananke": false,
+            "y0": false,
+            "agree": true,
+            "identifiable": false,
+            "frontier": {
+              "k": 10,
+              "n_elements": 2,
+              "sizes": [
+                4,
+                6
+              ],
+              "elements": [
+                [
+                  "A0<->A1",
+                  "A0<->L0",
+                  "A0<->L1",
+                  "A0<->Y"
+                ],
+                [
+                  "A0<->A1",
+                  "A0<->L1",
+                  "A0<->Y",
+                  "A1<->L0",
+                  "L0<->L1",
+                  "L0<->Y"
+                ]
+              ],
+              "oracle_queries": 954
+            }
+          }
+        }
+      }
+    }
+  },
+  "robins2000_fig1b": {
+    "key": "robins2000_fig1b",
+    "name": "Robins, Hern\u00e1n & Brumback 2000, Fig. 1b",
+    "source": "Robins JM, Hern\u00e1n MA, Brumback B. Marginal structural models and causal inference in epidemiology. Epidemiology 2000;11(5):550-560. Figure 1. Companion applied paper: Hern\u00e1n, Brumback, Robins, same issue, 561-570 (zidovudine and HIV survival).",
+    "figure_read_from": "scanned PDF page 551, rendered at 6x and read directly",
+    "authors_claim": "'no unmeasured confounders given the measured confounders L_k': effect estimable by IPTW / the g-formula; standard regression adjustment for L1 is biased",
+    "variants": {
+      "base": {
+        "extra_edges": [],
+        "admg": {
+          "vertices": [
+            "A0",
+            "A1",
+            "L0",
+            "L1",
+            "Y"
+          ],
+          "directed": [
+            "A0->A1",
+            "A0->L1",
+            "A0->Y",
+            "A1->Y",
+            "L0->A0",
+            "L0->A1",
+            "L0->L1",
+            "L0->Y",
+            "L1->A1",
+            "L1->Y"
+          ],
+          "bidirected": [
+            "L0<->L1",
+            "L0<->Y",
+            "L1<->Y"
+          ]
+        },
+        "queries": {
+          "P(Y | do(A0,A1))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true,
+            "g_formula_matches_truth": {
+              "n_scms": 5,
+              "max_abs_diff": 2.220446049250313e-16,
+              "matches": true
+            },
+            "naive_full_adjustment_matches_truth": {
+              "n_scms": 5,
+              "max_abs_diff": 0.007028242922358818,
+              "matches": false
+            }
+          },
+          "P(Y | do(A1))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true
+          },
+          "P(Y | do(A0))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true
+          }
+        }
+      },
+      "A0->Y": {
+        "extra_edges": [
+          [
+            "A0",
+            "Y"
+          ]
+        ],
+        "admg": {
+          "vertices": [
+            "A0",
+            "A1",
+            "L0",
+            "L1",
+            "Y"
+          ],
+          "directed": [
+            "A0->A1",
+            "A0->L1",
+            "A0->Y",
+            "A1->Y",
+            "L0->A0",
+            "L0->A1",
+            "L0->L1",
+            "L0->Y",
+            "L1->A1",
+            "L1->Y"
+          ],
+          "bidirected": [
+            "L0<->L1",
+            "L0<->Y",
+            "L1<->Y"
+          ]
+        },
+        "queries": {
+          "P(Y | do(A0,A1))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true,
+            "g_formula_matches_truth": {
+              "n_scms": 5,
+              "max_abs_diff": 2.220446049250313e-16,
+              "matches": true
+            },
+            "naive_full_adjustment_matches_truth": {
+              "n_scms": 5,
+              "max_abs_diff": 0.007028242922358818,
+              "matches": false
+            }
+          },
+          "P(Y | do(A1))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true
+          },
+          "P(Y | do(A0))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true
+          }
+        }
+      },
+      "L0->U1": {
+        "extra_edges": [
+          [
+            "L0",
+            "U1"
+          ]
+        ],
+        "admg": {
+          "vertices": [
+            "A0",
+            "A1",
+            "L0",
+            "L1",
+            "Y"
+          ],
+          "directed": [
+            "A0->A1",
+            "A0->L1",
+            "A0->Y",
+            "A1->Y",
+            "L0->A0",
+            "L0->A1",
+            "L0->L1",
+            "L0->Y",
+            "L1->A1",
+            "L1->Y"
+          ],
+          "bidirected": [
+            "L0<->L1",
+            "L0<->Y",
+            "L1<->Y"
+          ]
+        },
+        "queries": {
+          "P(Y | do(A0,A1))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true,
+            "g_formula_matches_truth": {
+              "n_scms": 5,
+              "max_abs_diff": 2.220446049250313e-16,
+              "matches": true
+            },
+            "naive_full_adjustment_matches_truth": {
+              "n_scms": 5,
+              "max_abs_diff": 0.007028242922358818,
+              "matches": false
+            }
+          },
+          "P(Y | do(A1))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true
+          },
+          "P(Y | do(A0))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true
+          }
+        }
+      },
+      "A0->Y+L0->U1": {
+        "extra_edges": [
+          [
+            "A0",
+            "Y"
+          ],
+          [
+            "L0",
+            "U1"
+          ]
+        ],
+        "admg": {
+          "vertices": [
+            "A0",
+            "A1",
+            "L0",
+            "L1",
+            "Y"
+          ],
+          "directed": [
+            "A0->A1",
+            "A0->L1",
+            "A0->Y",
+            "A1->Y",
+            "L0->A0",
+            "L0->A1",
+            "L0->L1",
+            "L0->Y",
+            "L1->A1",
+            "L1->Y"
+          ],
+          "bidirected": [
+            "L0<->L1",
+            "L0<->Y",
+            "L1<->Y"
+          ]
+        },
+        "queries": {
+          "P(Y | do(A0,A1))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true,
+            "g_formula_matches_truth": {
+              "n_scms": 5,
+              "max_abs_diff": 2.220446049250313e-16,
+              "matches": true
+            },
+            "naive_full_adjustment_matches_truth": {
+              "n_scms": 5,
+              "max_abs_diff": 0.007028242922358818,
+              "matches": false
+            }
+          },
+          "P(Y | do(A1))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true
+          },
+          "P(Y | do(A0))": {
+            "ananke": true,
+            "y0": true,
+            "agree": true,
+            "identifiable": true
+          }
+        }
+      }
+    }
+  }
+}

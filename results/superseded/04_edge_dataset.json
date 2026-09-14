@@ -1,0 +1,39 @@
+{
+  "n_instances": 600,
+  "n_edge_items": 2775,
+  "n_spurious": 1493,
+  "n_real": 1282,
+  "frac_spurious": 0.538,
+  "by_network": {
+    "alarm": {
+      "n": 657,
+      "n_spurious": 384
+    },
+    "asia": {
+      "n": 333,
+      "n_spurious": 213
+    },
+    "child": {
+      "n": 364,
+      "n_spurious": 197
+    },
+    "hepar2": {
+      "n": 540,
+      "n_spurious": 369
+    },
+    "insurance": {
+      "n": 881,
+      "n_spurious": 330
+    }
+  },
+  "ambiguity": {
+    "n_items": 2775,
+    "n_distinct_pairs": 681,
+    "n_pairs_with_both_labels": 130,
+    "frac_pairs_with_both_labels": 0.1909,
+    "n_items_in_ambiguous_pairs": 1168,
+    "frac_items_in_ambiguous_pairs": 0.4209,
+    "max_achievable_auc_name_only": 0.9677,
+    "note": "max_achievable_auc_name_only is the ceiling for any scorer that sees only (network, u, v). Scorer AUCs should be read against it, not against 1.0."
+  }
+}

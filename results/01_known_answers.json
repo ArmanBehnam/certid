@@ -1,0 +1,1211 @@
+{
+  "n_cases": 27,
+  "cases": [
+    {
+      "name": "bow_arc",
+      "source": "Pearl (1995), Biometrika 82(4); Pearl (2009) Causality, 2nd ed.",
+      "locator": "the bow arc / bow pattern",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y']; X->Y; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "The archetypal non-identifiable instance; standard textbook result.",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "front_door",
+      "source": "Pearl (1995), Biometrika 82(4)",
+      "locator": "front-door criterion",
+      "graph": {
+        "vertices": [
+          "M",
+          "X",
+          "Y"
+        ],
+        "directed": [
+          [
+            "M",
+            "Y"
+          ],
+          [
+            "X",
+            "M"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['M', 'X', 'Y']; M->Y, X->M; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Front-door criterion; P(y|do(x)) has the standard closed form.",
+      "published_estimand": "sum_m P(m|x) sum_x' P(y|m,x') P(x')",
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[M](P(M | X) * Sum[X](P(X) * P(Y | M, X)))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "instrumental_variable",
+      "source": "Pearl (2009) Causality, 2nd ed., ch. 8; Balke & Pearl (1997)",
+      "locator": "IV graph",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Z",
+            "X"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "P(y|do(x)) is not nonparametrically identifiable in the IV graph (only bounds, or point identification under extra assumptions).",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "markovian_chain",
+      "source": "Pearl (2009) Causality, 2nd ed., truncated factorisation",
+      "locator": "Markovian model",
+      "graph": {
+        "vertices": [
+          "M",
+          "X",
+          "Y"
+        ],
+        "directed": [
+          [
+            "M",
+            "Y"
+          ],
+          [
+            "X",
+            "M"
+          ]
+        ],
+        "bidirected": []
+      },
+      "graph_str": "ADMG(V=['M', 'X', 'Y']; M->Y, X->M; )",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Every causal effect is identifiable in a Markovian model.",
+      "published_estimand": null,
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[M](P(M | X) * P(Y | M, X))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "y_not_descendant",
+      "source": "Pearl (2009) Causality, 2nd ed., rule 3 of do-calculus",
+      "locator": "non-descendant outcome",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y"
+        ],
+        "directed": [],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y']; ; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Y is not a descendant of X, so P(y|do(x)) = P(y).",
+      "published_estimand": "P(y)",
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[X](P(X, Y))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "backdoor_observed",
+      "source": "Pearl (1993, 1995); back-door criterion",
+      "locator": "back-door adjustment",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Z",
+            "X"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": []
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X, Z->Y; )",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Z satisfies the back-door criterion relative to (X,Y).",
+      "published_estimand": "sum_z P(y|x,z) P(z)",
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[Z](P(Y | X, Z) * Sum[X, Y](P(X, Y, Z)))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig1a",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 1(a)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y']; X->Y; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "Causal graphs where P(y|do(x)) is not identifiable",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig1b",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 1(b)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Z"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Z, Z->Y; X<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "Causal graphs where P(y|do(x)) is not identifiable",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig1c",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 1(c)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Z"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, X->Z, Z->Y; X<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "Causal graphs where P(y|do(x)) is not identifiable",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig1d",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 1(d)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Y",
+            "Z"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->Y; X<->Z, Y<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "Causal graphs where P(y|do(x)) is not identifiable",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig1e",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 1(e)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Z",
+            "X"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Y",
+            "Z"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X; X<->Z, Y<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "Causal graphs where P(y|do(x)) is not identifiable",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig1f",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 1(f)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Y",
+            "Z"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Z, Z->Y; X<->Y, Y<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "Causal graphs where P(y|do(x)) is not identifiable",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig1g",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 1(g)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z1",
+          "Z2"
+        ],
+        "directed": [
+          [
+            "X",
+            "Z1"
+          ],
+          [
+            "Z1",
+            "Y"
+          ],
+          [
+            "Z2",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Z2"
+          ],
+          [
+            "Z1",
+            "Z2"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z1', 'Z2']; X->Z1, Z1->Y, Z2->Y; X<->Z2, Z1<->Z2)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "Causal graphs where P(y|do(x)) is not identifiable",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig1h",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 1(h)",
+      "graph": {
+        "vertices": [
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "W",
+            "Y"
+          ],
+          [
+            "X",
+            "W"
+          ],
+          [
+            "Z",
+            "X"
+          ]
+        ],
+        "bidirected": [
+          [
+            "W",
+            "Z"
+          ],
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Y",
+            "Z"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['W', 'X', 'Y', 'Z']; W->Y, X->W, Z->X; W<->Z, X<->Y, X<->Z, Y<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "Causal graphs where P(y|do(x)) is not identifiable",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig2a",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 2(a)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        "bidirected": []
+      },
+      "graph_str": "ADMG(V=['X', 'Y']; X->Y; )",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Causal graphs admitting identifiable effect P(y|do(x))",
+      "published_estimand": null,
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "P(Y | X)",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig2b",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 2(b)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "Y",
+            "Z"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, X->Z, Z->Y; Y<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Causal graphs admitting identifiable effect P(y|do(x))",
+      "published_estimand": null,
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[Z](P(Y | X, Z) * P(Z | X))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig2c",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 2(c)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Z",
+            "X"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "Y",
+            "Z"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X, Z->Y; Y<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Causal graphs admitting identifiable effect P(y|do(x))",
+      "published_estimand": null,
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[Z](P(Y | X, Z) * P(Z))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig2d",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 2(d)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Z",
+            "X"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Z"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X, Z->Y; X<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Causal graphs admitting identifiable effect P(y|do(x))",
+      "published_estimand": null,
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[Z](P(Y | X, Z) * Sum[X, Y](P(X, Y, Z)))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig2e",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 2(e)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Z, Z->Y; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Causal graphs admitting identifiable effect P(y|do(x))",
+      "published_estimand": null,
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[Z](P(Z | X) * Sum[X](P(X) * P(Y | X, Z)))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "sp2008_fig2f",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "locator": "Figure 2(f)",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z1",
+          "Z2"
+        ],
+        "directed": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "X",
+            "Z1"
+          ],
+          [
+            "Z1",
+            "Y"
+          ],
+          [
+            "Z1",
+            "Z2"
+          ],
+          [
+            "Z2",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Z2"
+          ],
+          [
+            "Y",
+            "Z1"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z1', 'Z2']; X->Y, X->Z1, Z1->Y, Z1->Z2, Z2->Y; X<->Z2, Y<->Z1)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Causal graphs admitting identifiable effect P(y|do(x))",
+      "published_estimand": null,
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[Z1, Z2](Sum[X](P(X) * P(Z2 | X, Z1)) * P(Y | X, Z1, Z2) * P(Z1 | X))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "tk2017_fig1",
+      "source": "Tikka & Karvanen (2017), JSS 76(12), 'Identifying Causal Effects with the R Package causaleffect'",
+      "locator": "Figure 1 / Section 5.1 R code",
+      "graph": {
+        "vertices": [
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "W",
+            "X"
+          ],
+          [
+            "W",
+            "Z"
+          ],
+          [
+            "X",
+            "Z"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['W', 'X', 'Y', 'Z']; W->X, W->Z, X->Z, Z->Y; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "causal.effect(y='Y', x='X', z=NULL, G=fig1) returns an expression (no error), i.e. the effect is identifiable.",
+      "published_estimand": "\\left(\\sum_{W,Z}P(W)P(Z|W,X)\\left(\\sum_{X}P(Y|W,X,Z)P(X|W)\\right)\\right)",
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[W, Z](P(Z | W, X) * Sum[X, Y, Z](P(W, X, Y, Z)) * Sum[X](P(X | W) * P(Y | W, X, Z)))",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "tk2017_fig5a",
+      "source": "Tikka & Karvanen (2017), JSS 76(12), 'Identifying Causal Effects with the R Package causaleffect'",
+      "locator": "Figure 5(a) / Section 5.1 R code",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z1",
+          "Z2"
+        ],
+        "directed": [
+          [
+            "X",
+            "Z2"
+          ],
+          [
+            "Z1",
+            "X"
+          ],
+          [
+            "Z2",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "X",
+            "Z1"
+          ],
+          [
+            "Y",
+            "Z1"
+          ],
+          [
+            "Z1",
+            "Z2"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z1', 'Z2']; X->Z2, Z1->X, Z2->Y; X<->Y, X<->Z1, Y<->Z1, Z1<->Z2)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "Error: Graph contains a hedge formed by C-forests of nodes: {Z_1,X,Z_2} and {Z_2}.",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "tk2017_fig7",
+      "source": "Tikka & Karvanen (2017), JSS 76(12), 'Identifying Causal Effects with the R Package causaleffect'; result attributed to Tian (2002)",
+      "locator": "Figure 7 / Section 5.2 R code",
+      "graph": {
+        "vertices": [
+          "X",
+          "Y",
+          "Z1",
+          "Z2",
+          "Z3"
+        ],
+        "directed": [
+          [
+            "X",
+            "Z1"
+          ],
+          [
+            "Z1",
+            "Y"
+          ],
+          [
+            "Z2",
+            "X"
+          ],
+          [
+            "Z2",
+            "Z1"
+          ],
+          [
+            "Z2",
+            "Z3"
+          ],
+          [
+            "Z3",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "X",
+            "Z2"
+          ],
+          [
+            "X",
+            "Z3"
+          ],
+          [
+            "Y",
+            "Z2"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['X', 'Y', 'Z1', 'Z2', 'Z3']; X->Z1, Z1->Y, Z2->X, Z2->Z1, Z2->Z3, Z3->Y; X<->Y, X<->Z2, X<->Z3, Y<->Z2)",
+      "query": "P(['Z1', 'Z2', 'Z3', 'Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Tian (2002) proved this effect to be identifiable, and showed that its expression is Px(z1,z2,z3,y) = P(z1|x,z2) sum_x P(y,z3|x,z1,z2)P(x,z2).",
+      "published_estimand": "P(z1|x,z2) sum_x P(y,z3|x,z1,z2) P(x,z2)",
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "P(Z1 | X, Z2) * P(Z3 | Z2) * P(Y | Z2, Z3) * P(Z2)",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "tk2017_fig8",
+      "source": "Tikka & Karvanen (2017), JSS 76(12), 'Identifying Causal Effects with the R Package causaleffect'",
+      "locator": "Figure 8 / Section 5.3 R code",
+      "graph": {
+        "vertices": [
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "directed": [
+          [
+            "w",
+            "y"
+          ],
+          [
+            "x",
+            "y"
+          ],
+          [
+            "z",
+            "w"
+          ],
+          [
+            "z",
+            "x"
+          ]
+        ],
+        "bidirected": []
+      },
+      "graph_str": "ADMG(V=['w', 'x', 'y', 'z']; w->y, x->y, z->w, z->x; )",
+      "query": "P(['y'] | do(['x', 'w']))",
+      "published_verdict": true,
+      "published_quote": "The function returns P(y|x,w) even though Algorithm 1 would return P(y|z,x,w).",
+      "published_estimand": "P(y|x,w)",
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "P(y | w, x, z)",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "napkin_marginal",
+      "source": "Guo, Liu, Benkeser & Nabi (2026), arXiv:2512.19861v2, Figure 1(a) and Lemma 1",
+      "locator": "Figure 1(a), Lemma 1",
+      "graph": {
+        "vertices": [
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "W",
+            "Z"
+          ],
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Z",
+            "X"
+          ]
+        ],
+        "bidirected": [
+          [
+            "W",
+            "X"
+          ],
+          [
+            "W",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['W', 'X', 'Y', 'Z']; W->Z, X->Y, Z->X; W<->X, W<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_verdict": true,
+      "published_quote": "Even though P(Y_x, Z, W) is not identifiable in the Napkin model, do-calculus proves that the marginal distribution P(Y_x) is identifiable.",
+      "published_estimand": "ratio of two g-formulas: [sum_w p(y|x,z,w) p(x|z,w) p(w)] / [sum_w p(x|z,w) p(w)], any z",
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "P(Y | X)",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "napkin_joint",
+      "source": "Guo, Liu, Benkeser & Nabi (2026), arXiv:2512.19861v2, Figure 1(a) and Lemma 1",
+      "locator": "Figure 1(a), Section 1",
+      "graph": {
+        "vertices": [
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "W",
+            "Z"
+          ],
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Z",
+            "X"
+          ]
+        ],
+        "bidirected": [
+          [
+            "W",
+            "X"
+          ],
+          [
+            "W",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['W', 'X', 'Y', 'Z']; W->Z, X->Y, Z->X; W<->X, W<->Y)",
+      "query": "P(['Y', 'Z', 'W'] | do(['X']))",
+      "published_verdict": false,
+      "published_quote": "X and Y belong to the same latent component, so primal fixability fails, concluding that P(Y_x, Z, W) is not identified (Tian & Pearl 2002).",
+      "published_estimand": null,
+      "ananke": false,
+      "y0": false,
+      "y0_estimand": null,
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    },
+    {
+      "name": "verma_p_graph",
+      "source": "Shpitser & Pearl, 'Dormant Independence', UCLA Tech Report R-340, Figure 1(a)",
+      "locator": "Figure 1(a), 'the P graph'",
+      "graph": {
+        "vertices": [
+          "W",
+          "X",
+          "Y",
+          "Z"
+        ],
+        "directed": [
+          [
+            "W",
+            "Z"
+          ],
+          [
+            "X",
+            "W"
+          ],
+          [
+            "Z",
+            "Y"
+          ]
+        ],
+        "bidirected": [
+          [
+            "W",
+            "Y"
+          ]
+        ]
+      },
+      "graph_str": "ADMG(V=['W', 'X', 'Y', 'Z']; W->Z, X->W, Z->Y; W<->Y)",
+      "query": "P(['X', 'W', 'Y'] | do(['Z']))",
+      "published_verdict": true,
+      "published_quote": "The distribution of the unfixed observables in this submodel, Pz(x,w,y), is identifiable from P(x,w,z,y) and equals to P(y|z,w,x)P(w|x)P(x) [Tian & Pearl, 2002a].",
+      "published_estimand": "P(y|z,w,x) P(w|x) P(x)",
+      "ananke": true,
+      "y0": true,
+      "y0_estimand": "Sum[W, Y, Z](P(W, X, Y, Z)) * P(W | X) * P(Y | W, X, Z)",
+      "ananke_matches_paper": true,
+      "y0_matches_paper": true,
+      "packages_agree": true,
+      "SHARED_LINEAGE_FAILURE": false
+    }
+  ],
+  "summary": {
+    "n_cases": 27,
+    "ananke_matches_paper": 27,
+    "y0_matches_paper": 27,
+    "packages_agree_with_each_other": 27,
+    "shared_lineage_failures": 0,
+    "package_vs_package_disagreements": 0
+  }
+}

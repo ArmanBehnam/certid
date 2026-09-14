@@ -1,0 +1,895 @@
+{
+  "config": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "n_levels": 2,
+    "tolerance": 1e-09
+  },
+  "harness_validation": {
+    "backdoor_adjustment_max_diff": 2.220446049250313e-16,
+    "backdoor_naive_conditioning_max_diff": 0.03673963923811474,
+    "frontdoor_formula_max_diff": 1.1102230246251565e-16,
+    "harness_valid": true
+  },
+  "cases": [
+    {
+      "name": "front_door",
+      "source": "Pearl (1995), Biometrika 82(4)",
+      "graph_str": "ADMG(V=['M', 'X', 'Y']; M->Y, X->M; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": "sum_m P(m|x) sum_x' P(y|m,x') P(x')",
+      "y0_estimand": "Sum[M](P(M | X) * Sum[X](P(X) * P(Y | M, X)))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999999,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.220446049250313e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000002,
+          "truth_sums_to": 0.9999999999999999,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 2.220446049250313e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "markovian_chain",
+      "source": "Pearl (2009) Causality, 2nd ed., truncated factorisation",
+      "graph_str": "ADMG(V=['M', 'X', 'Y']; M->Y, X->M; )",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": null,
+      "y0_estimand": "Sum[M](P(M | X) * P(Y | M, X))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 1.1102230246251565e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "y_not_descendant",
+      "source": "Pearl (2009) Causality, 2nd ed., rule 3 of do-calculus",
+      "graph_str": "ADMG(V=['X', 'Y']; ; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": "P(y)",
+      "y0_estimand": "Sum[X](P(X, Y))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 5.551115123125783e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 5.551115123125783e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 1.1102230246251565e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "backdoor_observed",
+      "source": "Pearl (1993, 1995); back-door criterion",
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X, Z->Y; )",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": "sum_z P(y|x,z) P(z)",
+      "y0_estimand": "Sum[Z](P(Y | X, Z) * Sum[X, Y](P(X, Y, Z)))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 5.551115123125783e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.220446049250313e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000004,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.7755575615628914e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 2.220446049250313e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "sp2008_fig2a",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "graph_str": "ADMG(V=['X', 'Y']; X->Y; )",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": null,
+      "y0_estimand": "P(Y | X)",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 1.1102230246251565e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "sp2008_fig2b",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, X->Z, Z->Y; Y<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": null,
+      "y0_estimand": "Sum[Z](P(Y | X, Z) * P(Z | X))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.220446049250313e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999999,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 2.220446049250313e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "sp2008_fig2c",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X, Z->Y; Y<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": null,
+      "y0_estimand": "Sum[Z](P(Y | X, Z) * P(Z))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 5.551115123125783e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 5.551115123125783e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.6653345369377348e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000004,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000002,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 1.6653345369377348e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "sp2008_fig2d",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Y, Z->X, Z->Y; X<->Z)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": null,
+      "y0_estimand": "Sum[Z](P(Y | X, Z) * Sum[X, Y](P(X, Y, Z)))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999999,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999999,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999999,
+          "truth_sums_to": 0.9999999999999999,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 1.1102230246251565e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "sp2008_fig2e",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "graph_str": "ADMG(V=['X', 'Y', 'Z']; X->Z, Z->Y; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": null,
+      "y0_estimand": "Sum[Z](P(Z | X) * Sum[X](P(X) * P(Y | X, Z)))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 5.551115123125783e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999999,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000004,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 5.551115123125783e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999999,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 1.1102230246251565e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "sp2008_fig2f",
+      "source": "Shpitser & Pearl (2008), JMLR 9:1941-1979",
+      "graph_str": "ADMG(V=['X', 'Y', 'Z1', 'Z2']; X->Y, X->Z1, Z1->Y, Z1->Z2, Z2->Y; X<->Z2, Y<->Z1)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": null,
+      "y0_estimand": "Sum[Z1, Z2](Sum[X](P(X) * P(Z2 | X, Z1)) * P(Y | X, Z1, Z2) * P(Z1 | X))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 5.551115123125783e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.220446049250313e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000002,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.220446049250313e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 0.9999999999999999,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.220446049250313e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000004,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 2.220446049250313e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "tk2017_fig1",
+      "source": "Tikka & Karvanen (2017), JSS 76(12), 'Identifying Causal Effects with the R Package causaleffect'",
+      "graph_str": "ADMG(V=['W', 'X', 'Y', 'Z']; W->X, W->Z, X->Z, Z->Y; X<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": "\\left(\\sum_{W,Z}P(W)P(Z|W,X)\\left(\\sum_{X}P(Y|W,X,Z)P(X|W)\\right)\\right)",
+      "y0_estimand": "Sum[W, Z](P(Z | W, X) * Sum[X, Y, Z](P(W, X, Y, Z)) * Sum[X](P(X | W) * P(Y | W, X, Z)))",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 2.220446049250313e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000002,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000002,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.220446049250313e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 0.9999999999999999,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 2.220446049250313e-16,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "tk2017_fig7",
+      "source": "Tikka & Karvanen (2017), JSS 76(12), 'Identifying Causal Effects with the R Package causaleffect'; result attributed to Tian (2002)",
+      "graph_str": "ADMG(V=['X', 'Y', 'Z1', 'Z2', 'Z3']; X->Z1, Z1->Y, Z2->X, Z2->Z1, Z2->Z3, Z3->Y; X<->Y, X<->Z2, X<->Z3, Y<->Z2)",
+      "query": "P(['Z1', 'Z2', 'Z3', 'Y'] | do(['X']))",
+      "published_estimand": "P(z1|x,z2) sum_x P(y,z3|x,z1,z2) P(x,z2)",
+      "y0_estimand": "P(Z1 | X, Z2) * P(Z3 | Z2) * P(Y | Z2, Z3) * P(Z2)",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 0.008612555340118073,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.005038405995076337,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.00406235128939824,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.01647326940988371,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999999,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.008055715638864439,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999998,
+          "truth_sums_to": 0.9999999999999999,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 0.01647326940988371,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_WRONG"
+    },
+    {
+      "name": "tk2017_fig8",
+      "source": "Tikka & Karvanen (2017), JSS 76(12), 'Identifying Causal Effects with the R Package causaleffect'",
+      "graph_str": "ADMG(V=['w', 'x', 'y', 'z']; w->y, x->y, z->w, z->x; )",
+      "query": "P(['y'] | do(['x', 'w']))",
+      "published_estimand": "P(y|x,w)",
+      "y0_estimand": "P(y | w, x, z)",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 5.551115123125783e-17,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.7755575615628914e-17,
+          "nonoutcome_spread": 1.1102230246251565e-16,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.1102230246251565e-16,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 0.9999999999999999,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.0,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 1.1102230246251565e-16,
+      "max_nonoutcome_spread": 1.1102230246251565e-16,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    },
+    {
+      "name": "napkin_marginal",
+      "source": "Guo, Liu, Benkeser & Nabi (2026), arXiv:2512.19861v2, Figure 1(a) and Lemma 1",
+      "graph_str": "ADMG(V=['W', 'X', 'Y', 'Z']; W->Z, X->Y, Z->X; W<->X, W<->Y)",
+      "query": "P(['Y'] | do(['X']))",
+      "published_estimand": "ratio of two g-formulas: [sum_w p(y|x,z,w) p(x|z,w) p(w)] / [sum_w p(x|z,w) p(w)], any z",
+      "y0_estimand": "P(Y | X)",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 3.0377898993960706e-05,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0000000000000002,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 3.428774311098337e-05,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999998,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.2511232529720537e-06,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 0.00035830749905158,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 8.93601418430201e-05,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 0.00035830749905158,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_WRONG"
+    },
+    {
+      "name": "verma_p_graph",
+      "source": "Shpitser & Pearl, 'Dormant Independence', UCLA Tech Report R-340, Figure 1(a)",
+      "graph_str": "ADMG(V=['W', 'X', 'Y', 'Z']; W->Z, X->W, Z->Y; W<->Y)",
+      "query": "P(['X', 'W', 'Y'] | do(['Z']))",
+      "published_estimand": "P(y|z,w,x) P(w|x) P(x)",
+      "y0_estimand": "Sum[W, Y, Z](P(W, X, Y, Z)) * P(W | X) * P(Y | W, X, Z)",
+      "per_seed": [
+        {
+          "ok": true,
+          "max_abs_diff": 2.7755575615628914e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 101
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 1.3877787807814457e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 0.9999999999999999,
+          "truth_sums_to": 0.9999999999999999,
+          "has_nan": false,
+          "seed": 102
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 5.551115123125783e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 103
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 8.326672684688674e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 104
+        },
+        {
+          "ok": true,
+          "max_abs_diff": 2.7755575615628914e-17,
+          "nonoutcome_spread": 0.0,
+          "estimand_sums_to": 1.0,
+          "truth_sums_to": 1.0,
+          "has_nan": false,
+          "seed": 105
+        }
+      ],
+      "max_abs_diff_over_seeds": 8.326672684688674e-17,
+      "max_nonoutcome_spread": 0.0,
+      "verdict": "ESTIMAND_MATCHES_TRUTH"
+    }
+  ],
+  "summary": {
+    "ESTIMAND_MATCHES_TRUTH": 13,
+    "ESTIMAND_WRONG": 2
+  }
+}

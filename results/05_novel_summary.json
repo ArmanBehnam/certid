@@ -1,0 +1,434 @@
+{
+  "config": {
+    "seed": 20260815,
+    "domains": [
+      "building_energy",
+      "crop_yield",
+      "ecommerce_conversion",
+      "flight_delay",
+      "service_reliability",
+      "water_treatment"
+    ],
+    "per_domain": 24,
+    "max_real": 12,
+    "max_spurious": 6,
+    "max_total_k": 18,
+    "n_latent_choices": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ]
+  },
+  "note": "Hand-authored domains, not drawn from the five published networks. Reported separately; never pooled with the published-network results.",
+  "pooled": {
+    "instances": 144,
+    "n_repairable": 72,
+    "n_unrepairable": 72,
+    "class_balance_repairable": 0.5,
+    "n_real_mean": 1.868,
+    "n_spurious_mean": 3.208,
+    "k_mean": 5.076,
+    "frontier_mean": 1.9167,
+    "frontier_median": 2.0,
+    "frontier_hist": {
+      "1": 69,
+      "2": 45,
+      "3": 13,
+      "4": 11,
+      "5": 3,
+      "6": 2,
+      "7": 1
+    },
+    "frac_frontier_eq_1": 0.4792,
+    "frac_frontier_ge_2": 0.5208,
+    "frac_frontier_ge_3": 0.2083,
+    "frontier_method_counts": {
+      "exhaustive_pruned": 144
+    },
+    "gold_size_mean": 1,
+    "gold_size_hist": {
+      "1": 72
+    },
+    "n_frontier_gold_consistent_mean": 0.9028,
+    "n_frontier_deletes_real_mean": 1.0139,
+    "frac_frontier_elements_wrong": 0.529,
+    "rankable_instances": 75,
+    "rankable_frontier_mean": 2.76,
+    "rankable_frontier_median": 2,
+    "rankable_all_same_size": 0.8133,
+    "n_rankable_with_both_classes": 26,
+    "frac_rankable_with_both_classes": 0.3467,
+    "unrepairable_with_gold_consistent_element": 0,
+    "unrepairable_invariant_holds": true
+  },
+  "by_domain": {
+    "building_energy": {
+      "instances": 24,
+      "n_repairable": 12,
+      "n_unrepairable": 12,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 1.833,
+      "n_spurious_mean": 3.167,
+      "k_mean": 5,
+      "frontier_mean": 1.625,
+      "frontier_median": 1.0,
+      "frontier_hist": {
+        "1": 14,
+        "2": 7,
+        "3": 1,
+        "4": 2
+      },
+      "frac_frontier_eq_1": 0.5833,
+      "frac_frontier_ge_2": 0.4167,
+      "frac_frontier_ge_3": 0.125,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 24
+      },
+      "gold_size_mean": 1,
+      "gold_size_hist": {
+        "1": 12
+      },
+      "n_frontier_gold_consistent_mean": 0.8333,
+      "n_frontier_deletes_real_mean": 0.7917,
+      "frac_frontier_elements_wrong": 0.4872,
+      "rankable_instances": 10,
+      "rankable_frontier_mean": 2.5,
+      "rankable_frontier_median": 2.0,
+      "rankable_all_same_size": 0.9,
+      "n_rankable_with_both_classes": 3,
+      "frac_rankable_with_both_classes": 0.3,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    },
+    "crop_yield": {
+      "instances": 24,
+      "n_repairable": 12,
+      "n_unrepairable": 12,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 2.583,
+      "n_spurious_mean": 3.583,
+      "k_mean": 6.167,
+      "frontier_mean": 2.0833,
+      "frontier_median": 2.0,
+      "frontier_hist": {
+        "1": 9,
+        "2": 8,
+        "3": 6,
+        "7": 1
+      },
+      "frac_frontier_eq_1": 0.375,
+      "frac_frontier_ge_2": 0.625,
+      "frac_frontier_ge_3": 0.2917,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 24
+      },
+      "gold_size_mean": 1,
+      "gold_size_hist": {
+        "1": 12
+      },
+      "n_frontier_gold_consistent_mean": 0.8333,
+      "n_frontier_deletes_real_mean": 1.25,
+      "frac_frontier_elements_wrong": 0.6,
+      "rankable_instances": 15,
+      "rankable_frontier_mean": 2.7333,
+      "rankable_frontier_median": 2,
+      "rankable_all_same_size": 0.7333,
+      "n_rankable_with_both_classes": 3,
+      "frac_rankable_with_both_classes": 0.2,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    },
+    "ecommerce_conversion": {
+      "instances": 24,
+      "n_repairable": 12,
+      "n_unrepairable": 12,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 1.583,
+      "n_spurious_mean": 3.375,
+      "k_mean": 4.958,
+      "frontier_mean": 1.8333,
+      "frontier_median": 1.0,
+      "frontier_hist": {
+        "1": 13,
+        "2": 7,
+        "4": 3,
+        "5": 1
+      },
+      "frac_frontier_eq_1": 0.5417,
+      "frac_frontier_ge_2": 0.4583,
+      "frac_frontier_ge_3": 0.1667,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 24
+      },
+      "gold_size_mean": 1,
+      "gold_size_hist": {
+        "1": 12
+      },
+      "n_frontier_gold_consistent_mean": 1.0417,
+      "n_frontier_deletes_real_mean": 0.7917,
+      "frac_frontier_elements_wrong": 0.4318,
+      "rankable_instances": 11,
+      "rankable_frontier_mean": 2.8182,
+      "rankable_frontier_median": 2,
+      "rankable_all_same_size": 0.9091,
+      "n_rankable_with_both_classes": 4,
+      "frac_rankable_with_both_classes": 0.3636,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    },
+    "flight_delay": {
+      "instances": 24,
+      "n_repairable": 12,
+      "n_unrepairable": 12,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 1.667,
+      "n_spurious_mean": 2.917,
+      "k_mean": 4.583,
+      "frontier_mean": 1.6667,
+      "frontier_median": 1.0,
+      "frontier_hist": {
+        "1": 14,
+        "2": 7,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "frac_frontier_eq_1": 0.5833,
+      "frac_frontier_ge_2": 0.4167,
+      "frac_frontier_ge_3": 0.125,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 24
+      },
+      "gold_size_mean": 1,
+      "gold_size_hist": {
+        "1": 12
+      },
+      "n_frontier_gold_consistent_mean": 0.9167,
+      "n_frontier_deletes_real_mean": 0.75,
+      "frac_frontier_elements_wrong": 0.45,
+      "rankable_instances": 10,
+      "rankable_frontier_mean": 2.6,
+      "rankable_frontier_median": 2.0,
+      "rankable_all_same_size": 1.0,
+      "n_rankable_with_both_classes": 5,
+      "frac_rankable_with_both_classes": 0.5,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    },
+    "service_reliability": {
+      "instances": 24,
+      "n_repairable": 12,
+      "n_unrepairable": 12,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 2.042,
+      "n_spurious_mean": 3.208,
+      "k_mean": 5.25,
+      "frontier_mean": 2.5417,
+      "frontier_median": 2.0,
+      "frontier_hist": {
+        "1": 8,
+        "2": 7,
+        "3": 2,
+        "4": 4,
+        "5": 1,
+        "6": 2
+      },
+      "frac_frontier_eq_1": 0.3333,
+      "frac_frontier_ge_2": 0.6667,
+      "frac_frontier_ge_3": 0.375,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 24
+      },
+      "gold_size_mean": 1,
+      "gold_size_hist": {
+        "1": 12
+      },
+      "n_frontier_gold_consistent_mean": 1.0833,
+      "n_frontier_deletes_real_mean": 1.4583,
+      "frac_frontier_elements_wrong": 0.5738,
+      "rankable_instances": 16,
+      "rankable_frontier_mean": 3.3125,
+      "rankable_frontier_median": 3.0,
+      "rankable_all_same_size": 0.5625,
+      "n_rankable_with_both_classes": 6,
+      "frac_rankable_with_both_classes": 0.375,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    },
+    "water_treatment": {
+      "instances": 24,
+      "n_repairable": 12,
+      "n_unrepairable": 12,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 1.5,
+      "n_spurious_mean": 3,
+      "k_mean": 4.5,
+      "frontier_mean": 1.75,
+      "frontier_median": 2.0,
+      "frontier_hist": {
+        "1": 11,
+        "2": 9,
+        "3": 3,
+        "4": 1
+      },
+      "frac_frontier_eq_1": 0.4583,
+      "frac_frontier_ge_2": 0.5417,
+      "frac_frontier_ge_3": 0.1667,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 24
+      },
+      "gold_size_mean": 1,
+      "gold_size_hist": {
+        "1": 12
+      },
+      "n_frontier_gold_consistent_mean": 0.7083,
+      "n_frontier_deletes_real_mean": 1.0417,
+      "frac_frontier_elements_wrong": 0.5952,
+      "rankable_instances": 13,
+      "rankable_frontier_mean": 2.3846,
+      "rankable_frontier_median": 2,
+      "rankable_all_same_size": 0.9231,
+      "n_rankable_with_both_classes": 5,
+      "frac_rankable_with_both_classes": 0.3846,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    }
+  },
+  "natural_class_rate": {
+    "per_domain": {
+      "building_energy": {
+        "repairable": 149,
+        "unrepairable": 12
+      },
+      "crop_yield": {
+        "repairable": 35,
+        "unrepairable": 12
+      },
+      "ecommerce_conversion": {
+        "repairable": 105,
+        "unrepairable": 12
+      },
+      "flight_delay": {
+        "repairable": 42,
+        "unrepairable": 12
+      },
+      "service_reliability": {
+        "repairable": 46,
+        "unrepairable": 12
+      },
+      "water_treatment": {
+        "repairable": 66,
+        "unrepairable": 12
+      }
+    },
+    "pooled": {
+      "built_repairable": 443,
+      "built_unrepairable": 72,
+      "frac_repairable": 0.8602
+    }
+  },
+  "build_stats": {
+    "building_energy": {
+      "attempted": 1745,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 1277,
+      "no_ancestor_pair": 0,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 0,
+      "could_not_break_identifiability": 307,
+      "gold_not_in_frontier": 0,
+      "accepted": 161,
+      "accepted_repairable": 149,
+      "accepted_unrepairable": 12,
+      "acceptance_rate": 0.09226361031518625,
+      "discarded": 1584,
+      "discard_rate": 0.9077363896848137
+    },
+    "crop_yield": {
+      "attempted": 124,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 57,
+      "no_ancestor_pair": 0,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 0,
+      "could_not_break_identifiability": 20,
+      "gold_not_in_frontier": 0,
+      "accepted": 47,
+      "accepted_repairable": 35,
+      "accepted_unrepairable": 12,
+      "acceptance_rate": 0.3790322580645161,
+      "discarded": 77,
+      "discard_rate": 0.6209677419354839
+    },
+    "ecommerce_conversion": {
+      "attempted": 568,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 334,
+      "no_ancestor_pair": 0,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 2,
+      "could_not_break_identifiability": 115,
+      "gold_not_in_frontier": 0,
+      "accepted": 117,
+      "accepted_repairable": 105,
+      "accepted_unrepairable": 12,
+      "acceptance_rate": 0.20598591549295775,
+      "discarded": 451,
+      "discard_rate": 0.7940140845070423
+    },
+    "flight_delay": {
+      "attempted": 264,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 145,
+      "no_ancestor_pair": 0,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 2,
+      "could_not_break_identifiability": 63,
+      "gold_not_in_frontier": 0,
+      "accepted": 54,
+      "accepted_repairable": 42,
+      "accepted_unrepairable": 12,
+      "acceptance_rate": 0.20454545454545456,
+      "discarded": 210,
+      "discard_rate": 0.7954545454545454
+    },
+    "service_reliability": {
+      "attempted": 206,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 127,
+      "no_ancestor_pair": 0,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 1,
+      "could_not_break_identifiability": 20,
+      "gold_not_in_frontier": 0,
+      "accepted": 58,
+      "accepted_repairable": 46,
+      "accepted_unrepairable": 12,
+      "acceptance_rate": 0.2815533980582524,
+      "discarded": 148,
+      "discard_rate": 0.7184466019417476
+    },
+    "water_treatment": {
+      "attempted": 298,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 170,
+      "no_ancestor_pair": 0,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 0,
+      "could_not_break_identifiability": 50,
+      "gold_not_in_frontier": 0,
+      "accepted": 78,
+      "accepted_repairable": 66,
+      "accepted_unrepairable": 12,
+      "acceptance_rate": 0.26174496644295303,
+      "discarded": 220,
+      "discard_rate": 0.738255033557047
+    }
+  },
+  "instances_file": "05_novel_instances.jsonl",
+  "wall_clock_seconds": 91.36
+}

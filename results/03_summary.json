@@ -1,0 +1,408 @@
+{
+  "config": {
+    "seed": 20260815,
+    "networks": [
+      "asia",
+      "child",
+      "insurance",
+      "alarm",
+      "hepar2"
+    ],
+    "per_network": 40,
+    "max_real": 10,
+    "max_spurious": 6,
+    "max_total_k": 14,
+    "n_latent_choices": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      10,
+      14,
+      20
+    ]
+  },
+  "published_counts_verified": true,
+  "pooled": {
+    "instances": 200,
+    "n_repairable": 100,
+    "n_unrepairable": 100,
+    "class_balance_repairable": 0.5,
+    "n_real_mean": 2.385,
+    "n_spurious_mean": 2.25,
+    "k_mean": 4.635,
+    "frontier_mean": 2.535,
+    "frontier_median": 2.0,
+    "frontier_hist": {
+      "1": 99,
+      "2": 42,
+      "3": 11,
+      "4": 27,
+      "5": 3,
+      "6": 1,
+      "8": 10,
+      "9": 1,
+      "11": 1,
+      "12": 4,
+      "14": 1
+    },
+    "frac_frontier_eq_1": 0.495,
+    "frac_frontier_ge_2": 0.505,
+    "frac_frontier_ge_3": 0.295,
+    "frontier_method_counts": {
+      "exhaustive_pruned": 200
+    },
+    "gold_size_mean": 1.57,
+    "gold_size_hist": {
+      "1": 70,
+      "2": 9,
+      "3": 15,
+      "4": 6
+    },
+    "n_frontier_gold_consistent_mean": 0.605,
+    "n_frontier_deletes_real_mean": 1.93,
+    "frac_frontier_elements_wrong": 0.7613,
+    "rankable_instances": 101,
+    "rankable_frontier_mean": 4.0396,
+    "rankable_frontier_median": 3,
+    "rankable_all_same_size": 0.3861,
+    "n_rankable_with_both_classes": 54,
+    "frac_rankable_with_both_classes": 0.5347,
+    "unrepairable_with_gold_consistent_element": 0,
+    "unrepairable_invariant_holds": true
+  },
+  "by_network": {
+    "alarm": {
+      "instances": 40,
+      "n_repairable": 20,
+      "n_unrepairable": 20,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 2.325,
+      "n_spurious_mean": 2.325,
+      "k_mean": 4.65,
+      "frontier_mean": 2,
+      "frontier_median": 2.0,
+      "frontier_hist": {
+        "1": 18,
+        "2": 12,
+        "3": 4,
+        "4": 4,
+        "5": 2
+      },
+      "frac_frontier_eq_1": 0.45,
+      "frac_frontier_ge_2": 0.55,
+      "frac_frontier_ge_3": 0.25,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 40
+      },
+      "gold_size_mean": 1.35,
+      "gold_size_hist": {
+        "1": 14,
+        "2": 5,
+        "3": 1
+      },
+      "n_frontier_gold_consistent_mean": 0.65,
+      "n_frontier_deletes_real_mean": 1.35,
+      "frac_frontier_elements_wrong": 0.675,
+      "rankable_instances": 22,
+      "rankable_frontier_mean": 2.8182,
+      "rankable_frontier_median": 2.0,
+      "rankable_all_same_size": 0.5909,
+      "n_rankable_with_both_classes": 9,
+      "frac_rankable_with_both_classes": 0.4091,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    },
+    "asia": {
+      "instances": 40,
+      "n_repairable": 20,
+      "n_unrepairable": 20,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 1,
+      "n_spurious_mean": 1,
+      "k_mean": 2,
+      "frontier_mean": 1.325,
+      "frontier_median": 1.0,
+      "frontier_hist": {
+        "1": 27,
+        "2": 13
+      },
+      "frac_frontier_eq_1": 0.675,
+      "frac_frontier_ge_2": 0.325,
+      "frac_frontier_ge_3": 0.0,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 40
+      },
+      "gold_size_mean": 1,
+      "gold_size_hist": {
+        "1": 20
+      },
+      "n_frontier_gold_consistent_mean": 0.5,
+      "n_frontier_deletes_real_mean": 0.825,
+      "frac_frontier_elements_wrong": 0.6226,
+      "rankable_instances": 13,
+      "rankable_frontier_mean": 2,
+      "rankable_frontier_median": 2,
+      "rankable_all_same_size": 1.0,
+      "n_rankable_with_both_classes": 13,
+      "frac_rankable_with_both_classes": 1.0,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    },
+    "child": {
+      "instances": 40,
+      "n_repairable": 20,
+      "n_unrepairable": 20,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 1.925,
+      "n_spurious_mean": 1.875,
+      "k_mean": 3.8,
+      "frontier_mean": 2.15,
+      "frontier_median": 1.0,
+      "frontier_hist": {
+        "1": 21,
+        "2": 7,
+        "3": 1,
+        "4": 10,
+        "8": 1
+      },
+      "frac_frontier_eq_1": 0.525,
+      "frac_frontier_ge_2": 0.475,
+      "frac_frontier_ge_3": 0.3,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 40
+      },
+      "gold_size_mean": 1.4,
+      "gold_size_hist": {
+        "1": 16,
+        "3": 4
+      },
+      "n_frontier_gold_consistent_mean": 0.55,
+      "n_frontier_deletes_real_mean": 1.6,
+      "frac_frontier_elements_wrong": 0.7442,
+      "rankable_instances": 19,
+      "rankable_frontier_mean": 3.4211,
+      "rankable_frontier_median": 4,
+      "rankable_all_same_size": 0.2105,
+      "n_rankable_with_both_classes": 7,
+      "frac_rankable_with_both_classes": 0.3684,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    },
+    "hepar2": {
+      "instances": 40,
+      "n_repairable": 20,
+      "n_unrepairable": 20,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 2.5,
+      "n_spurious_mean": 2.475,
+      "k_mean": 4.975,
+      "frontier_mean": 1.825,
+      "frontier_median": 1.0,
+      "frontier_hist": {
+        "1": 25,
+        "2": 6,
+        "3": 5,
+        "4": 2,
+        "5": 1,
+        "8": 1
+      },
+      "frac_frontier_eq_1": 0.625,
+      "frac_frontier_ge_2": 0.375,
+      "frac_frontier_ge_3": 0.225,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 40
+      },
+      "gold_size_mean": 1.4,
+      "gold_size_hist": {
+        "1": 15,
+        "2": 2,
+        "3": 3
+      },
+      "n_frontier_gold_consistent_mean": 0.675,
+      "n_frontier_deletes_real_mean": 1.15,
+      "frac_frontier_elements_wrong": 0.6301,
+      "rankable_instances": 15,
+      "rankable_frontier_mean": 3.2,
+      "rankable_frontier_median": 3,
+      "rankable_all_same_size": 0.5333,
+      "n_rankable_with_both_classes": 7,
+      "frac_rankable_with_both_classes": 0.4667,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    },
+    "insurance": {
+      "instances": 40,
+      "n_repairable": 20,
+      "n_unrepairable": 20,
+      "class_balance_repairable": 0.5,
+      "n_real_mean": 4.175,
+      "n_spurious_mean": 3.575,
+      "k_mean": 7.75,
+      "frontier_mean": 5.375,
+      "frontier_median": 4.0,
+      "frontier_hist": {
+        "1": 8,
+        "2": 4,
+        "3": 1,
+        "4": 11,
+        "6": 1,
+        "8": 8,
+        "9": 1,
+        "11": 1,
+        "12": 4,
+        "14": 1
+      },
+      "frac_frontier_eq_1": 0.2,
+      "frac_frontier_ge_2": 0.8,
+      "frac_frontier_ge_3": 0.7,
+      "frontier_method_counts": {
+        "exhaustive_pruned": 40
+      },
+      "gold_size_mean": 2.7,
+      "gold_size_hist": {
+        "1": 5,
+        "2": 2,
+        "3": 7,
+        "4": 6
+      },
+      "n_frontier_gold_consistent_mean": 0.65,
+      "n_frontier_deletes_real_mean": 4.725,
+      "frac_frontier_elements_wrong": 0.8791,
+      "rankable_instances": 32,
+      "rankable_frontier_mean": 6.4688,
+      "rankable_frontier_median": 5.0,
+      "rankable_all_same_size": 0.0312,
+      "n_rankable_with_both_classes": 18,
+      "frac_rankable_with_both_classes": 0.5625,
+      "unrepairable_with_gold_consistent_element": 0,
+      "unrepairable_invariant_holds": true
+    }
+  },
+  "build_stats_by_network": {
+    "asia": {
+      "attempted": 893,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 205,
+      "no_ancestor_pair": 542,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 7,
+      "could_not_break_identifiability": 65,
+      "gold_not_in_frontier": 0,
+      "accepted": 74,
+      "accepted_repairable": 54,
+      "accepted_unrepairable": 20,
+      "discarded": 819,
+      "discard_rate": 0.9171332586786114,
+      "acceptance_rate": 0.08286674132138858
+    },
+    "child": {
+      "attempted": 201,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 50,
+      "no_ancestor_pair": 23,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 24,
+      "could_not_break_identifiability": 27,
+      "gold_not_in_frontier": 0,
+      "accepted": 77,
+      "accepted_repairable": 57,
+      "accepted_unrepairable": 20,
+      "discarded": 124,
+      "discard_rate": 0.6169154228855721,
+      "acceptance_rate": 0.38308457711442784
+    },
+    "insurance": {
+      "attempted": 202,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 102,
+      "no_ancestor_pair": 0,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 26,
+      "could_not_break_identifiability": 10,
+      "gold_not_in_frontier": 0,
+      "accepted": 64,
+      "accepted_repairable": 44,
+      "accepted_unrepairable": 20,
+      "discarded": 138,
+      "discard_rate": 0.6831683168316832,
+      "acceptance_rate": 0.31683168316831684
+    },
+    "alarm": {
+      "attempted": 303,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 150,
+      "no_ancestor_pair": 0,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 0,
+      "could_not_break_identifiability": 109,
+      "gold_not_in_frontier": 0,
+      "accepted": 44,
+      "accepted_repairable": 24,
+      "accepted_unrepairable": 20,
+      "discarded": 259,
+      "discard_rate": 0.8547854785478548,
+      "acceptance_rate": 0.14521452145214522
+    },
+    "hepar2": {
+      "attempted": 702,
+      "no_latent_candidates": 0,
+      "projection_too_dense": 144,
+      "no_ancestor_pair": 0,
+      "already_nonidentifiable_before_spurious": 0,
+      "no_spurious_slots": 0,
+      "could_not_break_identifiability": 492,
+      "gold_not_in_frontier": 0,
+      "accepted": 66,
+      "accepted_repairable": 46,
+      "accepted_unrepairable": 20,
+      "discarded": 636,
+      "discard_rate": 0.905982905982906,
+      "acceptance_rate": 0.09401709401709402
+    }
+  },
+  "natural_class_rate": {
+    "alarm": {
+      "built_repairable": 24,
+      "built_unrepairable": 20,
+      "frac_repairable": 0.5455
+    },
+    "asia": {
+      "built_repairable": 54,
+      "built_unrepairable": 20,
+      "frac_repairable": 0.7297
+    },
+    "child": {
+      "built_repairable": 57,
+      "built_unrepairable": 20,
+      "frac_repairable": 0.7403
+    },
+    "hepar2": {
+      "built_repairable": 46,
+      "built_unrepairable": 20,
+      "frac_repairable": 0.697
+    },
+    "insurance": {
+      "built_repairable": 44,
+      "built_unrepairable": 20,
+      "frac_repairable": 0.6875
+    },
+    "_pooled": {
+      "built_repairable": 225,
+      "built_unrepairable": 100,
+      "frac_repairable": 0.6923
+    }
+  },
+  "oracle": {
+    "queries": 78862,
+    "cache_hits": 3737,
+    "cache_misses": 75125,
+    "backend_calls": 150250,
+    "disagreements": 0,
+    "backend_errors": 0,
+    "backend_seconds": 591.908
+  },
+  "instances_file": "03_instances.jsonl",
+  "wall_clock_seconds": 452.47
+}

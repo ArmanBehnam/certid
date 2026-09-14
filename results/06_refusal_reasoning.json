@@ -1,0 +1,189 @@
+{
+  "sources": {
+    "gemini-3.7-flash": "06_idbench__gemini-3.7-flash__named.jsonl",
+    "gemini-3.1-pro-preview": "06_idbench__gemini-3.1-pro-preview__named.jsonl",
+    "gpt-5.5-2026-04-23": "10_vendor2__gpt-5.5-2026-04-23__main__t32768.jsonl"
+  },
+  "pool": "main pool, 600 instances, identical prompt for all models",
+  "definition": "correct refusal = query provably NOT identifiable AND model predicted not identifiable",
+  "patterns": {
+    "hedge": "\\bhedge",
+    "bow_arc": "bow[-\\s]?arc",
+    "c_component_or_district": "c-?component|district",
+    "back_door": "back[-\\s]?door",
+    "front_door": "front[-\\s]?door",
+    "confounding": "confound",
+    "collider": "collider"
+  },
+  "caveat": "Keyword rates are PRESENCE of a term, not correctness of the obstruction cited. No correctness rate is claimed. Hand-verified cases are listed separately and number two.",
+  "by_model": {
+    "gemini-3.7-flash": {
+      "n_correct_refusals": 291,
+      "response_length_chars": {
+        "mean": 25,
+        "median": 25,
+        "min": 25,
+        "max": 25,
+        "p90": 25.0
+      },
+      "verdict_only_no_justification": {
+        "n": 291,
+        "frac": 1.0,
+        "definition": "reply <= 30 chars, i.e. the VERDICT line and nothing else"
+      },
+      "cites_any_obstruction_term": {
+        "n": 0,
+        "frac": 0.0
+      },
+      "obstruction_terms": {
+        "hedge": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "bow_arc": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "c_component_or_district": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "back_door": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "front_door": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "confounding": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "collider": {
+          "n": 0,
+          "frac": 0.0
+        }
+      }
+    },
+    "gemini-3.1-pro-preview": {
+      "n_correct_refusals": 283,
+      "response_length_chars": {
+        "mean": 472.2,
+        "median": 25,
+        "min": 25,
+        "max": 3180,
+        "p90": 1933.0
+      },
+      "verdict_only_no_justification": {
+        "n": 210,
+        "frac": 0.742,
+        "definition": "reply <= 30 chars, i.e. the VERDICT line and nothing else"
+      },
+      "cites_any_obstruction_term": {
+        "n": 72,
+        "frac": 0.2544
+      },
+      "obstruction_terms": {
+        "hedge": {
+          "n": 42,
+          "frac": 0.1484
+        },
+        "bow_arc": {
+          "n": 61,
+          "frac": 0.2155
+        },
+        "c_component_or_district": {
+          "n": 39,
+          "frac": 0.1378
+        },
+        "back_door": {
+          "n": 24,
+          "frac": 0.0848
+        },
+        "front_door": {
+          "n": 46,
+          "frac": 0.1625
+        },
+        "confounding": {
+          "n": 71,
+          "frac": 0.2509
+        },
+        "collider": {
+          "n": 7,
+          "frac": 0.0247
+        }
+      }
+    },
+    "gpt-5.5-2026-04-23": {
+      "n_correct_refusals": 300,
+      "response_length_chars": {
+        "mean": 25,
+        "median": 25.0,
+        "min": 25,
+        "max": 25,
+        "p90": 25.0
+      },
+      "verdict_only_no_justification": {
+        "n": 300,
+        "frac": 1.0,
+        "definition": "reply <= 30 chars, i.e. the VERDICT line and nothing else"
+      },
+      "cites_any_obstruction_term": {
+        "n": 0,
+        "frac": 0.0
+      },
+      "obstruction_terms": {
+        "hedge": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "bow_arc": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "c_component_or_district": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "back_door": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "front_door": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "confounding": {
+          "n": 0,
+          "frac": 0.0
+        },
+        "collider": {
+          "n": 0,
+          "frac": 0.0
+        }
+      }
+    }
+  },
+  "hand_checked": [
+    {
+      "model": "gemini-3.1-pro-preview",
+      "query": "P(V5 | do(V0))",
+      "n_vertices": 7,
+      "n_bidirected": 8,
+      "cited": "bow arc",
+      "verified": true,
+      "note": "V0 -> V5 together with V0 <-> V5 is a bow arc, so the pair {V0,V5} is a hedge for the query. Obstruction named is correct."
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "query": "P(hepatomegaly | do(Steatosis))",
+      "n_vertices": 6,
+      "n_bidirected": 2,
+      "cited": "hedge",
+      "verified": true,
+      "note": "{Steatosis, THepatitis, hepatomegaly} is bidirected-connected with each vertex having at most one child, hence a C-forest rooted at hepatomegaly; dropping Steatosis leaves a sub-C-forest with the same root. That is a hedge. Obstruction named is correct."
+    }
+  ],
+  "n_hand_checked": 2
+}

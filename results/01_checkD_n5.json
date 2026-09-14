@@ -1,0 +1,42 @@
+{
+  "check": "D_directed_edge_breaks_monotonicity",
+  "claim": "exists G,X,Y and directed edge e with Q identifiable in G but not in G-e",
+  "n_vertices": 5,
+  "search_space": "all ADMGs on V0..V4 with directed edges forward in that order; all ordered (X,Y) pairs with Y a descendant of X",
+  "graphs_enumerated": 1047552,
+  "monotone_prune_enabled": true,
+  "triples_tested": 1936055,
+  "triples_identifiable_in_G": 1905137,
+  "pairs_skipped_non_descendant": 14147,
+  "bimasks_skipped_by_downward_closure": 4528457,
+  "deletions_skipped_non_descendant": 1959823,
+  "pruning_verification": {
+    "samples": 2000,
+    "violations": 0,
+    "examples": [],
+    "oracle": {
+      "queries": 11932,
+      "cache_hits": 5,
+      "cache_misses": 11927,
+      "backend_calls": 23854,
+      "disagreements": 0,
+      "backend_errors": 0,
+      "backend_seconds": 21.505
+    }
+  },
+  "examples_found": 0,
+  "smallest_example": null,
+  "examples": [],
+  "oracle": {
+    "queries": 9946767,
+    "cache_hits": 2693992,
+    "cache_misses": 7252775,
+    "backend_calls": 14505550,
+    "disagreements": 0,
+    "backend_errors": 0,
+    "backend_seconds": 21912.376
+  },
+  "workers": 14,
+  "seed": 20260815,
+  "wall_clock_seconds": 1821.31
+}

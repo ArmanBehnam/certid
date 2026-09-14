@@ -1,0 +1,21 @@
+# Core: identification oracle, instance generation, grading, every "score"/"report"
+# stage. Pinned to the versions the reported numbers were produced with.
+# Python 3.12.10.
+#
+# ananke-causal is NOT listed here on purpose. Its package metadata pins
+# numpy<2 and pandas<2, which have no Python 3.12 wheels and fail to build.
+# Its identification code runs correctly against the modern versions below,
+# so it is installed separately with --no-deps. See README, "Install".
+y0==0.2.11
+pgmpy==1.1.2
+sympy==1.14.0
+numpy==2.5.2
+pandas==3.0.5
+networkx==3.6.1
+scipy==1.18.0
+scikit-learn==1.9.0
+statsmodels==0.14.6
+matplotlib==3.11.1
+# API clients. Only needed for the "ask" stages, which call hosted models.
+google-genai==2.18.1
+openai==3.3.1

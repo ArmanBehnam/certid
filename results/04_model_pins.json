@@ -1,0 +1,26 @@
+{
+  "Qwen/Qwen2.5-0.5B-Instruct": {
+    "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "size_gib": 0.93,
+    "note": "weights are fetched into the Hugging Face cache by src/fetch_models.py at this revision"
+  },
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+    "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "size_gib": 2.89,
+    "note": "weights are fetched into the Hugging Face cache by src/fetch_models.py at this revision"
+  },
+  "Qwen/Qwen2.5-3B-Instruct": {
+    "repo_id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "size_gib": 5.76,
+    "note": "weights are fetched into the Hugging Face cache by src/fetch_models.py at this revision"
+  },
+  "sentence-transformers/all-MiniLM-L6-v2": {
+    "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "size_gib": 0.09,
+    "note": "weights are fetched into the Hugging Face cache by src/fetch_models.py at this revision"
+  }
+}

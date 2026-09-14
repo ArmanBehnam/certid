@@ -1,0 +1,300 @@
+# Provenance of reported numbers
+
+What has a surviving result file, what does not, and what was dropped from the
+paper as a result. Written so that a reviewer or a later reader can answer "where
+did this number come from" without access to the working session.
+
+Audited 2026-08-18. Every figure below was recomputed from raw per-instance
+records at audit time, not copied from a summary.
+
+---
+
+## 1. The rule that matters: recompute from raw, not from metrics files
+
+Metrics JSONs can go stale relative to the raw per-instance records they
+summarise. During the audit, `results/06_idbench_metrics__gemini-3.7-flash__named.json`
+(written 2026-08-17 16:13) was found to predate a later re-run of the same
+condition, and lacked keys added to the scoring code afterwards.
+
+Every headline number was therefore re-derived from the `*.jsonl` per-instance
+records, which store the model's verbatim response alongside the certified label.
+**Any future check should do the same.** This is what caught the discrepancy in
+section 2.
+
+---
+
+## 2. Temperature-0 non-determinism (paper §5.3 — a result, not an erratum)
+
+**Reporting convention adopted as a consequence: every `gemini-3.7-flash` figure in
+the paper is a single sample, not a stable measurement, and is reported as such.**
+The flip rate below is 7/301 = 2.33% of repeated prompts. No flash figure should be
+quoted to a precision the flip rate does not support, and no flash-versus-pro
+difference smaller than that should be read as a difference.
+
+
+The Gemini API at `temperature=0` is not reproducible. Measured directly from the
+verbatim call logs, where an identical prompt was issued more than once:
+
+| model | unique prompts | prompts called >1x | response text differed | **verdict flipped** |
+|---|---|---|---|---|
+| `gemini-3.7-flash` | 580 | 301 | 95 | **7** |
+| `gemini-3.1-pro-preview` | 577 | 23 | 9 | **0** |
+
+Source: `logs/llm/idbench_named__*.jsonl`, re-parsed with the shipped
+`parse_verdict`.
+
+Consequence for the main pool: flash's numbers are a **sample**, not a constant.
+The pre-audit flash figures came from a superseded run. Corrected values, all
+recomputed from `results/06_idbench__gemini-3.7-flash__named.jsonl`:
+
+| | pre-audit | corrected |
+|---|---|---|
+| overall accuracy | 0.9850 | **0.9833** (590/600) |
+| overall answer rate | 0.5083 | **0.5133** |
+| overall false-claim | 0.0233 (7/300) | **0.0300** (9/300) |
+| published accuracy | 1.0000 | **0.9917** (119/120) |
+| published false-claim | 0.0000 | **0.0167** (1/60) |
+| random accuracy | 0.9812 | **0.9812** (471/480) — unchanged |
+| estimands correct | 171/174 | **177/179** |
+
+**Why random-family accuracy survived unchanged.** Pre-audit: 591 correct =
+120 published + 471 random. Post-audit: 590 correct = 119 published + 471 random.
+The single verdict flip landed entirely in the published family; the random family
+is identical at 471/480 across both runs. So 0.9812 is not a coincidence of
+rounding, and it is now sourced from raw like every other figure.
+
+`gemini-3.1-pro-preview` showed 0 verdict flips and every pro figure verified
+exactly on re-derivation.
+
+---
+
+## 3. Construction section — what survives
+
+### Traceable endpoints
+
+The paper prints exactly two structural-AUC figures, **0.8254** and **0.6515**.
+Everything else in this subsection is supporting detail.
+
+| figure | value | source |
+|---|---|---|
+| initial (leaky) structural AUC, **quoted in paper** | **0.8254** | recomputed from `results/superseded/03_instances.jsonl` under shipped feature code |
+| initial (leaky) structural AUC, original run | 0.8210 | `results/superseded/04_scores/published__structural.json` |
+| shipped structural AUC, **quoted in paper** | **0.6515** | `results/03_band_check.json` (n = 927 edge items, 7 features out of band) |
+| shipped residual `bi_deg_min` | **0.4101** | `results/03_band_check.json` |
+| shipped acceptance rate | **14.124%** (325/2301) | `results/03_summary.json` |
+| shipped name-only ambiguity ceiling | **0.9862** | `results/03_band_check.json` |
+
+**Feature-set caveat, resolved.** The 0.8210 endpoint was computed under the
+pre-correction structural feature set, which included the endpoint-ordered
+features `deg_u`/`deg_v`/`bi_deg_u`/`bi_deg_v`. Those are functions of the
+alphabetical canonicalisation of an unordered bidirected edge — properties of the
+variable *names*, not of the graph — and were replaced by permutation-invariant
+equivalents (`deg_max`, `bi_deg_min`, `bi_deg_max`). Because the archived edge
+items carry the old feature set, they cannot be rescored under the shipped one
+directly; the leaky *instances* were therefore re-featurised with shipped code,
+giving **0.8254**. The correction moves the endpoint by +0.0044, so the
+0.821 → 0.652 comparison is sound. Quote 0.8254 if a strictly like-for-like pair
+is wanted.
+
+### Feature diagnosis (four rows)
+
+Computed on the leaky construction. All four are permutation-invariant and are
+therefore **identical under both feature-set versions** — verified twice.
+
+| feature | AUC | mean (real) | mean (spurious) |
+|---|---|---|---|
+| `n_common_parents` | 0.2656 | 0.896 | 0.082 |
+| `bi_deg_sum` | 0.2993 | 5.389 | 3.959 |
+| `deg_min` | 0.3211 | 2.526 | 1.841 |
+| `directed_distance` | 0.5848 | 0.405 | 0.802 |
+
+Source: `results/superseded/04_edge_items.jsonl` (2775 items), and reproduced by
+re-featurising `results/superseded/03_instances.jsonl` with shipped code.
+
+---
+
+## 4. DROPPED: the intermediate band-tuning table
+
+The band-tuning table is **removed from the paper entirely** — not retained with a
+caveat, not printed as a labelled diagnostic record. Six intermediate construction
+builds sat between the two endpoints; the six interventions appear in the paper as
+prose, named in order, **with no AUC figures attached to any of them**. Their
+development-time figures are recorded nowhere in the paper and are described here
+only so the omission is not mistaken for an oversight.
+
+The interventions, in the order applied:
+
+1. restrict latent variables to root-closed sets (no latent has an observed parent)
+2. inject one phantom-latent clique per real clique, matched on size
+3. bias phantom-clique candidates toward observed sibling sets
+4. exact pair-matching on four discrete structural features
+5. extend exact matching to the degree features
+6. replace endpoint-ordered features with permutation-invariant ones
+
+**Why the figures are excluded.** Each build overwrote its predecessor's output
+file; per-row seeds and attempt caps were never logged; and the code paths were
+sequential in-place edits that no longer exist as selectable configurations. A
+re-run under the shipped code would draw different instances and produce
+different digits with exactly the same epistemic status — it would corroborate
+nothing. Numbers that cannot be corroborated are not evidence, so they were
+dropped rather than printed with a disclaimer.
+
+No conclusion in the paper rests on them. The claim the construction section
+makes — that naive semi-synthetic construction leaks structure, and that the leak
+is diagnosable and largely removable — is carried entirely by the two traceable
+endpoints and the four-row feature diagnosis above.
+
+Row 1 of the original progression is the sole exception: the leaky builder is
+preserved at `src/archive/semisynthetic_leaky.py` and its output at
+`results/superseded/`, which is why both endpoint figures remain reproducible.
+
+---
+
+## 4b. Reason quality on correct refusals (paper §5.4)
+
+Source file: **`results/06_refusal_reasoning.json`**, produced by
+`src/refusal_reasoning.py` from the main-pool raw records. Regex patterns are
+written into the output so the percentages are reproducible.
+
+A *correct refusal* is an instance that is provably not identifiable and that the
+model called not identifiable.
+
+| | flash | pro |
+|---|---|---|
+| correct refusals | 291 | 283 |
+| reply length, mean | **25.0** | **472.2** |
+| reply length, median | 25 | **25** |
+| reply length, p90 | 25.0 | 1933.0 |
+| reply length, min / max | 25 / 25 | 25 / 3180 |
+| **verdict-only, no justification** (≤30 chars) | **291 (100.0%)** | **210 (74.2%)** |
+| cites any obstruction term | 0 (0.0%) | 72 (25.4%) |
+
+Obstruction terms cited by pro, as a fraction of its 283 correct refusals:
+confounding 25.09% (71), bow arc 21.55% (61), front-door 16.25% (46),
+hedge 14.84% (42), c-component or district 13.78% (39), back-door 8.48% (24),
+collider 2.47% (7). A reply may cite more than one term, so these do not sum to
+the 25.44% that cite at least one.
+
+**The mean alone overstates pro's behaviour and should not be quoted without the
+median.** Every one of flash's 291 correct refusals is exactly 25 characters —
+the `VERDICT:` line and nothing else, with no variance whatsoever. Pro's *median*
+is also 25: its distribution is bimodal, and the 472.2 mean is carried by a
+minority (p90 = 1933). Pro gives no justification on 74.2% of its correct
+refusals. The honest statement is that pro reasons visibly on roughly a quarter of
+cases and is otherwise as terse as flash, not that pro reasons and flash does not.
+
+**Correctness of the cited obstruction was not audited.** The percentages above
+are term *presence*. Two cases were verified by hand against the graph — a genuine
+bow arc (`V0 -> V5` with `V0 <-> V5`) and a genuine hedge on
+`{Steatosis, THepatitis, hepatomegaly}` — and both named the correct obstruction.
+Both are recorded in the `hand_checked` field of the source file. **n = 2. No
+correctness rate is claimed, and none can be inferred from these numbers.**
+
+---
+
+## 5. Other numbers whose provenance needs stating
+
+| claim | status |
+|---|---|
+| Repair, main pool | **Only 3 of 6 rows are the 32768-token rerun**: flash-`all`, pro-`one_shot`, pro-`all`. flash-`one_shot` and flash-`oracle` are 8192 (parse-error 0.67% and 5.33%, so lightly affected). pro-`oracle` is 8192 with a **38% parse-error rate**; its 32768 rerun was killed and never completed. |
+| Truncation, scale run | **0.0000 at every size for both models.** Figures previously described as 1%/2% truncation were the *unparseable* rate, which is 0.01 at n=40 and 0.01 at n=50 (not 0.02). |
+| Canonical known-answer set | **25 encoded, 24 headline** (`results/01_canonical.json`; provenance 12 primary-figure, 6 primary-text, 6 textbook, 1 secondary). The single exclusion from the headline count is `napkin`, flagged in-file as edge list not confirmed against a primary text. An earlier 27-case set (`results/01_known_answers.json`) is a *different*, non-nested set and is superseded. |
+| y0 estimand defects | **Two**, not three, are numerically demonstrated: `napkin` (7.54e-4 over 10 SCMs) and Tikka & Karvanen Fig. 7 (2.42e-2). `results/01_canonical.json` counts a third, `tikka_fig8`, but that entry has `n_checks: 0` — it was never evaluated and is miscounted. |
+| Total backend calls | **14,896,496** (summed across `results/*.json`), 0 disagreements, 0 backend errors. Not 15.0M. |
+| Estimands unchecked | 40.1% (flash, 120/299) and 41.0% (pro, 120/293); the exact SCM check needs 2^(n+k) enumeration. |
+| Verifier calibration | back-door and front-door reproduce to 2.2e-16; naive conditioning on the front-door graph is correctly rejected at **3.8e-2**. |
+| Small-model ablation gaps | 0.5B-scrambled (0.4770), 0.5B-novel (0.4529) and 1.5B-novel (0.5363) **all exist**. The genuinely missing cells are **3B-scrambled and 3B-novel**, which were stopped mid-run. |
+| `results/01_estimand_checks.json` failing-case magnitudes | The SCM draw was **not seeded** and the original `make_scm` was later lost; verdicts reproduce (13 match / 2 wrong) but the deviation magnitudes for the two failing cases do not. **Cite the verdicts, not the magnitudes.** |
+
+---
+
+## 6. Second vendor (paper §5.6) — `gpt-5.5-2026-04-23`
+
+Added 2026-08-20. Same verdict task, same `PROMPT`, same `parse_verdict`, same
+metric code: `src/run_vendor2.py` imports both from `run_idbench` rather than
+re-specifying them, so the comparison is like-for-like by construction.
+
+| run | instances | calls | API errors | truncation | unparseable | wall clock | raw records |
+|---|---|---|---|---|---|---|---|
+| main pool | 600 | 579 | 0 | 0.0000 | 0.0000 | 2,392 s | `results/10_vendor2__gpt-5.5-2026-04-23__main__t32768.jsonl` |
+| scale grid (n = 10..50) | 600 | 600 | 0 | 0.0000 | 0.0000 | 4,849 s | `results/10_vendor2__gpt-5.5-2026-04-23__scale__t32768.jsonl` |
+
+Main pool used 579 calls for 600 instances: 10 were served from the pilot's cache
+and the remainder from the pool's 8 duplicated `(graph, x, y)` keys (see §5).
+
+Metrics: `results/10_vendor2_metrics__gpt-5.5-2026-04-23__{main,scale}__t32768.json`.
+Verbatim prompts and responses: `logs/llm/vendor2_{main,scale}__gpt-5.5-2026-04-23.jsonl`.
+
+### The pin is verifiable, not merely requested
+
+The model was requested as the **dated snapshot** `gpt-5.5-2026-04-23`, and the
+API **echoes the served model identifier** on every response. That echo is
+recorded per call as `model_returned`:
+
+> requested `gpt-5.5-2026-04-23` × 1189 calls; echoed `gpt-5.5-2026-04-23` × 1189
+> calls. **Echo coverage 1189/1189.**
+
+So for this vendor the pin can be checked from the logs after the fact, rather
+than taken on trust.
+
+**This does not extend to the Gemini runs.** The Gemini client logs the model
+string that was *requested*; it does not capture a served-model identifier, because
+`model_returned` was only added when the OpenAI client was written. The Gemini
+figures therefore rest on the requested string alone, and
+`gemini-3.1-pro-preview` is a floating preview name that can change without
+notice. That asymmetry is a real reproducibility difference between the two
+vendors' results and should be stated as such, not smoothed over.
+
+### Headline figures
+
+| | main pool | scale grid |
+|---|---|---|
+| accuracy | **0.9983** (599/600) | **0.9950** (597/600) |
+| always-identifiable baseline | 0.5000 | 0.5000 |
+| answer rate | 0.4983 | 0.5050 |
+| false-claim rate | **0.0000** (0/300) | **0.0100** (3/300) |
+| miss rate | 0.0033 | 0.0000 |
+
+By family (main pool): published 0.9917 accuracy, 0.0000 false-claim, 0.0167 miss;
+random **1.0000** accuracy, 0.0000 false-claim.
+
+By size (scale grid) — accuracy / false-claim: n=10 1.0000 / 0.00; n=15 1.0000 /
+0.00; n=20 0.9900 / 0.02; n=30 1.0000 / 0.00; n=40 1.0000 / 0.00; n=50 0.9800 /
+0.04.
+
+### What this changed in the paper
+
+The accuracy–soundness decoupling **does not reproduce on this vendor**. Accuracy
+holds at or near ceiling across a 5× size range and the false-claim rate never
+exceeds 0.04, versus flash 0.2000 and pro 0.1224 at n=50. Three errors in 600 do
+not form a trend (0, 0, 1, 0, 0, 2). §5.6 was rewritten around cross-model
+variance rather than within-model degradation, and the negative result is stated
+first. Gemini's degradation is real — truncation is 0.0000 there too — but it is
+**model-specific, not a property of frontier models**.
+
+### Refusal reasoning (extends §5.4)
+
+Extracted from the main-pool records by the same script, `src/refusal_reasoning.py`,
+into the same file, `results/06_refusal_reasoning.json`.
+
+| | flash | pro | `gpt-5.5-2026-04-23` |
+|---|---|---|---|
+| correct refusals | 291 | 283 | **300** |
+| length mean / median / p90 | 25 / 25 / 25 | 472.2 / 25 / 1933 | **25 / 25 / 25** |
+| length min / max | 25 / 25 | 25 / 3180 | **25 / 25** |
+| verdict-only, no justification | 291 (1.000) | 210 (0.742) | **300 (1.000)** |
+| cites any obstruction term | 0 (0.000) | 72 (0.2544) | **0 (0.000)** |
+
+`gpt-5.5` is identical to flash: every correct refusal is exactly 25 characters —
+the bare `VERDICT: NOT IDENTIFIABLE` line — with zero variance and no obstruction
+term anywhere in 300 replies. Two of three vendors emit no warrant at all, and the
+silent one here is the *most accurate* model tested, so warrantlessness is not a
+symptom of weakness. pro is the outlier, and is silent on 74.2% of its own correct
+refusals.
+
+**Scope limit.** This measures what models emit *under this prompt*, not what they
+could produce. Both silent models are reasoning models spending internal tokens
+(gpt-5.5 averaged 2,154 reasoning tokens per call on the pilot), so the reasoning
+exists and is simply not surfaced. The claim is that the warrant is not available
+to the user by default — not that the model has none. A prompt that asks for
+justification was not run.

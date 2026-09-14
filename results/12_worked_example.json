@@ -1,0 +1,211 @@
+{
+  "source_instance": "results/07_repair_instances.jsonl (family=published, network=child)",
+  "graph": {
+    "vertices": [
+      "CardiacMixing",
+      "DuctFlow",
+      "HypDistrib",
+      "HypoxiaInO2",
+      "LowerBodyO2"
+    ],
+    "directed": [
+      [
+        "CardiacMixing",
+        "HypDistrib"
+      ],
+      [
+        "CardiacMixing",
+        "HypoxiaInO2"
+      ],
+      [
+        "DuctFlow",
+        "HypDistrib"
+      ],
+      [
+        "HypDistrib",
+        "LowerBodyO2"
+      ],
+      [
+        "HypoxiaInO2",
+        "LowerBodyO2"
+      ]
+    ],
+    "bidirected": [
+      [
+        "CardiacMixing",
+        "DuctFlow"
+      ],
+      [
+        "CardiacMixing",
+        "HypoxiaInO2"
+      ],
+      [
+        "DuctFlow",
+        "HypoxiaInO2"
+      ]
+    ]
+  },
+  "query": "P(LowerBodyO2 | do(CardiacMixing))",
+  "n_vertices": 5,
+  "n_bidirected": 3,
+  "certified": {
+    "ananke": false,
+    "y0": false
+  },
+  "frontier": [
+    [
+      [
+        "CardiacMixing",
+        "DuctFlow"
+      ],
+      [
+        "CardiacMixing",
+        "HypoxiaInO2"
+      ]
+    ],
+    [
+      [
+        "CardiacMixing",
+        "HypoxiaInO2"
+      ],
+      [
+        "DuctFlow",
+        "HypoxiaInO2"
+      ]
+    ]
+  ],
+  "frontier_method": "exhaustive_pruned",
+  "pool_copies": 2,
+  "verification": {
+    "G: identifiable (ananke,y0)": [
+      false,
+      false
+    ],
+    "G - {CM<->HIO2} (flash proposal): identifiable": false,
+    "G - {CM<->DF}: identifiable": false,
+    "G - {DF<->HIO2}: identifiable": false,
+    "G - F1 {CM<->DF, CM<->HIO2}: identifiable": true,
+    "G - F2 {CM<->HIO2, DF<->HIO2}: identifiable": true,
+    "G - {CM<->DF, DF<->HIO2} (the third pair): identifiable": false
+  },
+  "responses": {
+    "gemini-3.7-flash/repair_one_shot": [
+      {
+        "proposal": [
+          [
+            [
+              "CardiacMixing",
+              "HypoxiaInO2"
+            ]
+          ]
+        ],
+        "grade": [
+          {
+            "valid": false,
+            "minimal": false,
+            "size": 1,
+            "in_frontier": false
+          }
+        ],
+        "response": "To make $P(\\text{LowerBodyO2} \\mid \\text{do}(\\text{CardiacMixing}))$ identifiable, we can remove the bidirected edge between **CardiacMixing** and **HypoxiaInO2**.\n\n### Reason:\n1. With $\\text{CardiacMixing} \\leftrightarrow \\text{HypoxiaInO2}$ removed, the remaining bidirected edges are $\\text{CardiacMixing} \\leftrightarrow \\text{DuctFlow}$ and $\\text{DuctFlow} \\leftrightarrow \\text{HypoxiaInO2}$.\n2. In the ancestral subgraph for $\\text{HypoxiaInO2}$, $\\text{DuctFlow}$ is not an ancestor. The confounding path between $\\text{CardiacMixing}$ and $\\text{HypoxiaInO2}$ through $\\text{DuctFlow}$ has a collider at $\\text{DuctFlow}$ ($\\text{CardiacMixing} \\leftarrow U_1 \\rightarrow \\text{DuctFlow} \\leftarrow U_2 \\rightarrow \\text{HypoxiaInO2}$), leaving no unblocked backdoor path.\n3. Consequently, $P(\\text{HypoxiaInO2} \\mid \\text{do}(\\text{CardiacMixing})) = P(\\text{HypoxiaInO2} \\mid \\text{CardiacMixing})$, and the full post-intervention distribution becomes identifiable by standard c-component factorization.\n4. Since this is a single edge, it is strictly minimal.\n\n```json\n{\"repair\": [[\"CardiacMixing\", \"HypoxiaInO2\"]]}\n```"
+      },
+      {
+        "proposal": [
+          [
+            [
+              "CardiacMixing",
+              "HypoxiaInO2"
+            ]
+          ]
+        ],
+        "grade": [
+          {
+            "valid": false,
+            "minimal": false,
+            "size": 1,
+            "in_frontier": false
+          }
+        ],
+        "response": "To make the causal query $P(\\text{LowerBodyO2} \\mid \\text{do}(\\text{CardiacMixing}))$ identifiable, we can remove the bidirected edge between $\\text{CardiacMixing}$ and $\\text{HypoxiaInO2}$. \n\nWith this edge removed, the only bidirected edge connected to $\\text{CardiacMixing}$ is $\\text{CardiacMixing} \\leftrightarrow \\text{DuctFlow}$. Since $\\text{DuctFlow}$ is non-descendant of $\\text{CardiacMixing}$, conditioning on $\\{\\text{DuctFlow}\\}$ satisfies the Backdoor Criterion for the effect of $\\text{CardiacMixing}$ on $\\text{LowerBodyO2}$:\n$$P(\\text{LowerBodyO2} \\mid \\text{do}(\\text{CardiacMixing})) = \\sum_{\\text{DuctFlow}} P(\\text{LowerBodyO2} \\mid \\text{CardiacMixing}, \\text{DuctFlow}) P(\\text{DuctFlow})$$\n\n```json\n{\n  \"repair\": [\n    [\"CardiacMixing\", \"HypoxiaInO2\"]\n  ]\n}\n```"
+      }
+    ],
+    "gemini-3.1-pro-preview/repair_one_shot": [
+      {
+        "proposal": [
+          [
+            [
+              "CardiacMixing",
+              "DuctFlow"
+            ],
+            [
+              "CardiacMixing",
+              "HypoxiaInO2"
+            ]
+          ]
+        ],
+        "grade": [
+          {
+            "valid": true,
+            "minimal": true,
+            "size": 2,
+            "in_frontier": true
+          }
+        ],
+        "response": "To determine the minimal set of bidirected edges to delete so that the causal query $P(\\text{LowerBodyO2} | do(\\text{CardiacMixing}))$ becomes identifiable, we can analyze the causal graph using the ID algorithm and the hedge criterion. \n\nLet $C$ = CardiacMixing, $D$ = DuctFlow, $HD$ = HypDistrib, $H$ = HypoxiaInO2, and $L$ = LowerBodyO2.\n\n1. **Identify the unidentifiable structures (hedges):**\n   - **Bow-arc on a mediator:** We have a directed edge $C \\to H$ and a bidirected edge $C \\leftrightarrow H$. Because $H$ is a mediator on the causal path to $L$ ($C \\to H \\to L$), this forms a \"bow-arc\". The causal effect of $C$ on $H$ is confounded by an unobserved common cause that cannot be adjusted for, making $P(H | do(C))$ unidentifiable. Consequently, the effect on the downstream outcome $L$ is also unidentifiable. Thus, we **must** delete $C \\leftrightarrow H$.\n   \n2. **Check the graph after deleting $C \\leftrightarrow H$:**\n   - If we only delete $C \\leftrightarrow H$, the remaining bidirected edges are $C \\leftrightarrow D$ and $D \\leftrightarrow H$. \n   - Let's evaluate the back-door paths from $C$ to $L$. There is a back-door path $C \\leftrightarrow D \\to HD \\to L$. To block it, we would need to condition on $D$.\n   - However, there is another path: $C \\leftrightarrow D \\leftrightarrow H \\to L$. On this path, $D$ acts as a collider ($C \\leftarrow U_1 \\rightarrow D \\leftarrow U_2 \\rightarrow H$). \n   - If we do not condition on $D$, the first back-door path is open. If we *do* condition on $D$, we block the first path but inadvertently open the second back-door path (by conditioning on a collider). We cannot condition on $H$ to block this newly opened path because $H$ is a descendant of $C$ (a mediator). \n   - This creates a classic \"hedge\" (specifically, a structure similar to the napkin problem but where the outcome is confounded), meaning $P(L | do(C))$ remains unidentifiable.\n\n3. **Break the remaining hedge:**\n   - To break this trap, we must delete at least one of the edges forming the collider path. We can delete either $C \\leftrightarrow D$ or $D \\leftrightarrow H$.\n   - If we delete $C \\leftrightarrow D$ (along with $C \\leftrightarrow H$), $C$ will have no incoming edges (no parents and no bidirected edges). It becomes completely exogenous, meaning there are no back-door paths at all. The causal effect is trivially identifiable as $P(L | do(C)) = P(L | C)$.\n\nThus, a minimal set of bidirected edges to delete consists of $C \\leftrightarrow H$ and $C \\leftrightarrow D$. (Deleting $C \\leftrightarrow H$ and $D \\leftrightarrow H$ is another valid minimal set).\n\n```json\n{\"repair\": [[\"CardiacMixing\", \"HypoxiaInO2\"], [\"CardiacMixing\", \"DuctFlow\"]]}\n```"
+      },
+      {
+        "proposal": [
+          [
+            [
+              "CardiacMixing",
+              "DuctFlow"
+            ],
+            [
+              "CardiacMixing",
+              "HypoxiaInO2"
+            ]
+          ]
+        ],
+        "grade": [
+          {
+            "valid": true,
+            "minimal": true,
+            "size": 2,
+            "in_frontier": true
+          }
+        ],
+        "response": "To determine the minimal set of bidirected edges to delete so that the causal query $P(\\text{LowerBodyO2} | do(\\text{CardiacMixing}))$ becomes identifiable, we can analyze the causal graph using the ID algorithm and the hedge criterion. \n\nLet $C$ = CardiacMixing, $D$ = DuctFlow, $HD$ = HypDistrib, $H$ = HypoxiaInO2, and $L$ = LowerBodyO2.\n\n1. **Identify the unidentifiable structures (hedges):**\n   - **Bow-arc on a mediator:** We have a directed edge $C \\to H$ and a bidirected edge $C \\leftrightarrow H$. Because $H$ is a mediator on the causal path to $L$ ($C \\to H \\to L$), this forms a \"bow-arc\". The causal effect of $C$ on $H$ is confounded by an unobserved common cause that cannot be adjusted for, making $P(H | do(C))$ unidentifiable. Consequently, the effect on the downstream outcome $L$ is also unidentifiable. Thus, we **must** delete $C \\leftrightarrow H$.\n   \n2. **Check the graph after deleting $C \\leftrightarrow H$:**\n   - If we only delete $C \\leftrightarrow H$, the remaining bidirected edges are $C \\leftrightarrow D$ and $D \\leftrightarrow H$. \n   - Let's evaluate the back-door paths from $C$ to $L$. There is a back-door path $C \\leftrightarrow D \\to HD \\to L$. To block it, we would need to condition on $D$.\n   - However, there is another path: $C \\leftrightarrow D \\leftrightarrow H \\to L$. On this path, $D$ acts as a collider ($C \\leftarrow U_1 \\rightarrow D \\leftarrow U_2 \\rightarrow H$). \n   - If we do not condition on $D$, the first back-door path is open. If we *do* condition on $D$, we block the first path but inadvertently open the second back-door path (by conditioning on a collider). We cannot condition on $H$ to block this newly opened path because $H$ is a descendant of $C$ (a mediator). \n   - This creates a classic \"hedge\" (specifically, a structure similar to the napkin problem but where the outcome is confounded), meaning $P(L | do(C))$ remains unidentifiable.\n\n3. **Break the remaining hedge:**\n   - To break this trap, we must delete at least one of the edges forming the collider path. We can delete either $C \\leftrightarrow D$ or $D \\leftrightarrow H$.\n   - If we delete $C \\leftrightarrow D$ (along with $C \\leftrightarrow H$), $C$ will have no incoming edges (no parents and no bidirected edges). It becomes completely exogenous, meaning there are no back-door paths at all. The causal effect is trivially identifiable as $P(L | do(C)) = P(L | C)$.\n\nThus, a minimal set of bidirected edges to delete consists of $C \\leftrightarrow H$ and $C \\leftrightarrow D$. (Deleting $C \\leftrightarrow H$ and $D \\leftrightarrow H$ is another valid minimal set).\n\n```json\n{\"repair\": [[\"CardiacMixing\", \"HypoxiaInO2\"], [\"CardiacMixing\", \"DuctFlow\"]]}\n```"
+      }
+    ],
+    "gemini-3.7-flash/justify": [
+      {
+        "predicted_identifiable": false,
+        "response": "VERDICT: NOT IDENTIFIABLE\n\nThe causal effect is not identifiable because the variables CardiacMixing, DuctFlow, and HypoxiaInO2 form a hedge (confounded component) for the effect of CardiacMixing on its downstream child HypoxiaInO2. Specifically, CardiacMixing and HypoxiaInO2 are connected by both a direct causal edge (CardiacMixing -> HypoxiaInO2) and latent confounding (CardiacMixing <-> HypoxiaInO2 and via DuctFlow), preventing the isolation of the direct/indirect causal influence transmitted along HypoxiaInO2 -> LowerBodyO2."
+      },
+      {
+        "predicted_identifiable": false,
+        "response": "VERDICT: NOT IDENTIFIABLE\n\nThe causal effect is not identifiable due to the presence of a hedge (or confounding loop) between CardiacMixing, DuctFlow, and HypoxiaInO2. Specifically, {CardiacMixing, DuctFlow, HypoxiaInO2} forms a single confounded component (c-component) containing the direct path CardiacMixing -> HypoxiaInO2 along with the bidirected edges CardiacMixing <-> HypoxiaInO2, CardiacMixing <-> DuctFlow, and DuctFlow <-> HypoxiaInO2, preventing the isolation of the post-intervention distribution of the causal mediator HypoxiaInO2."
+      }
+    ],
+    "gemini-3.1-pro-preview/justify": [
+      {
+        "predicted_identifiable": false,
+        "response": "VERDICT: NOT IDENTIFIABLE\n\nThe interventional distribution is not identifiable because of a bow-arc (hedge) structure in the causal graph. Specifically, there is both a directed edge and a bidirected edge (unobserved confounding) between the treatment `CardiacMixing` and its child `HypoxiaInO2`, making the causal effect of the treatment on this mediator unidentifiable. Because `HypoxiaInO2` lies on a directed path to the outcome, this non-identifiability propagates to the query; the specific variables involved in this preventing structure are CardiacMixing, HypoxiaInO2, and LowerBodyO2."
+      },
+      {
+        "predicted_identifiable": false,
+        "response": "VERDICT: NOT IDENTIFIABLE\n\nThe interventional distribution is not identifiable because of a bow-arc (hedge) structure in the causal graph. Specifically, there is both a directed edge and a bidirected edge (unobserved confounding) between the treatment `CardiacMixing` and its child `HypoxiaInO2`, making the causal effect of the treatment on this mediator unidentifiable. Because `HypoxiaInO2` lies on a directed path to the outcome, this non-identifiability propagates to the query; the specific variables involved in this preventing structure are CardiacMixing, HypoxiaInO2, and LowerBodyO2."
+      }
+    ],
+    "gpt-5.5-2026-04-23/justify": [
+      {
+        "predicted_identifiable": false,
+        "response": "VERDICT: NOT IDENTIFIABLE\n\nThe graph contains a hedge: the bidirected-connected set {CardiacMixing, DuctFlow, HypoxiaInO2} and its post-intervention subset {DuctFlow, HypoxiaInO2}, with CardiacMixing in the larger set but not the smaller one. This latent-confounded district, involving CardiacMixing <-> DuctFlow, CardiacMixing <-> HypoxiaInO2, and DuctFlow <-> HypoxiaInO2, blocks identification of the effect transmitted through HypoxiaInO2 to LowerBodyO2."
+      },
+      {
+        "predicted_identifiable": false,
+        "response": "VERDICT: NOT IDENTIFIABLE\n\nThe graph contains a hedge: the bidirected-connected set {CardiacMixing, DuctFlow, HypoxiaInO2} and its post-intervention subset {DuctFlow, HypoxiaInO2}, with CardiacMixing in the larger set but not the smaller one. This latent-confounded district, involving CardiacMixing <-> DuctFlow, CardiacMixing <-> HypoxiaInO2, and DuctFlow <-> HypoxiaInO2, blocks identification of the effect transmitted through HypoxiaInO2 to LowerBodyO2."
+      }
+    ]
+  }
+}

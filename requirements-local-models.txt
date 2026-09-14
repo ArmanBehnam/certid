@@ -1,0 +1,10 @@
+# Only for the local open-weights scorers (src/run_phase4.py, src/fetch_models.py).
+# CPU build of torch; install with:
+#   pip install -r requirements-local-models.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0+cpu
+transformers==5.15.0
+sentence-transformers==5.7.0
+accelerate==1.14.0
+huggingface_hub==1.27.0
+safetensors==0.8.0
+tokenizers==0.22.2

@@ -1,0 +1,33 @@
+{
+  "instances": 600,
+  "by_family": {
+    "random": 480,
+    "published": 120
+  },
+  "n_identifiable": 300,
+  "n_not_identifiable": 300,
+  "natural_rates": {
+    "random": {
+      "id": 584,
+      "nonid": 399,
+      "natural_identifiable_rate": 0.5941
+    },
+    "published": {
+      "id": 2717,
+      "nonid": 60,
+      "natural_identifiable_rate": 0.9784
+    }
+  },
+  "n_vertices_mean": 8.85,
+  "n_bidirected_mean": 8.8,
+  "oracle": {
+    "queries": 3760,
+    "cache_hits": 965,
+    "cache_misses": 2795,
+    "backend_calls": 5590,
+    "disagreements": 0,
+    "backend_errors": 0,
+    "backend_seconds": 99.065
+  },
+  "note": "labels are ID-algorithm decisions: theorems, not annotations"
+}

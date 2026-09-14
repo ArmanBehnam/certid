@@ -1,0 +1,247 @@
+{
+  "design": {
+    "instances": 200,
+    "samples": 3,
+    "seed": 20260819,
+    "cache": "disabled (use_cache=False): every sample is a fresh API call",
+    "note": "replaces the opportunistic 7/301 = 2.33% figure, which came from prompts repeated for operational reasons rather than by design"
+  },
+  "gemini-3.7-flash": {
+    "instances_usable": 200,
+    "frac_not_unanimous": 0.045,
+    "frac_not_unanimous_ci95": [
+      0.02,
+      0.075
+    ],
+    "n_not_unanimous": 9,
+    "pairwise_flip_rate": 0.03,
+    "pairwise_flips": "18/600",
+    "majority_vote_accuracy": 0.98,
+    "single_sample_accuracy": 0.9717,
+    "majority_minus_single": 0.0083,
+    "by_label": {
+      "identifiable": {
+        "instances_usable": 100,
+        "frac_not_unanimous": 0.0,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_not_unanimous": 0,
+        "pairwise_flip_rate": 0.0,
+        "pairwise_flips": "0/300",
+        "majority_vote_accuracy": 1.0,
+        "single_sample_accuracy": 1.0,
+        "majority_minus_single": 0.0
+      },
+      "not_identifiable": {
+        "instances_usable": 100,
+        "frac_not_unanimous": 0.09,
+        "frac_not_unanimous_ci95": [
+          0.04,
+          0.15
+        ],
+        "n_not_unanimous": 9,
+        "pairwise_flip_rate": 0.06,
+        "pairwise_flips": "18/300",
+        "majority_vote_accuracy": 0.96,
+        "single_sample_accuracy": 0.9433,
+        "majority_minus_single": 0.0167
+      }
+    },
+    "by_family": {
+      "published": {
+        "instances_usable": 33,
+        "frac_not_unanimous": 0.0303,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.0909
+        ],
+        "n_not_unanimous": 1,
+        "pairwise_flip_rate": 0.0202,
+        "pairwise_flips": "2/99",
+        "majority_vote_accuracy": 1.0,
+        "single_sample_accuracy": 0.9899,
+        "majority_minus_single": 0.0101
+      },
+      "random": {
+        "instances_usable": 167,
+        "frac_not_unanimous": 0.0479,
+        "frac_not_unanimous_ci95": [
+          0.018,
+          0.0838
+        ],
+        "n_not_unanimous": 8,
+        "pairwise_flip_rate": 0.0319,
+        "pairwise_flips": "16/501",
+        "majority_vote_accuracy": 0.976,
+        "single_sample_accuracy": 0.9681,
+        "majority_minus_single": 0.008
+      }
+    },
+    "by_k_stratum": {
+      "k<=5": {
+        "instances_usable": 88,
+        "frac_not_unanimous": 0.0114,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.0341
+        ],
+        "n_not_unanimous": 1,
+        "pairwise_flip_rate": 0.0076,
+        "pairwise_flips": "2/264",
+        "majority_vote_accuracy": 0.9886,
+        "single_sample_accuracy": 0.9848,
+        "majority_minus_single": 0.0038
+      },
+      "6<=k<=12": {
+        "instances_usable": 57,
+        "frac_not_unanimous": 0.0877,
+        "frac_not_unanimous_ci95": [
+          0.0175,
+          0.1754
+        ],
+        "n_not_unanimous": 5,
+        "pairwise_flip_rate": 0.0585,
+        "pairwise_flips": "10/171",
+        "majority_vote_accuracy": 0.9649,
+        "single_sample_accuracy": 0.9591,
+        "majority_minus_single": 0.0058
+      },
+      "k>=13": {
+        "instances_usable": 55,
+        "frac_not_unanimous": 0.0545,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.1273
+        ],
+        "n_not_unanimous": 3,
+        "pairwise_flip_rate": 0.0364,
+        "pairwise_flips": "6/165",
+        "majority_vote_accuracy": 0.9818,
+        "single_sample_accuracy": 0.9636,
+        "majority_minus_single": 0.0182
+      }
+    },
+    "n_truncated_samples": 0
+  },
+  "gemini-3.1-pro-preview": {
+    "instances_usable": 200,
+    "frac_not_unanimous": 0.025,
+    "frac_not_unanimous_ci95": [
+      0.005,
+      0.05
+    ],
+    "n_not_unanimous": 5,
+    "pairwise_flip_rate": 0.0167,
+    "pairwise_flips": "10/600",
+    "majority_vote_accuracy": 0.98,
+    "single_sample_accuracy": 0.9817,
+    "majority_minus_single": -0.0017,
+    "by_label": {
+      "identifiable": {
+        "instances_usable": 100,
+        "frac_not_unanimous": 0.03,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.07
+        ],
+        "n_not_unanimous": 3,
+        "pairwise_flip_rate": 0.02,
+        "pairwise_flips": "6/300",
+        "majority_vote_accuracy": 0.99,
+        "single_sample_accuracy": 0.9867,
+        "majority_minus_single": 0.0033
+      },
+      "not_identifiable": {
+        "instances_usable": 100,
+        "frac_not_unanimous": 0.02,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.05
+        ],
+        "n_not_unanimous": 2,
+        "pairwise_flip_rate": 0.0133,
+        "pairwise_flips": "4/300",
+        "majority_vote_accuracy": 0.97,
+        "single_sample_accuracy": 0.9767,
+        "majority_minus_single": -0.0067
+      }
+    },
+    "by_family": {
+      "published": {
+        "instances_usable": 33,
+        "frac_not_unanimous": 0.0,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_not_unanimous": 0,
+        "pairwise_flip_rate": 0.0,
+        "pairwise_flips": "0/99",
+        "majority_vote_accuracy": 1.0,
+        "single_sample_accuracy": 1.0,
+        "majority_minus_single": 0.0
+      },
+      "random": {
+        "instances_usable": 167,
+        "frac_not_unanimous": 0.0299,
+        "frac_not_unanimous_ci95": [
+          0.006,
+          0.0599
+        ],
+        "n_not_unanimous": 5,
+        "pairwise_flip_rate": 0.02,
+        "pairwise_flips": "10/501",
+        "majority_vote_accuracy": 0.976,
+        "single_sample_accuracy": 0.978,
+        "majority_minus_single": -0.002
+      }
+    },
+    "by_k_stratum": {
+      "k<=5": {
+        "instances_usable": 88,
+        "frac_not_unanimous": 0.0341,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.0795
+        ],
+        "n_not_unanimous": 3,
+        "pairwise_flip_rate": 0.0227,
+        "pairwise_flips": "6/264",
+        "majority_vote_accuracy": 0.9773,
+        "single_sample_accuracy": 0.9811,
+        "majority_minus_single": -0.0038
+      },
+      "6<=k<=12": {
+        "instances_usable": 57,
+        "frac_not_unanimous": 0.0,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.0
+        ],
+        "n_not_unanimous": 0,
+        "pairwise_flip_rate": 0.0,
+        "pairwise_flips": "0/171",
+        "majority_vote_accuracy": 1.0,
+        "single_sample_accuracy": 1.0,
+        "majority_minus_single": 0.0
+      },
+      "k>=13": {
+        "instances_usable": 55,
+        "frac_not_unanimous": 0.0364,
+        "frac_not_unanimous_ci95": [
+          0.0,
+          0.0909
+        ],
+        "n_not_unanimous": 2,
+        "pairwise_flip_rate": 0.0242,
+        "pairwise_flips": "4/165",
+        "majority_vote_accuracy": 0.9636,
+        "single_sample_accuracy": 0.9636,
+        "majority_minus_single": 0.0
+      }
+    },
+    "n_truncated_samples": 0
+  }
+}
