@@ -57,9 +57,10 @@ python src/fetch_models.py
 the revision hashes recorded in `results/04_model_pins.json`.
 
 For any stage that calls a hosted model, copy `.env.example` to `.env` and fill
-in the keys. `.env` is ignored by git. The Gemini client reads `GEMINI_API_KEY`
-from the environment; the OpenAI client reads `OPENAI_API_KEY` from the
-environment or from `.env`.
+in the keys, or keep the file elsewhere and set `CERTID_ENV_FILE` to its path.
+`.env` is ignored by git. `src/keys.py` reads keys from that file by variable
+name, and file values take precedence over the environment. The OpenAI client
+takes an optional `base_url`; OpenRouter URLs use `OPENROUTER_API_KEY`.
 
 ## Two ways to reproduce a number
 
@@ -255,7 +256,7 @@ README.md
 LICENSE
 requirements.txt                 core dependencies, pinned
 requirements-local-models.txt    torch and transformers, pinned
-.env.example                     names of the two API key variables
+.env.example                     names of the API key variables
 src/                             all code
   graphs.py                      ADMG representation and library adapters
   oracle.py                      two-implementation identification oracle
@@ -266,6 +267,7 @@ src/                             all code
                                  instance construction
   gemini_client.py, openai_client.py
                                  hosted-model clients; every call logged verbatim
+  keys.py                        API keys from the env file, by variable name
   run_*.py                       experiment runners, one per result
   known_answers.py, canonical.py, check_estimands.py, verify.py, check_d_exhaustive.py
                                  verification of the oracle and of the paper's lemmas

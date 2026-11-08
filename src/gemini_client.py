@@ -12,10 +12,11 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import threading
 import time
 from pathlib import Path
+
+from keys import get_key
 
 ROOT = Path(__file__).resolve().parent.parent
 LOG_DIR = ROOT / "logs" / "llm"
@@ -35,9 +36,7 @@ class GeminiClient:
     ):
         from google import genai
 
-        key = api_key or os.environ.get("GEMINI_API_KEY")
-        if not key:
-            raise RuntimeError("GEMINI_API_KEY is not set")
+        key = api_key or get_key("GEMINI_API_KEY")
         # A per-request timeout is required. The SDK does not default to one, and a
         # single hung connection blocks its worker thread indefinitely with no error:
         # one pro job sat for 25 hours having burned 79 CPU-seconds, and a scale run

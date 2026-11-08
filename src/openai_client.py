@@ -11,34 +11,31 @@ client are reproducible in a way the Gemini figures are not.
 `max_completion_tokens` is shared with internal reasoning tokens, as on the Gemini
 thinking models. A 16-token probe returned HTTP 400 having emitted no text at all,
 so the budget must be generous or truncation will look like incapacity.
+
+`base_url` points the same client at an OpenAI-compatible endpoint. OpenRouter
+URLs use OPENROUTER_API_KEY; everything else uses OPENAI_API_KEY.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-import os
-import pathlib
-import re
 import threading
 import time
 from pathlib import Path
 
+from keys import get_key
+
 ROOT = Path(__file__).resolve().parent.parent
 LOG_DIR = ROOT / "logs" / "llm"
-ENV_FILE = ROOT / ".env"   # repo-root .env, never committed; see .env.example
+OPENAI_URL = "https://api.openai.com/v1"
+OPENROUTER_URL = "https://openrouter.ai/api/v1"
 
 
-def load_key() -> str:
-    k = os.environ.get("OPENAI_API_KEY")
-    if k:
-        return k
-    if ENV_FILE.exists():
-        txt = ENV_FILE.read_text(encoding="utf-8", errors="replace")
-        m = re.findall(r"(sk-[A-Za-z0-9_\-]{20,})", txt)
-        if m:
-            return m[0]
-    raise RuntimeError("OPENAI_API_KEY not set and no key found in .env.txt")
+def key_name(base_url: str | None) -> str:
+    if base_url and "openrouter.ai" in base_url:
+        return "OPENROUTER_API_KEY"
+    return "OPENAI_API_KEY"
 
 
 class OpenAIClient:
@@ -51,10 +48,16 @@ class OpenAIClient:
         request_timeout_s: float = 600.0,
         use_cache: bool = True,
         reasoning_effort: str | None = None,
+        base_url: str | None = None,
     ):
         from openai import OpenAI
 
-        self.client = OpenAI(api_key=api_key or load_key(), timeout=request_timeout_s)
+        self.base_url = base_url
+        self.client = OpenAI(
+            api_key=api_key or get_key(key_name(base_url)),
+            base_url=base_url or OPENAI_URL,
+            timeout=request_timeout_s,
+        )
         self.model = model
         self.max_output_tokens = max_output_tokens
         self.reasoning_effort = reasoning_effort
@@ -128,6 +131,9 @@ class OpenAIClient:
                     truncated=(fr == "length"),
                     model_returned=r.model,
                 )
+                provider = (r.model_extra or {}).get("provider")
+                if provider:
+                    out["provider"] = provider
                 try:
                     u = r.usage
                     d = getattr(u, "completion_tokens_details", None)
@@ -169,7 +175,8 @@ class OpenAIClient:
 
     def _log(self, prompt: str, out: dict) -> None:
         rec = dict(model=self.model, max_output_tokens=self.max_output_tokens,
-                   reasoning_effort=self.reasoning_effort, prompt=prompt, **out)
+                   reasoning_effort=self.reasoning_effort, base_url=self.base_url,
+                   prompt=prompt, **out)
         with self._log_lock:
             with self.log_path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -177,7 +184,7 @@ class OpenAIClient:
     def stats(self) -> dict:
         return dict(
             model=self.model, max_output_tokens=self.max_output_tokens,
-            reasoning_effort=self.reasoning_effort,
+            reasoning_effort=self.reasoning_effort, base_url=self.base_url,
             calls=self.n_calls, errors=self.n_errors,
             cached_prompts=len(self._cache), preloaded_from_log=self.n_preloaded,
             total_seconds=round(self.total_seconds, 2), log=str(self.log_path.name),
