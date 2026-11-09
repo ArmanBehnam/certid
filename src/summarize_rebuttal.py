@@ -218,7 +218,9 @@ def markdown(runs: list[dict], pending: list[str]) -> str:
               "|---|---|---|---|---|---|---|"]
     for s in runs:
         e = s["estimand"]
-        ref = ", ".join(f"{x['id']} ({x['max_abs_diff']:.1e})" for x in e["ext"]["refuted"]) or "-"
+        worst = sorted(e["ext"]["refuted"], key=lambda x: -x["max_abs_diff"])[:3]
+        ref = (f"{len(e['ext']['refuted'])}; worst " +
+               ", ".join(f"{x['id']} ({x['max_abs_diff']:.1e})" for x in worst)) if worst else "-"
         lines.append(f"| {s['run']} | {s['model']} | {e['true_positives']} | {e['parse_failures']} | "
                      f"{e['orig']['correct']}/{e['orig']['checked']} | "
                      f"{e['ext']['correct']}/{e['ext']['checked']} | {ref} |")
@@ -229,17 +231,27 @@ def markdown(runs: list[dict], pending: list[str]) -> str:
         rel = [s for s in runs if key in s]
         if not rel:
             continue
-        cols = sorted({c for s in rel for c in s[key]}, key=lambda c: (len(c), c))
+        cols = sorted({c for s in rel for c in s[key]},
+                      key=lambda c: (["<15", "15-24", ">=25"].index(c), c)
+                      if c in ("<15", "15-24", ">=25") else (len(c), c))
         lines += ["", f"## {title}", "", "| run | model | " + " | ".join(cols) + " |",
                   "|---|---|" + "---|" * len(cols)]
         for s in rel:
             cells = [fmt_rate(s[key][c]) if c in s[key] else "-" for c in cols]
             lines.append(f"| {s['run']} | {s['model']} | " + " | ".join(cells) + " |")
-    lines += ["", "## Routes and skips", ""]
+    def grouped(skipped):
+        c = collections.Counter()
+        for reason, n in skipped:
+            c[reason.split(":")[0].split(",")[0]] += n
+        return ", ".join(f"{k} {v}" for k, v in c.most_common()) or "none"
+
+    lines += ["", "## Routes and estimand skips", "",
+              "Skip reasons are grouped; summary.json lists each one.", ""]
     for s in runs:
         e = s["estimand"]
-        lines.append(f"- {s['run']} {s['model']}: routes {s['routes']}; orig skipped "
-                     f"{e['orig']['skipped']}; ext skipped {e['ext']['skipped']}")
+        routes = ", ".join(f"{k} {v}" for k, v in s["routes"].items())
+        lines.append(f"- {s['run']} {s['model']}: routes {routes}; orig skipped: "
+                     f"{grouped(e['orig']['skipped'])}; ext skipped: {grouped(e['ext']['skipped'])}")
     if pending:
         lines += ["", "## Not yet scored", ""] + [f"- {p}" for p in pending]
     return "\n".join(lines) + "\n"
