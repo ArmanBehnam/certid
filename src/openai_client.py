@@ -49,6 +49,8 @@ class OpenAIClient:
         use_cache: bool = True,
         reasoning_effort: str | None = None,
         base_url: str | None = None,
+        extra_body: dict | None = None,
+        log_dir: Path | None = None,
     ):
         from openai import OpenAI
 
@@ -61,8 +63,9 @@ class OpenAIClient:
         self.model = model
         self.max_output_tokens = max_output_tokens
         self.reasoning_effort = reasoning_effort
+        self.extra_body = extra_body
         self.request_timeout_s = request_timeout_s
-        self.log_path = LOG_DIR / f"{log_tag}__{model.replace('/', '_')}.jsonl"
+        self.log_path = (log_dir or LOG_DIR) / f"{log_tag}__{model.replace('/', '_')}.jsonl"
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self.n_calls = 0
         self.n_preloaded = 0
@@ -96,6 +99,18 @@ class OpenAIClient:
                 n += 1
         self.n_preloaded = n
 
+    def params(self) -> dict:
+        """Everything sent besides model and messages."""
+        # OpenRouter endpoints list max_tokens, not max_completion_tokens
+        cap = "max_tokens" if key_name(self.base_url) == "OPENROUTER_API_KEY" \
+            else "max_completion_tokens"
+        kw = {cap: self.max_output_tokens}
+        if self.reasoning_effort:
+            kw["reasoning_effort"] = self.reasoning_effort
+        if self.extra_body:
+            kw["extra_body"] = self.extra_body
+        return kw
+
     def generate(self, prompt: str, retries: int = 4) -> dict:
         sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:16]
         if self.use_cache:
@@ -104,13 +119,8 @@ class OpenAIClient:
             if hit is not None:
                 return hit
 
-        kw = dict(
-            model=self.model,
-            messages=[{"role": "user", "content": prompt}],
-            max_completion_tokens=self.max_output_tokens,
-        )
-        if self.reasoning_effort:
-            kw["reasoning_effort"] = self.reasoning_effort
+        kw = dict(model=self.model, messages=[{"role": "user", "content": prompt}],
+                  **self.params())
 
         last_err = None
         for attempt in range(retries):
@@ -142,6 +152,9 @@ class OpenAIClient:
                         output_tokens=u.completion_tokens,
                         reasoning_tokens=getattr(d, "reasoning_tokens", None),
                     )
+                    cost = (u.model_extra or {}).get("cost")
+                    if cost is not None:
+                        out["usage"]["cost"] = cost
                 except Exception:  # noqa: BLE001
                     pass
                 self._log(prompt, out)
@@ -176,7 +189,7 @@ class OpenAIClient:
     def _log(self, prompt: str, out: dict) -> None:
         rec = dict(model=self.model, max_output_tokens=self.max_output_tokens,
                    reasoning_effort=self.reasoning_effort, base_url=self.base_url,
-                   prompt=prompt, **out)
+                   extra_body=self.extra_body, prompt=prompt, **out)
         with self._log_lock:
             with self.log_path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")

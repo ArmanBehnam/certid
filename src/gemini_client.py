@@ -33,6 +33,7 @@ class GeminiClient:
         log_tag: str = "gemini",
         request_timeout_s: float = 300.0,
         use_cache: bool = True,
+        log_dir: Path | None = None,
     ):
         from google import genai
 
@@ -52,7 +53,7 @@ class GeminiClient:
         self.temperature = temperature
         self.max_output_tokens = max_output_tokens
         self.thinking_budget = thinking_budget
-        self.log_path = LOG_DIR / f"{log_tag}__{model.replace('/', '_')}.jsonl"
+        self.log_path = (log_dir or LOG_DIR) / f"{log_tag}__{model.replace('/', '_')}.jsonl"
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self.n_calls = 0
         self.n_preloaded = 0
@@ -95,6 +96,13 @@ class GeminiClient:
                 n += 1
         self.n_preloaded = n
 
+    def params(self) -> dict:
+        """Everything sent besides model and contents."""
+        kw = dict(temperature=self.temperature, max_output_tokens=self.max_output_tokens)
+        if self.thinking_budget is not None:
+            kw["thinking_budget"] = self.thinking_budget
+        return kw
+
     def _config(self):
         from google.genai import types
 
@@ -134,7 +142,8 @@ class GeminiClient:
                     self.total_seconds += dt
                 text = resp.text or ""
                 out = dict(ok=True, text=text, error=None, seconds=round(dt, 3),
-                           prompt_sha=sha, attempt=attempt)
+                           prompt_sha=sha, attempt=attempt,
+                           model_returned=getattr(resp, "model_version", None))
                 # finish_reason separates truncation from other parse failures. Truncation
                 # already inverted one finding (frontier recall 0.697 -> 0.906 once parse errors
                 # fell from 25.3% to 0.3%), so an accuracy drop that tracks truncation must be
