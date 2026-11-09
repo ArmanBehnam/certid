@@ -8,12 +8,17 @@ instead of n + k. Otherwise the check runs on G.
 
 Each of two random binary SCMs is compared at do(X = 0) and do(X = 1); the
 estimand is correct when every comparison matches to 1e-9 and is constant along
-non-outcome axes.
+non-outcome axes. check_y0_estimand_ext applies the same check to a y0
+expression, which is how the grader is tested on ID's own estimands.
 """
 
 from __future__ import annotations
 
-from estimand_dsl import compare_dsl_to_truth
+from functools import partial
+
+from estimand_dsl import evaluate_dsl
+from estimand_eval import UnsupportedExpression, compare_value_to_truth
+from estimand_eval import evaluate as evaluate_y0
 from graphs import ADMG
 from run_idbench import MAX_ENUM_BITS, MAX_PARENT_BITS, SCM_SEEDS, TOL, enumeration_cost
 from scm import make_scm
@@ -36,11 +41,35 @@ def node_vars(node: dict) -> set[str]:
     return set()
 
 
-def check_estimand_ext(row: dict, node: dict) -> dict:
+def y0_vars(expr) -> set[str]:
+    from y0.dsl import Fraction, Probability, Product, Sum
+
+    if isinstance(expr, Probability):
+        d = expr.distribution
+        return {v.name for v in d.children} | {v.name for v in d.parents}
+    if isinstance(expr, Product):
+        return set().union(*(y0_vars(e) for e in expr.expressions))
+    if isinstance(expr, Sum):
+        return {v.name for v in expr.ranges} | y0_vars(expr.expression)
+    if isinstance(expr, Fraction):
+        return y0_vars(expr.numerator) | y0_vars(expr.denominator)
+    return set()
+
+
+def _eval_dsl(node, joint, order):
+    return evaluate_dsl(node, joint, order)
+
+
+def _eval_y0(expr, joint, order):
+    return evaluate_y0(expr, joint, order)
+
+
+def check_values(row: dict, variables: set[str], evaluate, seeds=SCM_SEEDS) -> dict:
+    """Grade evaluate(joint, order) against the interventional truth."""
     g = ADMG.from_dict(row["graph"])
     xs, ys = as_list(row["x"]), as_list(row["y"])
     anc = set(g.ancestors(ys))
-    if node_vars(node) <= anc and set(xs) <= anc:
+    if variables <= anc and set(xs) <= anc:
         sub, scope = g.induced_subgraph(anc), "ancestral"
     else:
         sub, scope = g, "full"
@@ -51,14 +80,19 @@ def check_estimand_ext(row: dict, node: dict) -> dict:
                     reason=(f"enumeration too large: 2^{bits} joint configs, "
                             f"max 2^{par_bits} parent configs"))
     order = list(sub.vertices)
-    diffs, spreads, fails = [], [], []
+    comparisons, fails = [], []
     any_nan = False
-    for seed in SCM_SEEDS:
+    for seed in seeds:
         s = make_scm(sub, seed=seed, n_levels=2)
         try:
             joint = s.observational()
         except Exception as e:  # noqa: BLE001
             fails.append(f"scm: {type(e).__name__}: {e}")
+            continue
+        try:
+            val = evaluate(joint, order)
+        except (UnsupportedExpression, KeyError, TypeError) as e:
+            fails.append(f"evaluation failed: {type(e).__name__}: {e}")
             continue
         for level in (0, 1):
             do = {x: level for x in xs}
@@ -67,18 +101,27 @@ def check_estimand_ext(row: dict, node: dict) -> dict:
             except Exception as e:  # noqa: BLE001
                 fails.append(f"scm: {type(e).__name__}: {e}")
                 continue
-            res = compare_dsl_to_truth(node, joint, order, do, ys, truth)
-            if not res.get("ok"):
-                fails.append(res.get("reason", "unknown"))
-                continue
-            diffs.append(res["max_abs_diff"])
-            spreads.append(res["nonoutcome_spread"])
+            res = compare_value_to_truth(val, order, do, ys, truth)
+            comparisons.append(dict(seed=seed, do=level, max_abs_diff=res["max_abs_diff"],
+                                    nonoutcome_spread=res["nonoutcome_spread"]))
             any_nan = any_nan or res["has_nan"]
-    if not diffs:
+    if not comparisons:
         return dict(info, checked=False, reason="; ".join(fails[:2]) or "no SCM evaluated")
+    diff = max(c["max_abs_diff"] for c in comparisons)
+    spread = max(c["nonoutcome_spread"] for c in comparisons)
     return dict(
-        info, checked=True,
-        max_abs_diff=max(diffs), max_nonoutcome_spread=max(spreads),
-        correct=bool(max(diffs) < TOL and max(spreads) < TOL),
-        n_comparisons=len(diffs), n_failed=len(fails), any_nan=any_nan,
+        info, checked=True, max_abs_diff=diff, max_nonoutcome_spread=spread,
+        correct=bool(diff < TOL and spread < TOL),
+        n_comparisons=len(comparisons), n_failed=len(fails), any_nan=any_nan,
+        comparisons=comparisons,
     )
+
+
+def check_estimand_ext(row: dict, node: dict, seeds=SCM_SEEDS) -> dict:
+    """A model estimand in the restricted DSL."""
+    return check_values(row, node_vars(node), partial(_eval_dsl, node), seeds)
+
+
+def check_y0_estimand_ext(row: dict, expr, seeds=SCM_SEEDS) -> dict:
+    """A y0 expression, graded exactly as model estimands are."""
+    return check_values(row, y0_vars(expr), partial(_eval_y0, expr), seeds)
