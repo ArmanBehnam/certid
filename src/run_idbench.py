@@ -128,6 +128,9 @@ def check_estimand(row: dict, node: dict) -> dict:
     """Numeric check of a model estimand against exact SCM ground truth."""
     g = ADMG.from_dict(row["graph"])
     order = list(g.vertices)
+    xs = row["x"] if isinstance(row["x"], list) else [row["x"]]
+    ys = row["y"] if isinstance(row["y"], list) else [row["y"]]
+    do = {x: 1 for x in xs}
     if len(order) > SCM_MAX_N:
         return dict(checked=False, reason=f"n={len(order)} > {SCM_MAX_N}, enumeration skipped")
     bits, par_bits = enumeration_cost(g)
@@ -142,11 +145,11 @@ def check_estimand(row: dict, node: dict) -> dict:
         s = make_scm(g, seed=seed, n_levels=2)
         try:
             joint = s.observational()
-            truth = s.interventional({row["x"]: 1}, [row["y"]])
+            truth = s.interventional(do, ys)
         except Exception as e:  # noqa: BLE001
             fails.append(f"scm: {type(e).__name__}: {e}")
             continue
-        res = compare_dsl_to_truth(node, joint, order, {row["x"]: 1}, [row["y"]], truth)
+        res = compare_dsl_to_truth(node, joint, order, do, ys, truth)
         if not res.get("ok"):
             fails.append(res.get("reason", "unknown"))
             continue

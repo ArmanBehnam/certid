@@ -9,8 +9,14 @@ Sampling: nothing beyond the output budget is sent to OpenAI-compatible
 endpoints; Gemini gets temperature 0, as in the original protocol. What was sent
 is recorded on every call.
 
-Scoring reuses run_vendor2's metrics and adds the numeric estimand check from
-run_idbench for every claimed-identifiable response on an identifiable instance.
+Variants: `procedural` adds an instruction to carry out the ID algorithm;
+`nl` gives the graph as a study description (build_rebuttal_sets.py). Queries
+with several treatments or outcomes are written as comma-separated lists, which
+leaves single-variable prompts unchanged.
+
+Scoring reuses run_vendor2's metrics and adds two numeric estimand checks for
+every claimed-identifiable response on an identifiable instance: run_idbench's
+check_estimand ("orig") and estimand_ext's ancestral check ("ext").
 
 Run:
     python src/run_models.py --stage verify --pool main
@@ -34,17 +40,54 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from build_rebuttal_sets import study_description  # noqa: E402
 from estimand_dsl import DSLParseError, extract_json_block, parse  # noqa: E402
+from estimand_ext import check_estimand_ext  # noqa: E402
 from graphs import ADMG  # noqa: E402
 from run_idbench import PROMPT, check_estimand, parse_verdict  # noqa: E402
 from run_repair import serialise  # noqa: E402
-from run_vendor2 import POOLS, SIZES, _score  # noqa: E402
+from run_vendor2 import POOLS as BASE_POOLS  # noqa: E402
+from run_vendor2 import SIZES, _score  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results" / "rebuttal"
 LOGS = ROOT / "logs" / "rebuttal"
 OPENROUTER_URL = "https://openrouter.ai/api/v1"
-VARIANTS = {"default": PROMPT}
+POOLS = dict(
+    BASE_POOLS,
+    scale_fresh=RESULTS / "scale_fresh_instances.jsonl",
+    hard=RESULTS / "hard_instances.jsonl",
+    nl=RESULTS / "nl_instances.jsonl",
+)
+
+BIDIRECTED_DEF = (
+    "A bidirected edge A <-> B means there is an unobserved (latent) common cause of A and B. "
+    "Such latent variables are NOT measured, so they cannot be conditioned on or adjusted for.")
+NL_DEF = ("An unmeasured common cause is not recorded in the data, so it cannot be "
+          "conditioned on or adjusted for.")
+PROCEDURE = (
+    "Decide identifiability by carrying out the ID algorithm of Shpitser and Pearl (2006) "
+    "step by step: restrict the graph to the ancestors of the outcome, decompose it into "
+    "C-components, and look for a hedge. Claim identifiability only if this procedure "
+    "returns an estimand.")
+REPLY = "Reply in this exact format."
+
+
+def _swap(template: str, old: str, new: str) -> str:
+    if template.count(old) != 1:
+        raise ValueError(f"expected exactly one occurrence of {old[:40]!r}")
+    return template.replace(old, new)
+
+
+VARIANTS = {
+    "default": PROMPT,
+    "procedural": _swap(PROMPT, REPLY, PROCEDURE + "\n\n" + REPLY),
+    "nl": _swap(_swap(_swap(
+        PROMPT, BIDIRECTED_DEF, NL_DEF),
+        "You are given a causal graph (an acyclic directed mixed graph) and a causal query.",
+        "You are given a description of a causal study and a causal query."),
+        "given this graph?", "given this description?"),
+}
 GPT55 = {
     "main": (ROOT / "logs" / "llm" / "vendor2_main__gpt-5.5-2026-04-23.jsonl",
              ROOT / "results" / "10_vendor2__gpt-5.5-2026-04-23__main__t32768.jsonl"),
@@ -65,9 +108,18 @@ def sha256(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
+def names(v) -> str:
+    return ", ".join(v) if isinstance(v, list) else v
+
+
 def build_prompt(r: dict, variant: str) -> str:
-    g = ADMG.from_dict(r["graph"])
-    return VARIANTS[variant].format(graph=serialise(g, r["x"], r["y"]), x=r["x"], y=r["y"])
+    x, y = names(r["x"]), names(r["y"])
+    if variant == "nl":
+        desc = r.get("study_description") or study_description(r)
+        graph = f"{desc}\nQuery: P({y} | do({x}))"
+    else:
+        graph = serialise(ADMG.from_dict(r["graph"]), x, y)
+    return VARIANTS[variant].format(graph=graph, x=x, y=y)
 
 
 def api(args) -> str:
@@ -80,6 +132,8 @@ def slug(args) -> str:
     s = f"{args.model.replace('/', '_')}__{args.pool}__{args.variant}__t{args.max_tokens}"
     if args.provider:
         s += "__" + args.provider.replace("/", "_")
+    if args.quantization:
+        s += "_" + args.quantization
     return s
 
 
@@ -128,9 +182,12 @@ def model_limits(args) -> tuple[int | None, list | None]:
                for e in r.json()["data"]["endpoints"]]
         pool = eps
         if args.provider:
-            pool = [e for e in eps if args.provider in (e["tag"], (e["tag"] or "").split("/")[0])]
-            if not pool:
-                raise SystemExit(f"no OpenRouter endpoint matches provider {args.provider!r}")
+            pool = [e for e in pool if args.provider in (e["tag"], (e["tag"] or "").split("/")[0])]
+        if args.quantization:
+            pool = [e for e in pool if e["quantization"] == args.quantization]
+        if not pool:
+            raise SystemExit(f"no OpenRouter endpoint matches provider {args.provider!r} "
+                             f"quantization {args.quantization!r}")
         caps = [e["max_completion_tokens"] for e in pool if e["max_completion_tokens"]]
         return (max(caps) if caps else None), eps
     if a == "gemini":
@@ -149,16 +206,25 @@ def make_client(args, budget: int):
         from gemini_client import GeminiClient
 
         return GeminiClient(model=args.model, temperature=0.0, max_output_tokens=budget,
-                            log_tag=tag, request_timeout_s=600.0, use_cache=False,
+                            log_tag=tag, request_timeout_s=args.timeout, use_cache=False,
                             log_dir=LOGS / "llm")
     from openai_client import OpenAIClient
 
     extra = None
-    if args.provider:
-        extra = {"provider": {"order": [args.provider], "allow_fallbacks": False}}
+    if api(args) == "openrouter":
+        extra = {"usage": {"include": True}}
+        if args.provider or args.quantization:
+            prov = {"allow_fallbacks": False}
+            if args.provider:
+                prov["order"] = [args.provider]
+            if args.quantization:
+                prov["quantizations"] = [args.quantization]
+            extra["provider"] = prov
+        if args.reasoning:
+            extra["reasoning"] = {"enabled": True}
     return OpenAIClient(model=args.model, max_output_tokens=budget, log_tag=tag,
-                        use_cache=False, base_url=args.base_url, extra_body=extra,
-                        log_dir=LOGS / "llm")
+                        request_timeout_s=args.timeout, use_cache=False,
+                        base_url=args.base_url, extra_body=extra, log_dir=LOGS / "llm")
 
 
 def stage_verify(args) -> dict:
@@ -242,13 +308,19 @@ def stage_ask(args) -> dict:
     runs.append(dict(
         utc=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         model=args.model, api=api(args), base_url=args.base_url,
-        provider_pinned=args.provider, pool=args.pool, variant=args.variant,
+        provider_pinned=args.provider, quantization=args.quantization,
+        reasoning=args.reasoning, request_timeout_s=args.timeout,
+        pool=args.pool, variant=args.variant,
         max_tokens_requested=args.max_tokens, model_max_output=cap, budget_sent=budget,
         sampling=sent, instances=len(rows), already_done=len(rows) - len(todo),
         asked=len(todo), ok=n_ok, openrouter_endpoints=endpoints,
         wall_clock_seconds=round(time.perf_counter() - t0, 2)))
     meta_path.write_text(json.dumps(runs, indent=2), encoding="utf-8")
     return {k: v for k, v in runs[-1].items() if k != "openrouter_endpoints"}
+
+
+CHECKS = {"orig": check_estimand, "ext": check_estimand_ext}
+CHECK_FIELDS = {"orig": "estimand_check", "ext": "estimand_check_ext"}
 
 
 def _mean(xs):
@@ -288,26 +360,39 @@ def stage_score(args) -> dict:
             predicted_identifiable=v, verdict_route=route,
             verdict_from_estimand_fallback=route == "estimand_block",
             estimand_node=node, estimand_parse_error=perr, estimand_check=None,
+            estimand_check_ext=None,
             model_returned=rec["model_returned"], provider=rec["provider"],
             input_tokens=rec["input_tokens"], output_tokens=rec["output_tokens"],
             reasoning_tokens=rec["reasoning_tokens"], cost=rec["cost"],
             latency_s=rec["latency_s"], prompt_sha256=rec["prompt_sha256"]))
 
-    jobs = [i for i, r in enumerate(rows)
-            if r["identifiable"] and r["predicted_identifiable"] and r["estimand_node"]]
+    jobs = [(i, name) for i, r in enumerate(rows)
+            if r["identifiable"] and r["predicted_identifiable"] and r["estimand_node"]
+            for name in CHECKS]
     if jobs:
         with cf.ProcessPoolExecutor(max_workers=args.workers) as pool:
-            futs = {pool.submit(check_estimand, rows[i], rows[i]["estimand_node"]): i
-                    for i in jobs}
+            futs = {pool.submit(CHECKS[name], rows[i], rows[i]["estimand_node"]): (i, name)
+                    for i, name in jobs}
             for fut in cf.as_completed(futs):
+                i, name = futs[fut]
                 try:
                     res = fut.result()
                 except Exception as e:  # noqa: BLE001
                     res = dict(checked=False, reason=f"worker failed: {type(e).__name__}: {e}")
-                rows[futs[fut]]["estimand_check"] = res
+                rows[i][CHECK_FIELDS[name]] = res
 
     tp = [r for r in rows if r["identifiable"] and r["predicted_identifiable"]]
-    checked = [r for r in tp if (r["estimand_check"] or {}).get("checked")]
+
+    def estimand_summary(field):
+        checked = [r for r in tp if (r[field] or {}).get("checked")]
+        return dict(
+            numerically_checked=len(checked),
+            numerically_correct=sum(1 for r in checked if r[field]["correct"]),
+            not_checked=collections.Counter(
+                (r[field] or {}).get("reason", "no estimand")
+                for r in tp if not (r[field] or {}).get("checked")).most_common(),
+        )
+
     out_tok = [(r["output_tokens"] or 0) + (r["reasoning_tokens"] or 0)
                if api(args) == "gemini" else r["output_tokens"] for r in rows]
     costs = [r["cost"] for r in rows if r["cost"] is not None]
@@ -322,11 +407,10 @@ def stage_score(args) -> dict:
         estimand=dict(
             true_positives=len(tp),
             parse_failures=sum(1 for r in tp if r["estimand_parse_error"]),
-            numerically_checked=len(checked),
-            numerically_correct=sum(1 for r in checked if r["estimand_check"]["correct"]),
-            not_checked=collections.Counter(
-                (r["estimand_check"] or {}).get("reason", "no estimand")
-                for r in tp if not (r["estimand_check"] or {}).get("checked")).most_common(),
+            orig=estimand_summary("estimand_check"),
+            ext=estimand_summary("estimand_check_ext"),
+            ext_scope=dict(collections.Counter(
+                r["estimand_check_ext"]["scope"] for r in tp if r["estimand_check_ext"])),
         ),
         usage=dict(
             mean_input_tokens=_mean(r["input_tokens"] for r in rows),
@@ -339,9 +423,14 @@ def stage_score(args) -> dict:
         served_models=dict(collections.Counter(str(r["model_returned"]) for r in rows)),
         providers=dict(collections.Counter(str(r["provider"]) for r in rows)),
     )
-    if args.pool == "main":
+    if args.pool in ("main", "nl"):
         rep["by_family"] = {f: _score([r for r in rows if r["family"] == f])
                             for f in sorted({r["family"] for r in rows})}
+    elif args.pool == "hard":
+        rep["by_cell"] = {k: _score([r for r in rows if f"n{r['n_cell']}_{r['cell']}" == k])
+                          for k in sorted({f"n{r['n_cell']}_{r['cell']}" for r in rows})}
+        rep["by_query_shape"] = {c: _score([r for r in rows if r["cell"] == c])
+                                 for c in sorted({r["cell"] for r in rows})}
     else:
         rep["by_size"] = {str(s): _score([r for r in rows if r["size_cell"] == s])
                           for s in SIZES}
@@ -358,10 +447,13 @@ def stage_score(args) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["verify", "ask", "score"], required=True)
-    ap.add_argument("--pool", choices=["main", "scale"], required=True)
+    ap.add_argument("--pool", choices=sorted(POOLS), required=True)
     ap.add_argument("--model", default="gpt-5.5-2026-04-23")
     ap.add_argument("--base-url", default=None)
     ap.add_argument("--provider", default=None, help="OpenRouter provider slug to pin")
+    ap.add_argument("--quantization", default=None, help="OpenRouter quantization to require")
+    ap.add_argument("--reasoning", action="store_true", help="OpenRouter: enable reasoning")
+    ap.add_argument("--timeout", type=float, default=1800.0, help="per-request seconds")
     ap.add_argument("--variant", choices=sorted(VARIANTS), default="default")
     ap.add_argument("--max-tokens", type=int, default=32768)
     ap.add_argument("--limit", type=int, default=0)
@@ -369,8 +461,10 @@ def main() -> None:
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--workers", type=int, default=8, help="processes for the estimand check")
     args = ap.parse_args()
-    if args.provider and api(args) != "openrouter":
-        ap.error("--provider needs an OpenRouter --base-url")
+    if (args.provider or args.quantization or args.reasoning) and api(args) != "openrouter":
+        ap.error("--provider, --quantization and --reasoning need an OpenRouter --base-url")
+    if args.stage == "verify" and args.pool not in GPT55:
+        ap.error("--stage verify compares against the gpt-5.5 logs of the main and scale pools")
     rep = {"verify": stage_verify, "ask": stage_ask, "score": stage_score}[args.stage](args)
     print(json.dumps(rep, indent=2)[:4000])
 
