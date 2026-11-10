@@ -1,0 +1,2454 @@
+[
+ {
+  "model": "gemini-3.7-flash",
+  "run": "main",
+  "id": "random-0137",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "main",
+  "id": "random-0182",
+  "n": 7,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "main",
+  "id": "random-0238",
+  "n": 9,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V3",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "main",
+  "id": "random-0244",
+  "n": 9,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "main",
+  "id": "random-0310",
+  "n": 11,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "main",
+  "id": "random-0313",
+  "n": 11,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "main",
+  "id": "random-0399",
+  "n": 13,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 10,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V3"
+   ],
+   [
+    "V0",
+    "V6"
+   ],
+   [
+    "V1",
+    "V10"
+   ],
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V12",
+    "V3"
+   ],
+   [
+    "V12",
+    "V9"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V4",
+    "V8"
+   ]
+  ],
+  "size": 8,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "main",
+  "id": "random-0412",
+  "n": 13,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "main",
+  "id": "published-0568",
+  "n": 16,
+  "x": [
+   "VENTLUNG"
+  ],
+  "y": [
+   "BP"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "SHUNT",
+    "VENTLUNG"
+   ],
+   [
+    "VENTALV",
+    "VENTLUNG"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "main",
+  "id": "random-0042",
+  "n": 5,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "main",
+  "id": "random-0064",
+  "n": 5,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V4"
+  ],
+  "status": "no formula"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "main",
+  "id": "random-0142",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "main",
+  "id": "random-0213",
+  "n": 9,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "main",
+  "id": "random-0214",
+  "n": 9,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V2"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "main",
+  "id": "random-0231",
+  "n": 9,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "main",
+  "id": "random-0275",
+  "n": 9,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V0"
+  ],
+  "status": "no formula"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "main",
+  "id": "random-0362",
+  "n": 11,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 5,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "60",
+  "n": 10,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "65",
+  "n": 10,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "full",
+  "n_scope": 10,
+  "k_scope": 10,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V2",
+    "V4"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "66",
+  "n": 10,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ],
+   [
+    "V2",
+    "V4"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "70",
+  "n": 10,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "85",
+  "n": 10,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "97",
+  "n": 10,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "177",
+  "n": 15,
+  "x": [
+   "V13"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "full",
+  "n_scope": 15,
+  "k_scope": 16,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "180",
+  "n": 15,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "full",
+  "n_scope": 15,
+  "k_scope": 14,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "189",
+  "n": 15,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "254",
+  "n": 20,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V4"
+   ],
+   [
+    "V16",
+    "V4"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "256",
+  "n": 20,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V1",
+    "V8"
+   ],
+   [
+    "V15",
+    "V3"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "259",
+  "n": 20,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V17",
+    "V7"
+   ],
+   [
+    "V19",
+    "V7"
+   ],
+   [
+    "V3",
+    "V7"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "263",
+  "n": 20,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V14",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "264",
+  "n": 20,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "272",
+  "n": 20,
+  "x": [
+   "V13"
+  ],
+  "y": [
+   "V16"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V10",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "276",
+  "n": 20,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "290",
+  "n": 20,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "295",
+  "n": 20,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "full",
+  "n_scope": 20,
+  "k_scope": 13,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V10",
+    "V16"
+   ],
+   [
+    "V11",
+    "V18"
+   ],
+   [
+    "V12",
+    "V13"
+   ],
+   [
+    "V12",
+    "V4"
+   ],
+   [
+    "V13",
+    "V3"
+   ],
+   [
+    "V13",
+    "V8"
+   ],
+   [
+    "V14",
+    "V5"
+   ],
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V2",
+    "V9"
+   ],
+   [
+    "V3",
+    "V7"
+   ]
+  ],
+  "size": 11,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "297",
+  "n": 20,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V19"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "357",
+  "n": 30,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "360",
+  "n": 30,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V27"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V16",
+    "V17"
+   ],
+   [
+    "V25",
+    "V28"
+   ],
+   [
+    "V26",
+    "V27"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "361",
+  "n": 30,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V26"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V25",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "364",
+  "n": 30,
+  "x": [
+   "V27"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 19,
+  "k_scope": 16,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V29"
+   ],
+   [
+    "V1",
+    "V13"
+   ],
+   [
+    "V1",
+    "V15"
+   ],
+   [
+    "V11",
+    "V18"
+   ],
+   [
+    "V13",
+    "V15"
+   ],
+   [
+    "V13",
+    "V17"
+   ],
+   [
+    "V13",
+    "V29"
+   ],
+   [
+    "V15",
+    "V25"
+   ],
+   [
+    "V17",
+    "V29"
+   ],
+   [
+    "V17",
+    "V3"
+   ],
+   [
+    "V18",
+    "V3"
+   ],
+   [
+    "V2",
+    "V20"
+   ],
+   [
+    "V21",
+    "V24"
+   ],
+   [
+    "V21",
+    "V25"
+   ],
+   [
+    "V24",
+    "V9"
+   ]
+  ],
+  "size": 15,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "366",
+  "n": 30,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "367",
+  "n": 30,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "full",
+  "n_scope": 30,
+  "k_scope": 28,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "375",
+  "n": 30,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V12"
+   ],
+   [
+    "V12",
+    "V29"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "376",
+  "n": 30,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V4"
+   ],
+   [
+    "V22",
+    "V23"
+   ],
+   [
+    "V22",
+    "V6"
+   ],
+   [
+    "V23",
+    "V28"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "378",
+  "n": 30,
+  "x": [
+   "V19"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 11,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V19",
+    "V25"
+   ],
+   [
+    "V19",
+    "V28"
+   ],
+   [
+    "V3",
+    "V9"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "381",
+  "n": 30,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V19"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V22",
+    "V26"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "384",
+  "n": 30,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 12,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "388",
+  "n": 30,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V15",
+    "V5"
+   ],
+   [
+    "V2",
+    "V28"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "392",
+  "n": 30,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V27",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "393",
+  "n": 30,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V14",
+    "V28"
+   ],
+   [
+    "V25",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "452",
+  "n": 40,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "457",
+  "n": 40,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V26"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 15,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "464",
+  "n": 40,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V21",
+    "V24"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "469",
+  "n": 40,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V31"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "473",
+  "n": 40,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V10",
+    "V20"
+   ],
+   [
+    "V10",
+    "V34"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "477",
+  "n": 40,
+  "x": [
+   "V21"
+  ],
+  "y": [
+   "V25"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 12,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V8"
+   ],
+   [
+    "V12",
+    "V38"
+   ],
+   [
+    "V19",
+    "V39"
+   ],
+   [
+    "V21",
+    "V33"
+   ],
+   [
+    "V21",
+    "V37"
+   ],
+   [
+    "V21",
+    "V39"
+   ],
+   [
+    "V27",
+    "V9"
+   ],
+   [
+    "V28",
+    "V32"
+   ],
+   [
+    "V33",
+    "V8"
+   ],
+   [
+    "V37",
+    "V39"
+   ],
+   [
+    "V38",
+    "V39"
+   ]
+  ],
+  "size": 11,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "483",
+  "n": 40,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 8,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V22",
+    "V7"
+   ],
+   [
+    "V23",
+    "V33"
+   ],
+   [
+    "V26",
+    "V29"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "498",
+  "n": 40,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 47,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "550",
+  "n": 50,
+  "x": [
+   "V27"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V28"
+   ],
+   [
+    "V26",
+    "V30"
+   ],
+   [
+    "V27",
+    "V7"
+   ],
+   [
+    "V40",
+    "V46"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "553",
+  "n": 50,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V27"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 54,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "554",
+  "n": 50,
+  "x": [
+   "V44"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V18"
+   ],
+   [
+    "V26",
+    "V38"
+   ],
+   [
+    "V30",
+    "V39"
+   ],
+   [
+    "V32",
+    "V7"
+   ],
+   [
+    "V38",
+    "V7"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "557",
+  "n": 50,
+  "x": [
+   "V21"
+  ],
+  "y": [
+   "V34"
+  ],
+  "scope": "ancestral",
+  "n_scope": 25,
+  "k_scope": 11,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "567",
+  "n": 50,
+  "x": [
+   "V37"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 29,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "571",
+  "n": 50,
+  "x": [
+   "V33"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V33"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "574",
+  "n": 50,
+  "x": [
+   "V27"
+  ],
+  "y": [
+   "V25"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 48,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "579",
+  "n": 50,
+  "x": [
+   "V30"
+  ],
+  "y": [
+   "V18"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V14",
+    "V9"
+   ],
+   [
+    "V30",
+    "V37"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "592",
+  "n": 50,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V29",
+    "V34"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "run": "scale",
+  "id": "594",
+  "n": 50,
+  "x": [
+   "V36"
+  ],
+  "y": [
+   "V22"
+  ],
+  "scope": "ancestral",
+  "n_scope": 25,
+  "k_scope": 11,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "59",
+  "n": 10,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "165",
+  "n": 15,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "171",
+  "n": 15,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 14,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "254",
+  "n": 20,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V14"
+   ],
+   [
+    "V11",
+    "V4"
+   ],
+   [
+    "V14",
+    "V16"
+   ],
+   [
+    "V14",
+    "V18"
+   ],
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "280",
+  "n": 20,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V18"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 5,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "295",
+  "n": 20,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "353",
+  "n": 30,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V25",
+    "V26"
+   ],
+   [
+    "V26",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "364",
+  "n": 30,
+  "x": [
+   "V27"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 19,
+  "k_scope": 16,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V11",
+    "V18"
+   ],
+   [
+    "V11",
+    "V27"
+   ],
+   [
+    "V13",
+    "V15"
+   ],
+   [
+    "V13",
+    "V17"
+   ],
+   [
+    "V13",
+    "V29"
+   ],
+   [
+    "V15",
+    "V25"
+   ],
+   [
+    "V17",
+    "V29"
+   ],
+   [
+    "V17",
+    "V3"
+   ],
+   [
+    "V18",
+    "V3"
+   ],
+   [
+    "V2",
+    "V20"
+   ],
+   [
+    "V21",
+    "V24"
+   ],
+   [
+    "V21",
+    "V25"
+   ],
+   [
+    "V24",
+    "V9"
+   ]
+  ],
+  "size": 13,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "381",
+  "n": 30,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V19"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V22",
+    "V26"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "392",
+  "n": 30,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 5,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "399",
+  "n": 30,
+  "x": [
+   "V16"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 12,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "467",
+  "n": 40,
+  "x": [
+   "V20"
+  ],
+  "y": [
+   "V32"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "470",
+  "n": 40,
+  "x": [
+   "V32"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 14,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "471",
+  "n": 40,
+  "x": [
+   "V35"
+  ],
+  "y": [
+   "V18"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V18",
+    "V35"
+   ],
+   [
+    "V28",
+    "V35"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "476",
+  "n": 40,
+  "x": [
+   "V37"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 19,
+  "k_scope": 7,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V18",
+    "V37"
+   ],
+   [
+    "V28",
+    "V35"
+   ],
+   [
+    "V34",
+    "V9"
+   ],
+   [
+    "V35",
+    "V9"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "481",
+  "n": 40,
+  "x": [
+   "V29"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 27,
+  "k_scope": 22,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "551",
+  "n": 50,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V42",
+    "V48"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "554",
+  "n": 50,
+  "x": [
+   "V44"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V30",
+    "V39"
+   ],
+   [
+    "V32",
+    "V44"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "569",
+  "n": 50,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V16"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 6,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V12",
+    "V47"
+   ],
+   [
+    "V22",
+    "V33"
+   ],
+   [
+    "V25",
+    "V8"
+   ],
+   [
+    "V31",
+    "V49"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "576",
+  "n": 50,
+  "x": [
+   "V39"
+  ],
+  "y": [
+   "V30"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V32",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "585",
+  "n": 50,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V37"
+  ],
+  "scope": "ancestral",
+  "n_scope": 27,
+  "k_scope": 14,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "scale",
+  "id": "586",
+  "n": 50,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 23,
+  "k_scope": 13,
+  "status": "too large"
+ },
+ {
+  "model": "gpt-5.5-2026-04-23",
+  "run": "scale",
+  "id": "273",
+  "n": 20,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V18"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V10",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gpt-5.5-2026-04-23",
+  "run": "scale",
+  "id": "552",
+  "n": 50,
+  "x": [
+   "V21"
+  ],
+  "y": [
+   "V41"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V28",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gpt-5.5-2026-04-23",
+  "run": "scale",
+  "id": "584",
+  "n": 50,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V30"
+  ],
+  "scope": "ancestral",
+  "n_scope": 34,
+  "k_scope": 26,
+  "status": "too large"
+ }
+]
