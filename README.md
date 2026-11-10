@@ -204,6 +204,63 @@ and reports which responses the output budget cut off, by which route each verdi
 was parsed, and the shipped metrics both as they stand and with truncated
 responses excluded. No shipped metrics file is changed.
 
+## Rebuttal experiments
+
+Everything below writes to `results/rebuttal/` and `logs/rebuttal/` and leaves the
+shipped files alone. Runs that call a model need a key (see Install); the rest do not.
+
+**Instance sets.** `python src/build_rebuttal_sets.py --set scale_fresh`, then
+`--set hard` and `--set nl`: a fresh draw of the scale grid (600), a harder grid with
+set-valued queries at n = 30 and 50 (400), and natural-language study descriptions (240).
+
+**Model runs.** One runner for every hosted model; `--stage ask` then `--stage score`
+with the same arguments. Every run uses `--max-tokens 65536`.
+
+| run | instances | `--pool` | `--variant` | models |
+|---|---|---|---|---|
+| R1 | fresh scale grid | `scale_fresh` | `default` | gpt-5.5, gpt-6.1-sol, gemini-3.1-pro, gemini-3.8-flash |
+| R2 | fresh scale grid | `scale_fresh` | `procedural` | gpt-5.5, gemini-3.1-pro, gemini-3.8-flash |
+| R3 | hard grid | `hard` | `default` | gpt-5.5, gpt-6.1-sol, gemini-3.1-pro, gemini-3.8-flash |
+| R4 | natural language | `nl` | `nl` | gpt-5.5, gemini-3.1-pro, gemini-3.8-flash |
+| R5 | main pool | `main` | `default` | gpt-oss-120b, gpt-oss-20b, deepseek-r1-0528, claude-opus-5.5, gpt-6.1-sol, gemini-3.8-flash |
+| R6 | fresh scale grid | `scale_fresh` | `default` | gpt-oss-120b, gpt-oss-20b, claude-opus-5.5 |
+
+```
+python src/run_models.py --stage ask --model gemini-3.8-flash --pool scale_fresh --variant default --max-tokens 65536
+python src/run_models.py --stage ask --model openai/gpt-oss-120b --pool main --max-tokens 65536 \
+    --base-url https://openrouter.ai/api/v1 --reasoning --provider deepinfra --quantization bf16
+```
+
+OpenRouter models are pinned to one provider: gpt-oss to `deepinfra` at `bf16`,
+deepseek-r1-0528 to `siliconflow` at `fp8`, claude-opus-5.5 to `anthropic`.
+
+**Summary and false claims.** `python src/summarize_rebuttal.py` writes `summary.json`,
+`summary.md` and `false_claims.jsonl`.
+
+**Estimand grading.** Scoring grades each estimand on G[An(Y)] at seeds 101-104 and
+tolerance 1e-12, and keeps the earlier grade (seeds 101-102, 1e-9) beside it.
+`python src/regrade_ext.py` applies the same to runs scored before that change, and
+`python src/regrade_ext.py --report` writes `regrade_ext.json`.
+
+**Positive control for the grader.** `python src/control_id_estimands.py --stage control`
+grades ID's own estimands on the fresh and hard grids;
+`python src/control_id_estimands.py --stage case --id sf-0531` details one instance.
+
+**Implicit assumptions behind false claims.**
+`python src/implicit_assumption.py results/rebuttal/false_claims.jsonl results/rebuttal/implicit_assumption.json`.
+For the shipped runs, `python src/shipped_false_claims.py` exports their false claims
+to `false_claims_shipped.jsonl`; run the same script on that file.
+
+**Shipped estimands, regraded.** `python src/grade_estimands.py RESULTS.jsonl OUT.json`
+for each main-pool results file (add `--seeds 101 102 103 104 --tol 1e-12` for the
+stricter check), `python src/summarize_estimand_grades.py OUT.json ...` for the counts, and
+`python src/estimand_string_match.py NAME RESULTS.jsonl OUT.json ...` for the comparison
+with ID's expressions.
+
+**Paired tests.** `python src/paired_tests.py` writes `paired_tests.json`: default
+against step-by-step prompt on the fresh grid, default against justification prompt
+on the main pool, and the measured rerun flip rates. No model calls.
+
 ## The two identification implementations
 
 Labels come from `src/oracle.py`, which runs the same query through `y0` 0.2.11
@@ -277,6 +334,8 @@ data/                            the instances, documented in data/FORMAT.md
 results/                         per-instance records, metrics, summaries, PROVENANCE.md
   superseded/                    earlier runs referenced by PROVENANCE.md
   truncated_t8192/               repair runs at the token budget that truncated, kept for the record
+  rebuttal/                      the rebuttal experiments; see Rebuttal experiments
 logs/llm/                        verbatim request and response logs for every hosted-model call
+logs/rebuttal/                   the same for the rebuttal runs
 figures/                         the frontier-distribution figure
 ```

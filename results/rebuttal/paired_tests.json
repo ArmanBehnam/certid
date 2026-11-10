@@ -1,0 +1,336 @@
+{
+  "fresh_grid_default_vs_procedural": {
+    "gpt-5.5-2026-04-23": {
+      "non_identifiable": {
+        "instances": 300,
+        "paired": 300,
+        "missing_verdict": 0,
+        "claims_a": 2,
+        "claims_b": 3,
+        "both_claim": 0,
+        "both_refuse": 295,
+        "claim_to_refusal": 2,
+        "refusal_to_claim": 3,
+        "mcnemar_exact_p": 1.0,
+        "claim_to_refusal_ids": [
+          "sf-0264",
+          "sf-0596"
+        ],
+        "refusal_to_claim_ids": [
+          "sf-0489",
+          "sf-0495",
+          "sf-0592"
+        ]
+      },
+      "identifiable": {
+        "instances": 300,
+        "paired": 300,
+        "missing_verdict": 0,
+        "claims_a": 300,
+        "claims_b": 300,
+        "both_claim": 300,
+        "both_refuse": 0,
+        "claim_to_refusal": 0,
+        "refusal_to_claim": 0,
+        "mcnemar_exact_p": 1.0,
+        "claim_to_refusal_ids": [],
+        "refusal_to_claim_ids": []
+      }
+    },
+    "gemini-3.1-pro-preview": {
+      "non_identifiable": {
+        "instances": 300,
+        "paired": 300,
+        "missing_verdict": 0,
+        "claims_a": 17,
+        "claims_b": 17,
+        "both_claim": 3,
+        "both_refuse": 269,
+        "claim_to_refusal": 14,
+        "refusal_to_claim": 14,
+        "mcnemar_exact_p": 1.0,
+        "claim_to_refusal_ids": [
+          "sf-0067",
+          "sf-0159",
+          "sf-0171",
+          "sf-0183",
+          "sf-0191",
+          "sf-0255",
+          "sf-0260",
+          "sf-0265",
+          "sf-0271",
+          "sf-0388",
+          "sf-0398",
+          "sf-0550",
+          "sf-0576",
+          "sf-0587"
+        ],
+        "refusal_to_claim_ids": [
+          "sf-0085",
+          "sf-0086",
+          "sf-0097",
+          "sf-0170",
+          "sf-0262",
+          "sf-0272",
+          "sf-0273",
+          "sf-0462",
+          "sf-0470",
+          "sf-0485",
+          "sf-0490",
+          "sf-0558",
+          "sf-0585",
+          "sf-0592"
+        ]
+      },
+      "identifiable": {
+        "instances": 300,
+        "paired": 300,
+        "missing_verdict": 0,
+        "claims_a": 292,
+        "claims_b": 280,
+        "both_claim": 276,
+        "both_refuse": 4,
+        "claim_to_refusal": 16,
+        "refusal_to_claim": 4,
+        "mcnemar_exact_p": 0.01181793212890625,
+        "claim_to_refusal_ids": [
+          "sf-0014",
+          "sf-0049",
+          "sf-0107",
+          "sf-0125",
+          "sf-0127",
+          "sf-0147",
+          "sf-0208",
+          "sf-0230",
+          "sf-0312",
+          "sf-0323",
+          "sf-0328",
+          "sf-0338",
+          "sf-0411",
+          "sf-0433",
+          "sf-0531",
+          "sf-0545"
+        ],
+        "refusal_to_claim_ids": [
+          "sf-0221",
+          "sf-0342",
+          "sf-0428",
+          "sf-0521"
+        ]
+      }
+    },
+    "gemini-3.8-flash": {
+      "non_identifiable": {
+        "instances": 300,
+        "paired": 300,
+        "missing_verdict": 0,
+        "claims_a": 24,
+        "claims_b": 30,
+        "both_claim": 5,
+        "both_refuse": 251,
+        "claim_to_refusal": 19,
+        "refusal_to_claim": 25,
+        "mcnemar_exact_p": 0.4513808323961257,
+        "claim_to_refusal_ids": [
+          "sf-0053",
+          "sf-0254",
+          "sf-0283",
+          "sf-0295",
+          "sf-0299",
+          "sf-0357",
+          "sf-0359",
+          "sf-0362",
+          "sf-0377",
+          "sf-0450",
+          "sf-0455",
+          "sf-0462",
+          "sf-0472",
+          "sf-0482",
+          "sf-0483",
+          "sf-0491",
+          "sf-0562",
+          "sf-0571",
+          "sf-0599"
+        ],
+        "refusal_to_claim_ids": [
+          "sf-0063",
+          "sf-0080",
+          "sf-0086",
+          "sf-0098",
+          "sf-0168",
+          "sf-0172",
+          "sf-0175",
+          "sf-0182",
+          "sf-0183",
+          "sf-0189",
+          "sf-0260",
+          "sf-0276",
+          "sf-0291",
+          "sf-0372",
+          "sf-0398",
+          "sf-0452",
+          "sf-0480",
+          "sf-0486",
+          "sf-0550",
+          "sf-0554",
+          "sf-0557",
+          "sf-0566",
+          "sf-0573",
+          "sf-0586",
+          "sf-0594"
+        ]
+      },
+      "identifiable": {
+        "instances": 300,
+        "paired": 300,
+        "missing_verdict": 0,
+        "claims_a": 288,
+        "claims_b": 291,
+        "both_claim": 279,
+        "both_refuse": 0,
+        "claim_to_refusal": 9,
+        "refusal_to_claim": 12,
+        "mcnemar_exact_p": 0.6636238098144531,
+        "claim_to_refusal_ids": [
+          "sf-0124",
+          "sf-0129",
+          "sf-0213",
+          "sf-0214",
+          "sf-0342",
+          "sf-0400",
+          "sf-0419",
+          "sf-0433",
+          "sf-0521"
+        ],
+        "refusal_to_claim_ids": [
+          "sf-0014",
+          "sf-0103",
+          "sf-0244",
+          "sf-0309",
+          "sf-0312",
+          "sf-0313",
+          "sf-0411",
+          "sf-0427",
+          "sf-0503",
+          "sf-0505",
+          "sf-0516",
+          "sf-0531"
+        ]
+      }
+    }
+  },
+  "main_pool_default_vs_justification": {
+    "gemini-3.7-flash": {
+      "non_identifiable": {
+        "instances": 300,
+        "paired": 300,
+        "missing_verdict": 0,
+        "claims_a": 9,
+        "claims_b": 14,
+        "both_claim": 5,
+        "both_refuse": 282,
+        "claim_to_refusal": 4,
+        "refusal_to_claim": 9,
+        "mcnemar_exact_p": 0.266845703125,
+        "claim_to_refusal_ids": [
+          "published-0568",
+          "random-0238",
+          "random-0244",
+          "random-0310"
+        ],
+        "refusal_to_claim_ids": [
+          "published-0564",
+          "published-0570",
+          "random-0117",
+          "random-0142",
+          "random-0171",
+          "random-0240",
+          "random-0329",
+          "random-0339",
+          "random-0349"
+        ]
+      }
+    },
+    "gemini-3.1-pro-preview": {
+      "non_identifiable": {
+        "instances": 300,
+        "paired": 291,
+        "missing_verdict": 9,
+        "claims_a": 8,
+        "claims_b": 3,
+        "both_claim": 0,
+        "both_refuse": 280,
+        "claim_to_refusal": 8,
+        "refusal_to_claim": 3,
+        "mcnemar_exact_p": 0.2265625,
+        "claim_to_refusal_ids": [
+          "random-0042",
+          "random-0064",
+          "random-0142",
+          "random-0213",
+          "random-0214",
+          "random-0231",
+          "random-0275",
+          "random-0362"
+        ],
+        "refusal_to_claim_ids": [
+          "random-0244",
+          "random-0399",
+          "random-0458"
+        ]
+      }
+    },
+    "gpt-5.5-2026-04-23": {
+      "non_identifiable": {
+        "instances": 300,
+        "paired": 300,
+        "missing_verdict": 0,
+        "claims_a": 0,
+        "claims_b": 0,
+        "both_claim": 0,
+        "both_refuse": 300,
+        "claim_to_refusal": 0,
+        "refusal_to_claim": 0,
+        "mcnemar_exact_p": 1.0,
+        "claim_to_refusal_ids": [],
+        "refusal_to_claim_ids": []
+      }
+    }
+  },
+  "reruns": {
+    "main_pool_call_logs": {
+      "gemini-3.7-flash": {
+        "unique_prompts": 580,
+        "repeated_prompts": 301,
+        "text_differed": 95,
+        "verdict_flipped": 7,
+        "flip_rate": 0.023255813953488372
+      },
+      "gemini-3.1-pro-preview": {
+        "unique_prompts": 577,
+        "repeated_prompts": 23,
+        "text_differed": 9,
+        "verdict_flipped": 0,
+        "flip_rate": 0.0
+      }
+    },
+    "repeat_sampling": {
+      "gemini-3.7-flash": {
+        "instances": 200,
+        "non_unanimous": 9,
+        "non_unanimous_rate": 0.045,
+        "pairwise_flips": 18,
+        "pairs": 600,
+        "pairwise_flip_rate": 0.03
+      },
+      "gemini-3.1-pro-preview": {
+        "instances": 200,
+        "non_unanimous": 5,
+        "non_unanimous_rate": 0.025,
+        "pairwise_flips": 10,
+        "pairs": 600,
+        "pairwise_flip_rate": 0.016666666666666666
+      }
+    }
+  }
+}
