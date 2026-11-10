@@ -1,0 +1,52 @@
+[
+  {
+    "utc": "2026-11-09T19:51:34+00:00",
+    "model": "gemini-3.1-pro-preview",
+    "api": "gemini",
+    "base_url": null,
+    "provider_pinned": null,
+    "quantization": null,
+    "reasoning": false,
+    "request_timeout_s": 1800.0,
+    "pool": "nl",
+    "variant": "nl",
+    "max_tokens_requested": 65536,
+    "model_max_output": 65536,
+    "budget_sent": 65536,
+    "sampling": {
+      "temperature": 0.0,
+      "max_output_tokens": 65536
+    },
+    "instances": 240,
+    "already_done": 0,
+    "asked": 240,
+    "ok": 240,
+    "openrouter_endpoints": null,
+    "wall_clock_seconds": 572.03
+  },
+  {
+    "utc": "2026-11-09T19:51:37+00:00",
+    "model": "gemini-3.1-pro-preview",
+    "api": "gemini",
+    "base_url": null,
+    "provider_pinned": null,
+    "quantization": null,
+    "reasoning": false,
+    "request_timeout_s": 1800.0,
+    "pool": "nl",
+    "variant": "nl",
+    "max_tokens_requested": 65536,
+    "model_max_output": 65536,
+    "budget_sent": 65536,
+    "sampling": {
+      "temperature": 0.0,
+      "max_output_tokens": 65536
+    },
+    "instances": 240,
+    "already_done": 240,
+    "asked": 0,
+    "ok": 0,
+    "openrouter_endpoints": null,
+    "wall_clock_seconds": 0.02
+  }
+]

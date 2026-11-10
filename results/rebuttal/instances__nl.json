@@ -1,0 +1,25 @@
+{
+  "set": "nl",
+  "instances": 240,
+  "seed": 20261110,
+  "by_family": {
+    "published": {
+      "n": 120,
+      "identifiable": 60
+    },
+    "random": {
+      "n": 120,
+      "identifiable": 60
+    }
+  },
+  "labels_rechecked": {
+    "queries": 240,
+    "cache_hits": 20,
+    "cache_misses": 220,
+    "backend_calls": 440,
+    "disagreements": 0,
+    "backend_errors": 0,
+    "backend_seconds": 29.309
+  },
+  "seconds": 29.5
+}

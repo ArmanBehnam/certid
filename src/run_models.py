@@ -14,9 +14,10 @@ Variants: `procedural` adds an instruction to carry out the ID algorithm;
 with several treatments or outcomes are written as comma-separated lists, which
 leaves single-variable prompts unchanged.
 
-Scoring reuses run_vendor2's metrics and adds two numeric estimand checks for
+Scoring reuses run_vendor2's metrics and adds numeric estimand checks for
 every claimed-identifiable response on an identifiable instance: run_idbench's
-check_estimand ("orig") and estimand_ext's ancestral check ("ext").
+check_estimand ("orig"), estimand_ext's ancestral check at seeds 101-104 and
+tolerance 1e-12 ("ext"), and the same check at seeds 101-102 and 1e-9 ("ext_v1").
 
 Run:
     python src/run_models.py --stage verify --pool main
@@ -36,6 +37,7 @@ import statistics
 import sys
 import threading
 import time
+from functools import partial
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -44,7 +46,7 @@ from build_rebuttal_sets import study_description  # noqa: E402
 from estimand_dsl import DSLParseError, extract_json_block, parse  # noqa: E402
 from estimand_ext import check_estimand_ext  # noqa: E402
 from graphs import ADMG  # noqa: E402
-from run_idbench import PROMPT, check_estimand, parse_verdict  # noqa: E402
+from run_idbench import PROMPT, SCM_SEEDS, TOL, check_estimand, parse_verdict  # noqa: E402
 from run_repair import serialise  # noqa: E402
 from run_vendor2 import POOLS as BASE_POOLS  # noqa: E402
 from run_vendor2 import SIZES, _score  # noqa: E402
@@ -319,8 +321,10 @@ def stage_ask(args) -> dict:
     return {k: v for k, v in runs[-1].items() if k != "openrouter_endpoints"}
 
 
-CHECKS = {"orig": check_estimand, "ext": check_estimand_ext}
-CHECK_FIELDS = {"orig": "estimand_check", "ext": "estimand_check_ext"}
+CHECKS = {"orig": check_estimand, "ext": check_estimand_ext,
+          "ext_v1": partial(check_estimand_ext, seeds=SCM_SEEDS, tol=TOL)}
+CHECK_FIELDS = {"orig": "estimand_check", "ext": "estimand_check_ext",
+                "ext_v1": "estimand_check_ext_v1"}
 
 
 def _mean(xs):
@@ -360,7 +364,7 @@ def stage_score(args) -> dict:
             predicted_identifiable=v, verdict_route=route,
             verdict_from_estimand_fallback=route == "estimand_block",
             estimand_node=node, estimand_parse_error=perr, estimand_check=None,
-            estimand_check_ext=None,
+            estimand_check_ext=None, estimand_check_ext_v1=None,
             model_returned=rec["model_returned"], provider=rec["provider"],
             input_tokens=rec["input_tokens"], output_tokens=rec["output_tokens"],
             reasoning_tokens=rec["reasoning_tokens"], cost=rec["cost"],
@@ -409,6 +413,7 @@ def stage_score(args) -> dict:
             parse_failures=sum(1 for r in tp if r["estimand_parse_error"]),
             orig=estimand_summary("estimand_check"),
             ext=estimand_summary("estimand_check_ext"),
+            ext_v1=estimand_summary("estimand_check_ext_v1"),
             ext_scope=dict(collections.Counter(
                 r["estimand_check_ext"]["scope"] for r in tp if r["estimand_check_ext"])),
         ),

@@ -1,0 +1,14231 @@
+[
+ {
+  "model": "anthropic/claude-opus-5.5",
+  "run": "R5",
+  "id": "random-0068",
+  "n": 5,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "published-0517",
+  "n": 5,
+  "x": [
+   "CardiacMixing"
+  ],
+  "y": [
+   "LowerBodyO2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "CardiacMixing",
+    "HypoxiaInO2"
+   ],
+   [
+    "DuctFlow",
+    "HypoxiaInO2"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "published-0518",
+  "n": 4,
+  "x": [
+   "LungParench"
+  ],
+  "y": [
+   "LowerBodyO2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "published-0527",
+  "n": 5,
+  "x": [
+   "CardiacMixing"
+  ],
+  "y": [
+   "LowerBodyO2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "CardiacMixing",
+    "HypoxiaInO2"
+   ],
+   [
+    "DuctFlow",
+    "HypoxiaInO2"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0017",
+  "n": 5,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0018",
+  "n": 5,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0042",
+  "n": 5,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0044",
+  "n": 5,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 3,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V3",
+    "V4"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0046",
+  "n": 5,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0052",
+  "n": 5,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V2",
+    "V3"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0063",
+  "n": 5,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0067",
+  "n": 5,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0071",
+  "n": 5,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V3"
+   ],
+   [
+    "V2",
+    "V4"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0088",
+  "n": 5,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 3,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0098",
+  "n": 7,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0102",
+  "n": 7,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0133",
+  "n": 7,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0137",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0138",
+  "n": 7,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0140",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0142",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V1"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0143",
+  "n": 7,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0148",
+  "n": 7,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0163",
+  "n": 7,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0165",
+  "n": 7,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0167",
+  "n": 7,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0171",
+  "n": 7,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0176",
+  "n": 7,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ],
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0178",
+  "n": 7,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0181",
+  "n": 7,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 3,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0182",
+  "n": 7,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0210",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V2"
+   ],
+   [
+    "V3",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0213",
+  "n": 9,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0221",
+  "n": 9,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V5"
+   ],
+   [
+    "V1",
+    "V5"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0236",
+  "n": 9,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V4"
+   ],
+   [
+    "V3",
+    "V5"
+   ],
+   [
+    "V3",
+    "V8"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0237",
+  "n": 9,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0242",
+  "n": 9,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V7"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0249",
+  "n": 9,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0251",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "full",
+  "n_scope": 9,
+  "k_scope": 18,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V4",
+    "V6"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V8"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0264",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V8"
+   ],
+   [
+    "V6",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0271",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V5"
+   ],
+   [
+    "V4",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0274",
+  "n": 9,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V4"
+   ],
+   [
+    "V4",
+    "V5"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0306",
+  "n": 11,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0329",
+  "n": 11,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0338",
+  "n": 11,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0340",
+  "n": 11,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "full",
+  "n_scope": 11,
+  "k_scope": 21,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V5"
+   ],
+   [
+    "V3",
+    "V8"
+   ],
+   [
+    "V4",
+    "V5"
+   ],
+   [
+    "V4",
+    "V6"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V7"
+   ],
+   [
+    "V5",
+    "V8"
+   ],
+   [
+    "V7",
+    "V9"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0342",
+  "n": 11,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V10",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0343",
+  "n": 11,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 10,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V8"
+   ],
+   [
+    "V4",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0363",
+  "n": 11,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "full",
+  "n_scope": 11,
+  "k_scope": 25,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0364",
+  "n": 11,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V6"
+   ],
+   [
+    "V10",
+    "V2"
+   ],
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0373",
+  "n": 11,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "full",
+  "n_scope": 11,
+  "k_scope": 25,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V2"
+   ],
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V1",
+    "V7"
+   ],
+   [
+    "V1",
+    "V9"
+   ],
+   [
+    "V10",
+    "V3"
+   ],
+   [
+    "V10",
+    "V8"
+   ],
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V2",
+    "V8"
+   ],
+   [
+    "V4",
+    "V8"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V8"
+   ],
+   [
+    "V5",
+    "V9"
+   ],
+   [
+    "V6",
+    "V8"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 14,
+  "all_touch_x": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0391",
+  "n": 13,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0397",
+  "n": 13,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0398",
+  "n": 13,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "full",
+  "n_scope": 13,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V11"
+   ],
+   [
+    "V7",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0403",
+  "n": 13,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 10,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0405",
+  "n": 13,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0414",
+  "n": 13,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0425",
+  "n": 13,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "full",
+  "n_scope": 13,
+  "k_scope": 24,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0433",
+  "n": 13,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 11,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V9"
+   ],
+   [
+    "V12",
+    "V5"
+   ],
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V2",
+    "V8"
+   ],
+   [
+    "V3",
+    "V5"
+   ],
+   [
+    "V3",
+    "V7"
+   ]
+  ],
+  "size": 6,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0438",
+  "n": 13,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 22,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0441",
+  "n": 13,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "full",
+  "n_scope": 13,
+  "k_scope": 25,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V5"
+   ],
+   [
+    "V10",
+    "V7"
+   ],
+   [
+    "V10",
+    "V9"
+   ],
+   [
+    "V11",
+    "V9"
+   ],
+   [
+    "V12",
+    "V5"
+   ],
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V2",
+    "V6"
+   ],
+   [
+    "V2",
+    "V9"
+   ],
+   [
+    "V3",
+    "V5"
+   ],
+   [
+    "V3",
+    "V7"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V7"
+   ],
+   [
+    "V5",
+    "V8"
+   ],
+   [
+    "V7",
+    "V9"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 16,
+  "all_touch_x": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0447",
+  "n": 13,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0448",
+  "n": 13,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 22,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V4"
+   ],
+   [
+    "V2",
+    "V8"
+   ],
+   [
+    "V2",
+    "V9"
+   ],
+   [
+    "V4",
+    "V5"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V4",
+    "V8"
+   ],
+   [
+    "V4",
+    "V9"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V7"
+   ],
+   [
+    "V5",
+    "V9"
+   ],
+   [
+    "V7",
+    "V9"
+   ]
+  ],
+  "size": 11,
+  "all_touch_x": false
+ },
+ {
+  "model": "deepseek/deepseek-r1-0528",
+  "run": "R5",
+  "id": "random-0472",
+  "n": 13,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "full",
+  "n_scope": 13,
+  "k_scope": 31,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ],
+   [
+    "V10",
+    "V6"
+   ],
+   [
+    "V10",
+    "V7"
+   ],
+   [
+    "V10",
+    "V8"
+   ],
+   [
+    "V11",
+    "V2"
+   ],
+   [
+    "V11",
+    "V6"
+   ],
+   [
+    "V11",
+    "V9"
+   ],
+   [
+    "V12",
+    "V4"
+   ],
+   [
+    "V12",
+    "V6"
+   ],
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V2",
+    "V7"
+   ],
+   [
+    "V2",
+    "V8"
+   ],
+   [
+    "V2",
+    "V9"
+   ],
+   [
+    "V3",
+    "V7"
+   ],
+   [
+    "V3",
+    "V8"
+   ],
+   [
+    "V4",
+    "V6"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V4",
+    "V9"
+   ],
+   [
+    "V5",
+    "V7"
+   ],
+   [
+    "V5",
+    "V9"
+   ],
+   [
+    "V6",
+    "V7"
+   ],
+   [
+    "V7",
+    "V8"
+   ]
+  ],
+  "size": 22,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0067",
+  "n": 10,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0159",
+  "n": 15,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 2,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0171",
+  "n": 15,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 12,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V7"
+   ],
+   [
+    "V3",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0182",
+  "n": 15,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0183",
+  "n": 15,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 5,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0191",
+  "n": 15,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V13"
+   ],
+   [
+    "V12",
+    "V4"
+   ],
+   [
+    "V13",
+    "V4"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0255",
+  "n": 20,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V17"
+   ],
+   [
+    "V11",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0260",
+  "n": 20,
+  "x": [
+   "V18"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0264",
+  "n": 20,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 12,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0265",
+  "n": 20,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "full",
+  "n_scope": 20,
+  "k_scope": 22,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0271",
+  "n": 20,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V2"
+   ],
+   [
+    "V2",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0388",
+  "n": 30,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V23"
+   ],
+   [
+    "V23",
+    "V24"
+   ],
+   [
+    "V25",
+    "V5"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0398",
+  "n": 30,
+  "x": [
+   "V23"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V23",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0550",
+  "n": 50,
+  "x": [
+   "V47"
+  ],
+  "y": [
+   "V42"
+  ],
+  "scope": "ancestral",
+  "n_scope": 31,
+  "k_scope": 24,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0572",
+  "n": 50,
+  "x": [
+   "V42"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 9,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V18"
+   ],
+   [
+    "V14",
+    "V36"
+   ],
+   [
+    "V17",
+    "V45"
+   ],
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V23",
+    "V26"
+   ],
+   [
+    "V26",
+    "V5"
+   ],
+   [
+    "V36",
+    "V42"
+   ],
+   [
+    "V41",
+    "V5"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 9,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0576",
+  "n": 50,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V43"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R1",
+  "id": "sf-0587",
+  "n": 50,
+  "x": [
+   "V23"
+  ],
+  "y": [
+   "V40"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 11,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V24"
+   ],
+   [
+    "V15",
+    "V40"
+   ],
+   [
+    "V17",
+    "V48"
+   ],
+   [
+    "V23",
+    "V26"
+   ],
+   [
+    "V23",
+    "V42"
+   ],
+   [
+    "V24",
+    "V4"
+   ],
+   [
+    "V26",
+    "V33"
+   ],
+   [
+    "V26",
+    "V40"
+   ],
+   [
+    "V31",
+    "V33"
+   ],
+   [
+    "V31",
+    "V7"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0085",
+  "n": 10,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V9"
+   ],
+   [
+    "V4",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0086",
+  "n": 10,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0097",
+  "n": 10,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0170",
+  "n": 15,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0182",
+  "n": 15,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0262",
+  "n": 20,
+  "x": [
+   "V19"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0264",
+  "n": 20,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 12,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0272",
+  "n": 20,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0273",
+  "n": 20,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V14",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0462",
+  "n": 40,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V36"
+   ],
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V1",
+    "V37"
+   ],
+   [
+    "V13",
+    "V22"
+   ],
+   [
+    "V13",
+    "V30"
+   ],
+   [
+    "V13",
+    "V37"
+   ],
+   [
+    "V13",
+    "V8"
+   ],
+   [
+    "V17",
+    "V34"
+   ],
+   [
+    "V20",
+    "V32"
+   ],
+   [
+    "V30",
+    "V37"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0470",
+  "n": 40,
+  "x": [
+   "V34"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 12,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0485",
+  "n": 40,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 2,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0490",
+  "n": 40,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V18"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0558",
+  "n": 50,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V35"
+  ],
+  "scope": "ancestral",
+  "n_scope": 23,
+  "k_scope": 12,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0572",
+  "n": 50,
+  "x": [
+   "V42"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0585",
+  "n": 50,
+  "x": [
+   "V45"
+  ],
+  "y": [
+   "V31"
+  ],
+  "scope": "ancestral",
+  "n_scope": 19,
+  "k_scope": 7,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V17",
+    "V8"
+   ],
+   [
+    "V20",
+    "V41"
+   ],
+   [
+    "V31",
+    "V34"
+   ],
+   [
+    "V45",
+    "V5"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R2",
+  "id": "sf-0592",
+  "n": 50,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0040",
+  "n": 30,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V23"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 18,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V18"
+   ],
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V10",
+    "V23"
+   ],
+   [
+    "V10",
+    "V25"
+   ],
+   [
+    "V10",
+    "V29"
+   ],
+   [
+    "V11",
+    "V21"
+   ],
+   [
+    "V11",
+    "V23"
+   ],
+   [
+    "V12",
+    "V2"
+   ],
+   [
+    "V15",
+    "V9"
+   ],
+   [
+    "V17",
+    "V23"
+   ],
+   [
+    "V18",
+    "V2"
+   ],
+   [
+    "V18",
+    "V3"
+   ],
+   [
+    "V2",
+    "V4"
+   ],
+   [
+    "V21",
+    "V9"
+   ],
+   [
+    "V23",
+    "V8"
+   ],
+   [
+    "V25",
+    "V28"
+   ],
+   [
+    "V25",
+    "V5"
+   ],
+   [
+    "V27",
+    "V4"
+   ]
+  ],
+  "size": 18,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0046",
+  "n": 30,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V19"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 16,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0049",
+  "n": 30,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 11,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V23"
+   ],
+   [
+    "V12",
+    "V24"
+   ],
+   [
+    "V14",
+    "V24"
+   ],
+   [
+    "V16",
+    "V8"
+   ],
+   [
+    "V17",
+    "V27"
+   ],
+   [
+    "V17",
+    "V4"
+   ],
+   [
+    "V21",
+    "V23"
+   ],
+   [
+    "V23",
+    "V7"
+   ],
+   [
+    "V24",
+    "V5"
+   ],
+   [
+    "V3",
+    "V8"
+   ],
+   [
+    "V7",
+    "V9"
+   ]
+  ],
+  "size": 11,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0131",
+  "n": 30,
+  "x": [
+   "V19",
+   "V28"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 16,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0140",
+  "n": 30,
+  "x": [
+   "V25",
+   "V28"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 11,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V27"
+   ],
+   [
+    "V11",
+    "V27"
+   ],
+   [
+    "V12",
+    "V8"
+   ],
+   [
+    "V13",
+    "V16"
+   ],
+   [
+    "V16",
+    "V29"
+   ],
+   [
+    "V19",
+    "V6"
+   ],
+   [
+    "V2",
+    "V28"
+   ],
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V5",
+    "V8"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0143",
+  "n": 30,
+  "x": [
+   "V6",
+   "V18"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 12,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V10"
+   ],
+   [
+    "V0",
+    "V21"
+   ],
+   [
+    "V0",
+    "V25"
+   ],
+   [
+    "V1",
+    "V23"
+   ],
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V10",
+    "V2"
+   ],
+   [
+    "V13",
+    "V28"
+   ],
+   [
+    "V18",
+    "V23"
+   ],
+   [
+    "V18",
+    "V28"
+   ],
+   [
+    "V21",
+    "V3"
+   ],
+   [
+    "V23",
+    "V5"
+   ],
+   [
+    "V28",
+    "V3"
+   ]
+  ],
+  "size": 12,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0148",
+  "n": 30,
+  "x": [
+   "V13",
+   "V17"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 16,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0182",
+  "n": 30,
+  "x": [
+   "V9",
+   "V16"
+  ],
+  "y": [
+   "V1",
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 18,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V13"
+   ],
+   [
+    "V1",
+    "V24"
+   ],
+   [
+    "V10",
+    "V5"
+   ],
+   [
+    "V10",
+    "V8"
+   ],
+   [
+    "V13",
+    "V20"
+   ],
+   [
+    "V16",
+    "V28"
+   ],
+   [
+    "V20",
+    "V27"
+   ],
+   [
+    "V20",
+    "V28"
+   ],
+   [
+    "V20",
+    "V5"
+   ],
+   [
+    "V21",
+    "V23"
+   ],
+   [
+    "V21",
+    "V25"
+   ],
+   [
+    "V23",
+    "V26"
+   ],
+   [
+    "V24",
+    "V5"
+   ],
+   [
+    "V25",
+    "V28"
+   ],
+   [
+    "V25",
+    "V6"
+   ],
+   [
+    "V6",
+    "V9"
+   ]
+  ],
+  "size": 16,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0288",
+  "n": 50,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V30",
+   "V36"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 11,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V48"
+   ],
+   [
+    "V12",
+    "V34"
+   ],
+   [
+    "V14",
+    "V7"
+   ],
+   [
+    "V30",
+    "V36"
+   ],
+   [
+    "V32",
+    "V34"
+   ],
+   [
+    "V32",
+    "V48"
+   ],
+   [
+    "V32",
+    "V7"
+   ],
+   [
+    "V36",
+    "V48"
+   ],
+   [
+    "V36",
+    "V6"
+   ],
+   [
+    "V49",
+    "V6"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R3",
+  "id": "hard-0299",
+  "n": 50,
+  "x": [
+   "V49"
+  ],
+  "y": [
+   "V0",
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 26,
+  "k_scope": 15,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "run": "R4",
+  "id": "random-0115",
+  "n": 7,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ],
+   [
+    "V2",
+    "V3"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0053",
+  "n": 10,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0177",
+  "n": 15,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V14"
+   ],
+   [
+    "V11",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0254",
+  "n": 20,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "full",
+  "n_scope": 20,
+  "k_scope": 18,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0283",
+  "n": 20,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V16",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0295",
+  "n": 20,
+  "x": [
+   "V19"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "full",
+  "n_scope": 20,
+  "k_scope": 18,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V5"
+   ],
+   [
+    "V11",
+    "V19"
+   ],
+   [
+    "V11",
+    "V4"
+   ],
+   [
+    "V12",
+    "V2"
+   ],
+   [
+    "V12",
+    "V6"
+   ],
+   [
+    "V12",
+    "V8"
+   ],
+   [
+    "V13",
+    "V18"
+   ],
+   [
+    "V13",
+    "V3"
+   ],
+   [
+    "V16",
+    "V17"
+   ],
+   [
+    "V16",
+    "V18"
+   ],
+   [
+    "V17",
+    "V18"
+   ],
+   [
+    "V18",
+    "V19"
+   ],
+   [
+    "V18",
+    "V2"
+   ],
+   [
+    "V18",
+    "V7"
+   ],
+   [
+    "V2",
+    "V7"
+   ],
+   [
+    "V3",
+    "V5"
+   ]
+  ],
+  "size": 16,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0299",
+  "n": 20,
+  "x": [
+   "V18"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V4"
+   ],
+   [
+    "V10",
+    "V7"
+   ],
+   [
+    "V11",
+    "V7"
+   ],
+   [
+    "V14",
+    "V4"
+   ],
+   [
+    "V18",
+    "V5"
+   ],
+   [
+    "V18",
+    "V7"
+   ],
+   [
+    "V18",
+    "V9"
+   ]
+  ],
+  "size": 7,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0357",
+  "n": 30,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "full",
+  "n_scope": 30,
+  "k_scope": 43,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0359",
+  "n": 30,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V21"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0362",
+  "n": 30,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V14"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0377",
+  "n": 30,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0450",
+  "n": 40,
+  "x": [
+   "V37"
+  ],
+  "y": [
+   "V33"
+  ],
+  "scope": "ancestral",
+  "n_scope": 19,
+  "k_scope": 13,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V19",
+    "V5"
+   ],
+   [
+    "V23",
+    "V28"
+   ],
+   [
+    "V24",
+    "V25"
+   ],
+   [
+    "V25",
+    "V4"
+   ],
+   [
+    "V28",
+    "V4"
+   ],
+   [
+    "V3",
+    "V37"
+   ],
+   [
+    "V30",
+    "V35"
+   ],
+   [
+    "V35",
+    "V37"
+   ],
+   [
+    "V37",
+    "V5"
+   ],
+   [
+    "V39",
+    "V8"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0455",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V18"
+   ],
+   [
+    "V0",
+    "V24"
+   ],
+   [
+    "V19",
+    "V25"
+   ],
+   [
+    "V23",
+    "V25"
+   ],
+   [
+    "V30",
+    "V4"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0461",
+  "n": 40,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V9"
+   ],
+   [
+    "V20",
+    "V28"
+   ],
+   [
+    "V26",
+    "V34"
+   ],
+   [
+    "V26",
+    "V37"
+   ],
+   [
+    "V30",
+    "V7"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0462",
+  "n": 40,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0472",
+  "n": 40,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V18"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V18",
+    "V31"
+   ],
+   [
+    "V2",
+    "V31"
+   ],
+   [
+    "V28",
+    "V31"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0482",
+  "n": 40,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V24",
+    "V26"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0483",
+  "n": 40,
+  "x": [
+   "V29"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 12,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V20",
+    "V28"
+   ],
+   [
+    "V20",
+    "V5"
+   ],
+   [
+    "V28",
+    "V29"
+   ],
+   [
+    "V29",
+    "V33"
+   ],
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V33",
+    "V5"
+   ],
+   [
+    "V39",
+    "V8"
+   ]
+  ],
+  "size": 7,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0491",
+  "n": 40,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0562",
+  "n": 50,
+  "x": [
+   "V29"
+  ],
+  "y": [
+   "V46"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V29",
+    "V41"
+   ],
+   [
+    "V29",
+    "V47"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0568",
+  "n": 50,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 26,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0571",
+  "n": 50,
+  "x": [
+   "V17"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 26,
+  "k_scope": 13,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0596",
+  "n": 50,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 11,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0597",
+  "n": 50,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V43"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R1",
+  "id": "sf-0599",
+  "n": 50,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V36"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0063",
+  "n": 10,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V1"
+   ],
+   [
+    "V0",
+    "V5"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0080",
+  "n": 10,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V7"
+   ],
+   [
+    "V6",
+    "V9"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0086",
+  "n": 10,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V5",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0098",
+  "n": 10,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "full",
+  "n_scope": 10,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V8"
+   ],
+   [
+    "V6",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0168",
+  "n": 15,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V10"
+   ],
+   [
+    "V10",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0172",
+  "n": 15,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0175",
+  "n": 15,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V14",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0177",
+  "n": 15,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V14"
+   ],
+   [
+    "V11",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0182",
+  "n": 15,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V3",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0183",
+  "n": 15,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 5,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0189",
+  "n": 15,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0260",
+  "n": 20,
+  "x": [
+   "V18"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0276",
+  "n": 20,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V13",
+    "V8"
+   ],
+   [
+    "V19",
+    "V5"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0291",
+  "n": 20,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0372",
+  "n": 30,
+  "x": [
+   "V27"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V27"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0398",
+  "n": 30,
+  "x": [
+   "V23"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0452",
+  "n": 40,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V21"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V24",
+    "V3"
+   ],
+   [
+    "V3",
+    "V30"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0461",
+  "n": 40,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V3"
+  ],
+  "status": "no formula"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0480",
+  "n": 40,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V26"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 13,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0486",
+  "n": 40,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0550",
+  "n": 50,
+  "x": [
+   "V47"
+  ],
+  "y": [
+   "V42"
+  ],
+  "scope": "ancestral",
+  "n_scope": 31,
+  "k_scope": 24,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0554",
+  "n": 50,
+  "x": [
+   "V26"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V23",
+    "V26"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0557",
+  "n": 50,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 18,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0566",
+  "n": 50,
+  "x": [
+   "V19"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0568",
+  "n": 50,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 26,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0573",
+  "n": 50,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V43"
+  ],
+  "scope": "ancestral",
+  "n_scope": 25,
+  "k_scope": 15,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0586",
+  "n": 50,
+  "x": [
+   "V48"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V14",
+    "V48"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0594",
+  "n": 50,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V23"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 14,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0596",
+  "n": 50,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 61,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R2",
+  "id": "sf-0597",
+  "n": 50,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V43"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V7"
+   ],
+   [
+    "V35",
+    "V4"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0028",
+  "n": 30,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V16"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 15,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0034",
+  "n": 30,
+  "x": [
+   "V18"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0125",
+  "n": 30,
+  "x": [
+   "V5",
+   "V26"
+  ],
+  "y": [
+   "V16"
+  ],
+  "scope": "full",
+  "n_scope": 30,
+  "k_scope": 32,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0143",
+  "n": 30,
+  "x": [
+   "V6",
+   "V18"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 12,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V10"
+   ],
+   [
+    "V0",
+    "V21"
+   ],
+   [
+    "V0",
+    "V25"
+   ],
+   [
+    "V1",
+    "V23"
+   ],
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V10",
+    "V2"
+   ],
+   [
+    "V13",
+    "V28"
+   ],
+   [
+    "V18",
+    "V23"
+   ],
+   [
+    "V18",
+    "V28"
+   ],
+   [
+    "V21",
+    "V3"
+   ],
+   [
+    "V23",
+    "V5"
+   ],
+   [
+    "V28",
+    "V3"
+   ]
+  ],
+  "size": 12,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0145",
+  "n": 30,
+  "x": [
+   "V13",
+   "V14"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 15,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V16"
+   ],
+   [
+    "V0",
+    "V25"
+   ],
+   [
+    "V0",
+    "V26"
+   ],
+   [
+    "V12",
+    "V25"
+   ],
+   [
+    "V14",
+    "V23"
+   ],
+   [
+    "V14",
+    "V9"
+   ],
+   [
+    "V15",
+    "V19"
+   ],
+   [
+    "V19",
+    "V26"
+   ],
+   [
+    "V20",
+    "V7"
+   ],
+   [
+    "V23",
+    "V27"
+   ],
+   [
+    "V23",
+    "V28"
+   ],
+   [
+    "V26",
+    "V29"
+   ],
+   [
+    "V26",
+    "V9"
+   ]
+  ],
+  "size": 13,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0146",
+  "n": 30,
+  "x": [
+   "V12",
+   "V16"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 23,
+  "k_scope": 20,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0181",
+  "n": 30,
+  "x": [
+   "V3",
+   "V14"
+  ],
+  "y": [
+   "V17",
+   "V18"
+  ],
+  "scope": "full",
+  "n_scope": 30,
+  "k_scope": 31,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0238",
+  "n": 50,
+  "x": [
+   "V27"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 54,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0249",
+  "n": 50,
+  "x": [
+   "V40"
+  ],
+  "y": [
+   "V48"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 37,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0296",
+  "n": 50,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V0",
+   "V30"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 54,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0334",
+  "n": 50,
+  "x": [
+   "V14",
+   "V47"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 31,
+  "k_scope": 20,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0337",
+  "n": 50,
+  "x": [
+   "V12",
+   "V46"
+  ],
+  "y": [
+   "V30"
+  ],
+  "scope": "ancestral",
+  "n_scope": 33,
+  "k_scope": 7,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0348",
+  "n": 50,
+  "x": [
+   "V20",
+   "V23"
+  ],
+  "y": [
+   "V48"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 60,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0378",
+  "n": 50,
+  "x": [
+   "V37",
+   "V49"
+  ],
+  "y": [
+   "V14",
+   "V35"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 56,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0381",
+  "n": 50,
+  "x": [
+   "V25",
+   "V49"
+  ],
+  "y": [
+   "V21",
+   "V34"
+  ],
+  "scope": "ancestral",
+  "n_scope": 27,
+  "k_scope": 18,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0383",
+  "n": 50,
+  "x": [
+   "V25",
+   "V40"
+  ],
+  "y": [
+   "V21",
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 12,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V11",
+    "V48"
+   ],
+   [
+    "V16",
+    "V2"
+   ],
+   [
+    "V16",
+    "V39"
+   ],
+   [
+    "V17",
+    "V24"
+   ],
+   [
+    "V2",
+    "V26"
+   ],
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V21",
+    "V45"
+   ],
+   [
+    "V23",
+    "V38"
+   ],
+   [
+    "V23",
+    "V47"
+   ],
+   [
+    "V23",
+    "V9"
+   ],
+   [
+    "V26",
+    "V47"
+   ],
+   [
+    "V38",
+    "V40"
+   ]
+  ],
+  "size": 12,
+  "all_touch_x": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R3",
+  "id": "hard-0393",
+  "n": 50,
+  "x": [
+   "V22",
+   "V39"
+  ],
+  "y": [
+   "V6",
+   "V42"
+  ],
+  "scope": "ancestral",
+  "n_scope": 28,
+  "k_scope": 12,
+  "status": "too large"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R4",
+  "id": "random-0071",
+  "n": 5,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "full",
+  "n_scope": 5,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V3"
+   ],
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V2",
+    "V4"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R4",
+  "id": "random-0398",
+  "n": 13,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V7",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R5",
+  "id": "published-0522",
+  "n": 5,
+  "x": [
+   "DuctFlow"
+  ],
+  "y": [
+   "LowerBodyO2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R5",
+  "id": "random-0137",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R5",
+  "id": "random-0182",
+  "n": 7,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R5",
+  "id": "random-0300",
+  "n": 11,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V10",
+    "V6"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R5",
+  "id": "random-0342",
+  "n": 11,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "full",
+  "n_scope": 11,
+  "k_scope": 15,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "run": "R5",
+  "id": "random-0412",
+  "n": 13,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V3",
+    "V8"
+   ],
+   [
+    "V3",
+    "V9"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gpt-5.5-2026-04-23",
+  "run": "R1",
+  "id": "sf-0264",
+  "n": 20,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 12,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V18",
+    "V3"
+   ],
+   [
+    "V3",
+    "V9"
+   ],
+   [
+    "V5",
+    "V9"
+   ],
+   [
+    "V7",
+    "V8"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false
+ },
+ {
+  "model": "gpt-5.5-2026-04-23",
+  "run": "R1",
+  "id": "sf-0596",
+  "n": 50,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 11,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V33"
+   ],
+   [
+    "V13",
+    "V34"
+   ],
+   [
+    "V17",
+    "V37"
+   ],
+   [
+    "V19",
+    "V37"
+   ],
+   [
+    "V22",
+    "V40"
+   ],
+   [
+    "V23",
+    "V31"
+   ],
+   [
+    "V23",
+    "V37"
+   ],
+   [
+    "V25",
+    "V33"
+   ],
+   [
+    "V25",
+    "V7"
+   ],
+   [
+    "V34",
+    "V37"
+   ],
+   [
+    "V34",
+    "V7"
+   ]
+  ],
+  "size": 11,
+  "all_touch_x": false
+ },
+ {
+  "model": "gpt-5.5-2026-04-23",
+  "run": "R2",
+  "id": "sf-0489",
+  "n": 40,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V28",
+    "V38"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "gpt-5.5-2026-04-23",
+  "run": "R2",
+  "id": "sf-0495",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 8,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V14",
+    "V26"
+   ],
+   [
+    "V25",
+    "V26"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false
+ },
+ {
+  "model": "gpt-5.5-2026-04-23",
+  "run": "R2",
+  "id": "sf-0592",
+  "n": 50,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "gpt-5.5-2026-04-23",
+  "run": "R3",
+  "id": "hard-0229",
+  "n": 50,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 25,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "run": "R1",
+  "id": "sf-0172",
+  "n": 15,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "run": "R1",
+  "id": "sf-0576",
+  "n": 50,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V43"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 49,
+  "status": "too large"
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "run": "R3",
+  "id": "hard-0095",
+  "n": 30,
+  "x": [
+   "V13"
+  ],
+  "y": [
+   "V12",
+   "V26"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 15,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V11"
+   ],
+   [
+    "V1",
+    "V19"
+   ],
+   [
+    "V11",
+    "V14"
+   ],
+   [
+    "V13",
+    "V7"
+   ],
+   [
+    "V16",
+    "V17"
+   ],
+   [
+    "V16",
+    "V20"
+   ],
+   [
+    "V16",
+    "V22"
+   ],
+   [
+    "V16",
+    "V8"
+   ],
+   [
+    "V18",
+    "V20"
+   ],
+   [
+    "V18",
+    "V7"
+   ],
+   [
+    "V20",
+    "V7"
+   ],
+   [
+    "V23",
+    "V26"
+   ],
+   [
+    "V23",
+    "V9"
+   ]
+  ],
+  "size": 13,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "published-0510",
+  "n": 4,
+  "x": [
+   "CardiacMixing"
+  ],
+  "y": [
+   "LowerBodyO2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "CardiacMixing",
+    "HypDistrib"
+   ],
+   [
+    "CardiacMixing",
+    "HypoxiaInO2"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "published-0589",
+  "n": 6,
+  "x": [
+   "Steatosis"
+  ],
+  "y": [
+   "hepatomegaly"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "THepatitis",
+    "hepatomegaly"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0042",
+  "n": 5,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0046",
+  "n": 5,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0067",
+  "n": 5,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0088",
+  "n": 5,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 3,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0117",
+  "n": 7,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0133",
+  "n": 7,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0140",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0141",
+  "n": 7,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0143",
+  "n": 7,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0159",
+  "n": 7,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0163",
+  "n": 7,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0165",
+  "n": 7,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0167",
+  "n": 7,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0171",
+  "n": 7,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0176",
+  "n": 7,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ],
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0178",
+  "n": 7,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0182",
+  "n": 7,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "full",
+  "n_scope": 7,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0210",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V2"
+   ],
+   [
+    "V3",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0211",
+  "n": 9,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0214",
+  "n": 9,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V2",
+    "V7"
+   ],
+   [
+    "V2",
+    "V8"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0231",
+  "n": 9,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0236",
+  "n": 9,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0237",
+  "n": 9,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0251",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "full",
+  "n_scope": 9,
+  "k_scope": 18,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V4",
+    "V6"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V8"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0270",
+  "n": 9,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V7",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0271",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V5"
+   ],
+   [
+    "V4",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0273",
+  "n": 9,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "full",
+  "n_scope": 9,
+  "k_scope": 12,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V2"
+   ],
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V2",
+    "V7"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0313",
+  "n": 11,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0329",
+  "n": 11,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V4"
+   ],
+   [
+    "V3",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0343",
+  "n": 11,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "full",
+  "n_scope": 11,
+  "k_scope": 18,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V8"
+   ],
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V3",
+    "V8"
+   ],
+   [
+    "V4",
+    "V6"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V4",
+    "V8"
+   ],
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 7,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0360",
+  "n": 11,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V10"
+   ],
+   [
+    "V10",
+    "V2"
+   ],
+   [
+    "V10",
+    "V7"
+   ],
+   [
+    "V10",
+    "V8"
+   ],
+   [
+    "V6",
+    "V7"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0371",
+  "n": 11,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 16,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0373",
+  "n": 11,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V10",
+    "V4"
+   ],
+   [
+    "V4",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0391",
+  "n": 13,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0398",
+  "n": 13,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "full",
+  "n_scope": 13,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V11"
+   ],
+   [
+    "V7",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0401",
+  "n": 13,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0403",
+  "n": 13,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "full",
+  "n_scope": 13,
+  "k_scope": 13,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0412",
+  "n": 13,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V3",
+    "V8"
+   ],
+   [
+    "V3",
+    "V9"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0414",
+  "n": 13,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0425",
+  "n": 13,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V12"
+   ],
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V10",
+    "V12"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0433",
+  "n": 13,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "full",
+  "n_scope": 13,
+  "k_scope": 20,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V11",
+    "V7"
+   ],
+   [
+    "V12",
+    "V5"
+   ],
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V2",
+    "V8"
+   ],
+   [
+    "V3",
+    "V4"
+   ],
+   [
+    "V3",
+    "V5"
+   ],
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V3",
+    "V7"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V6",
+    "V8"
+   ],
+   [
+    "V6",
+    "V9"
+   ]
+  ],
+  "size": 11,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R5",
+  "id": "random-0448",
+  "n": 13,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 22,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V4"
+   ],
+   [
+    "V10",
+    "V6"
+   ],
+   [
+    "V2",
+    "V9"
+   ],
+   [
+    "V4",
+    "V5"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V4",
+    "V8"
+   ],
+   [
+    "V4",
+    "V9"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V7"
+   ],
+   [
+    "V5",
+    "V9"
+   ],
+   [
+    "V7",
+    "V9"
+   ]
+  ],
+  "size": 11,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0053",
+  "n": 10,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "full",
+  "n_scope": 10,
+  "k_scope": 10,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V7"
+   ],
+   [
+    "V4",
+    "V5"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0065",
+  "n": 10,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 5,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0071",
+  "n": 10,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0073",
+  "n": 10,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0075",
+  "n": 10,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0080",
+  "n": 10,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "full",
+  "n_scope": 10,
+  "k_scope": 13,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V2",
+    "V8"
+   ],
+   [
+    "V2",
+    "V9"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0089",
+  "n": 10,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "full",
+  "n_scope": 10,
+  "k_scope": 15,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V7"
+   ],
+   [
+    "V1",
+    "V5"
+   ],
+   [
+    "V1",
+    "V7"
+   ],
+   [
+    "V1",
+    "V9"
+   ],
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0092",
+  "n": 10,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "full",
+  "n_scope": 10,
+  "k_scope": 20,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V0",
+    "V3"
+   ],
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V3",
+    "V5"
+   ],
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V3",
+    "V7"
+   ],
+   [
+    "V5",
+    "V9"
+   ],
+   [
+    "V6",
+    "V8"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 8,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0093",
+  "n": 10,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 5,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0156",
+  "n": 15,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V12"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0157",
+  "n": 15,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 13,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V14",
+    "V6"
+   ],
+   [
+    "V4",
+    "V6"
+   ],
+   [
+    "V5",
+    "V7"
+   ],
+   [
+    "V5",
+    "V9"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0158",
+  "n": 15,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0159",
+  "n": 15,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0161",
+  "n": 15,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0177",
+  "n": 15,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0179",
+  "n": 15,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0182",
+  "n": 15,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V2",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0188",
+  "n": 15,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 11,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V10",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0189",
+  "n": 15,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0191",
+  "n": 15,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V8"
+   ],
+   [
+    "V12",
+    "V4"
+   ],
+   [
+    "V13",
+    "V4"
+   ],
+   [
+    "V14",
+    "V8"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0250",
+  "n": 20,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V1"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0251",
+  "n": 20,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 11,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V17",
+    "V5"
+   ],
+   [
+    "V18",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0254",
+  "n": 20,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 11,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0257",
+  "n": 20,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 10,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V2"
+   ],
+   [
+    "V0",
+    "V4"
+   ],
+   [
+    "V0",
+    "V9"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0260",
+  "n": 20,
+  "x": [
+   "V18"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V7"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0263",
+  "n": 20,
+  "x": [
+   "V16"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 12,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V16",
+    "V5"
+   ],
+   [
+    "V16",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0264",
+  "n": 20,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 12,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V18",
+    "V3"
+   ],
+   [
+    "V3",
+    "V9"
+   ],
+   [
+    "V5",
+    "V9"
+   ],
+   [
+    "V7",
+    "V8"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0265",
+  "n": 20,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0267",
+  "n": 20,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V19"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 12,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0271",
+  "n": 20,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "full",
+  "n_scope": 20,
+  "k_scope": 26,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V5"
+   ],
+   [
+    "V10",
+    "V14"
+   ],
+   [
+    "V10",
+    "V16"
+   ],
+   [
+    "V10",
+    "V6"
+   ],
+   [
+    "V11",
+    "V13"
+   ],
+   [
+    "V11",
+    "V15"
+   ],
+   [
+    "V11",
+    "V17"
+   ],
+   [
+    "V11",
+    "V2"
+   ],
+   [
+    "V11",
+    "V3"
+   ],
+   [
+    "V11",
+    "V6"
+   ],
+   [
+    "V12",
+    "V2"
+   ],
+   [
+    "V12",
+    "V5"
+   ],
+   [
+    "V12",
+    "V7"
+   ],
+   [
+    "V13",
+    "V4"
+   ],
+   [
+    "V13",
+    "V6"
+   ],
+   [
+    "V14",
+    "V7"
+   ],
+   [
+    "V17",
+    "V18"
+   ],
+   [
+    "V19",
+    "V3"
+   ],
+   [
+    "V19",
+    "V7"
+   ],
+   [
+    "V2",
+    "V9"
+   ],
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V7",
+    "V8"
+   ],
+   [
+    "V7",
+    "V9"
+   ]
+  ],
+  "size": 24,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0276",
+  "n": 20,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V13",
+    "V19"
+   ],
+   [
+    "V13",
+    "V8"
+   ],
+   [
+    "V17",
+    "V19"
+   ],
+   [
+    "V19",
+    "V5"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0280",
+  "n": 20,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V13",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0283",
+  "n": 20,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V14",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0285",
+  "n": 20,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V16"
+   ],
+   [
+    "V11",
+    "V5"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0290",
+  "n": 20,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V13",
+    "V2"
+   ],
+   [
+    "V15",
+    "V18"
+   ],
+   [
+    "V18",
+    "V7"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0296",
+  "n": 20,
+  "x": [
+   "V17"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V13",
+    "V17"
+   ],
+   [
+    "V6",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0297",
+  "n": 20,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0299",
+  "n": 20,
+  "x": [
+   "V18"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V18",
+    "V5"
+   ],
+   [
+    "V18",
+    "V7"
+   ],
+   [
+    "V18",
+    "V9"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0354",
+  "n": 30,
+  "x": [
+   "V26"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0356",
+  "n": 30,
+  "x": [
+   "V26"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "full",
+  "n_scope": 30,
+  "k_scope": 30,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0359",
+  "n": 30,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V21"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V13",
+    "V4"
+   ],
+   [
+    "V3",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0364",
+  "n": 30,
+  "x": [
+   "V20"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V20",
+    "V26"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0367",
+  "n": 30,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0368",
+  "n": 30,
+  "x": [
+   "V26"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 19,
+  "k_scope": 13,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0369",
+  "n": 30,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0371",
+  "n": 30,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 14,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0372",
+  "n": 30,
+  "x": [
+   "V27"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "full",
+  "n_scope": 30,
+  "k_scope": 39,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0373",
+  "n": 30,
+  "x": [
+   "V18"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V21"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0377",
+  "n": 30,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V15",
+    "V16"
+   ],
+   [
+    "V15",
+    "V28"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0381",
+  "n": 30,
+  "x": [
+   "V18"
+  ],
+  "y": [
+   "V16"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 14,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V18",
+    "V25"
+   ],
+   [
+    "V19",
+    "V2"
+   ],
+   [
+    "V19",
+    "V7"
+   ],
+   [
+    "V19",
+    "V8"
+   ],
+   [
+    "V2",
+    "V29"
+   ],
+   [
+    "V21",
+    "V25"
+   ],
+   [
+    "V25",
+    "V29"
+   ],
+   [
+    "V4",
+    "V5"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 9,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0386",
+  "n": 30,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 18,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V15"
+   ],
+   [
+    "V1",
+    "V17"
+   ],
+   [
+    "V1",
+    "V20"
+   ],
+   [
+    "V10",
+    "V19"
+   ],
+   [
+    "V11",
+    "V19"
+   ],
+   [
+    "V11",
+    "V20"
+   ],
+   [
+    "V15",
+    "V7"
+   ],
+   [
+    "V16",
+    "V20"
+   ],
+   [
+    "V16",
+    "V7"
+   ],
+   [
+    "V17",
+    "V25"
+   ],
+   [
+    "V20",
+    "V24"
+   ],
+   [
+    "V20",
+    "V27"
+   ],
+   [
+    "V20",
+    "V29"
+   ],
+   [
+    "V23",
+    "V29"
+   ],
+   [
+    "V24",
+    "V25"
+   ],
+   [
+    "V25",
+    "V4"
+   ],
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 17,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0387",
+  "n": 30,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V24",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0388",
+  "n": 30,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V23"
+   ],
+   [
+    "V23",
+    "V24"
+   ],
+   [
+    "V25",
+    "V5"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0389",
+  "n": 30,
+  "x": [
+   "V17"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V4",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0390",
+  "n": 30,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "full",
+  "n_scope": 30,
+  "k_scope": 35,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0392",
+  "n": 30,
+  "x": [
+   "V25"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 16,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V14",
+    "V4"
+   ],
+   [
+    "V15",
+    "V18"
+   ],
+   [
+    "V17",
+    "V26"
+   ],
+   [
+    "V18",
+    "V20"
+   ],
+   [
+    "V18",
+    "V29"
+   ],
+   [
+    "V2",
+    "V26"
+   ],
+   [
+    "V20",
+    "V25"
+   ],
+   [
+    "V25",
+    "V26"
+   ],
+   [
+    "V25",
+    "V4"
+   ],
+   [
+    "V28",
+    "V29"
+   ],
+   [
+    "V29",
+    "V3"
+   ]
+  ],
+  "size": 11,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0393",
+  "n": 30,
+  "x": [
+   "V27"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0395",
+  "n": 30,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V25",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0397",
+  "n": 30,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V15",
+    "V25"
+   ],
+   [
+    "V27",
+    "V28"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0398",
+  "n": 30,
+  "x": [
+   "V23"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V23",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0450",
+  "n": 40,
+  "x": [
+   "V37"
+  ],
+  "y": [
+   "V33"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 39,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0453",
+  "n": 40,
+  "x": [
+   "V25"
+  ],
+  "y": [
+   "V23"
+  ],
+  "scope": "ancestral",
+  "n_scope": 27,
+  "k_scope": 18,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0455",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0458",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 23,
+  "k_scope": 17,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0459",
+  "n": 40,
+  "x": [
+   "V17"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 47,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0461",
+  "n": 40,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V24",
+    "V28"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0462",
+  "n": 40,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 41,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0463",
+  "n": 40,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V16"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0470",
+  "n": 40,
+  "x": [
+   "V34"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 12,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V34"
+   ],
+   [
+    "V23",
+    "V34"
+   ],
+   [
+    "V23",
+    "V9"
+   ],
+   [
+    "V28",
+    "V33"
+   ],
+   [
+    "V29",
+    "V35"
+   ],
+   [
+    "V29",
+    "V7"
+   ],
+   [
+    "V3",
+    "V31"
+   ],
+   [
+    "V31",
+    "V7"
+   ]
+  ],
+  "size": 8,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0472",
+  "n": 40,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V18"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V18",
+    "V31"
+   ],
+   [
+    "V2",
+    "V31"
+   ],
+   [
+    "V28",
+    "V31"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0473",
+  "n": 40,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V37"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 13,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0474",
+  "n": 40,
+  "x": [
+   "V16"
+  ],
+  "y": [
+   "V27"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 12,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V15",
+    "V16"
+   ],
+   [
+    "V19",
+    "V36"
+   ],
+   [
+    "V20",
+    "V35"
+   ],
+   [
+    "V22",
+    "V27"
+   ],
+   [
+    "V25",
+    "V34"
+   ],
+   [
+    "V30",
+    "V34"
+   ],
+   [
+    "V34",
+    "V37"
+   ],
+   [
+    "V35",
+    "V37"
+   ]
+  ],
+  "size": 8,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0475",
+  "n": 40,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V3",
+    "V38"
+   ],
+   [
+    "V36",
+    "V37"
+   ],
+   [
+    "V36",
+    "V7"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0476",
+  "n": 40,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 13,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0477",
+  "n": 40,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V37"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V24",
+    "V28"
+   ],
+   [
+    "V28",
+    "V38"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0479",
+  "n": 40,
+  "x": [
+   "V32"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0481",
+  "n": 40,
+  "x": [
+   "V32"
+  ],
+  "y": [
+   "V33"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0486",
+  "n": 40,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 40,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0487",
+  "n": 40,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0489",
+  "n": 40,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 50,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0491",
+  "n": 40,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 8,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V20",
+    "V3"
+   ],
+   [
+    "V27",
+    "V28"
+   ],
+   [
+    "V33",
+    "V6"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0495",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V26"
+   ],
+   [
+    "V11",
+    "V30"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0496",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 45,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0498",
+  "n": 40,
+  "x": [
+   "V32"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V21",
+    "V32"
+   ],
+   [
+    "V22",
+    "V32"
+   ],
+   [
+    "V28",
+    "V38"
+   ],
+   [
+    "V3",
+    "V5"
+   ],
+   [
+    "V39",
+    "V9"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0551",
+  "n": 50,
+  "x": [
+   "V20"
+  ],
+  "y": [
+   "V46"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0552",
+  "n": 50,
+  "x": [
+   "V45"
+  ],
+  "y": [
+   "V26"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 6,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V41",
+    "V45"
+   ],
+   [
+    "V45",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0557",
+  "n": 50,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 55,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0560",
+  "n": 50,
+  "x": [
+   "V36"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 26,
+  "k_scope": 12,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0562",
+  "n": 50,
+  "x": [
+   "V29"
+  ],
+  "y": [
+   "V46"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V29",
+    "V41"
+   ],
+   [
+    "V29",
+    "V47"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0563",
+  "n": 50,
+  "x": [
+   "V40"
+  ],
+  "y": [
+   "V36"
+  ],
+  "scope": "ancestral",
+  "n_scope": 19,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0565",
+  "n": 50,
+  "x": [
+   "V48"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 9,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V22",
+    "V3"
+   ],
+   [
+    "V22",
+    "V48"
+   ],
+   [
+    "V22",
+    "V5"
+   ],
+   [
+    "V23",
+    "V7"
+   ],
+   [
+    "V3",
+    "V31"
+   ],
+   [
+    "V3",
+    "V37"
+   ],
+   [
+    "V35",
+    "V5"
+   ]
+  ],
+  "size": 7,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0566",
+  "n": 50,
+  "x": [
+   "V19"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0567",
+  "n": 50,
+  "x": [
+   "V20"
+  ],
+  "y": [
+   "V27"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 11,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0568",
+  "n": 50,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 26,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0570",
+  "n": 50,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V28"
+   ],
+   [
+    "V18",
+    "V28"
+   ],
+   [
+    "V19",
+    "V29"
+   ],
+   [
+    "V29",
+    "V34"
+   ],
+   [
+    "V32",
+    "V9"
+   ],
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 6,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0571",
+  "n": 50,
+  "x": [
+   "V17"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 26,
+  "k_scope": 13,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0572",
+  "n": 50,
+  "x": [
+   "V42"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0575",
+  "n": 50,
+  "x": [
+   "V47"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V30",
+    "V47"
+   ],
+   [
+    "V47",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0576",
+  "n": 50,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V43"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0579",
+  "n": 50,
+  "x": [
+   "V46"
+  ],
+  "y": [
+   "V21"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 13,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0580",
+  "n": 50,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V23"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V21",
+    "V38"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0587",
+  "n": 50,
+  "x": [
+   "V23"
+  ],
+  "y": [
+   "V40"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 11,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V24"
+   ],
+   [
+    "V15",
+    "V40"
+   ],
+   [
+    "V17",
+    "V48"
+   ],
+   [
+    "V23",
+    "V26"
+   ],
+   [
+    "V23",
+    "V42"
+   ],
+   [
+    "V24",
+    "V4"
+   ],
+   [
+    "V26",
+    "V33"
+   ],
+   [
+    "V26",
+    "V40"
+   ],
+   [
+    "V31",
+    "V33"
+   ],
+   [
+    "V31",
+    "V7"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0589",
+  "n": 50,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0590",
+  "n": 50,
+  "x": [
+   "V40"
+  ],
+  "y": [
+   "V16"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0592",
+  "n": 50,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0593",
+  "n": 50,
+  "x": [
+   "V26"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 45,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "run": "R6",
+  "id": "sf-0594",
+  "n": 50,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V23"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 14,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "published-0500",
+  "n": 4,
+  "x": [
+   "either"
+  ],
+  "y": [
+   "dysp"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "dysp",
+    "either"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "published-0519",
+  "n": 4,
+  "x": [
+   "LungParench"
+  ],
+  "y": [
+   "LowerBodyO2"
+  ],
+  "status": "no formula"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "published-0527",
+  "n": 5,
+  "x": [
+   "CardiacMixing"
+  ],
+  "y": [
+   "LowerBodyO2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "CardiacMixing",
+    "HypoxiaInO2"
+   ],
+   [
+    "DuctFlow",
+    "HypoxiaInO2"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "published-0542",
+  "n": 14,
+  "x": [
+   "DrivQuality"
+  ],
+  "y": [
+   "PropCost"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 37,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "Antilock",
+    "DrivQuality"
+   ],
+   [
+    "CarValue",
+    "DrivQuality"
+   ],
+   [
+    "CarValue",
+    "DrivingSkill"
+   ],
+   [
+    "CarValue",
+    "HomeBase"
+   ],
+   [
+    "CarValue",
+    "MakeModel"
+   ],
+   [
+    "CarValue",
+    "RuggedAuto"
+   ],
+   [
+    "CarValue",
+    "SeniorTrain"
+   ],
+   [
+    "CarValue",
+    "Theft"
+   ],
+   [
+    "DrivQuality",
+    "DrivingSkill"
+   ],
+   [
+    "DrivQuality",
+    "HomeBase"
+   ],
+   [
+    "DrivQuality",
+    "MakeModel"
+   ],
+   [
+    "DrivQuality",
+    "RuggedAuto"
+   ],
+   [
+    "DrivQuality",
+    "SeniorTrain"
+   ],
+   [
+    "DrivQuality",
+    "Theft"
+   ],
+   [
+    "DrivingSkill",
+    "HomeBase"
+   ],
+   [
+    "DrivingSkill",
+    "MakeModel"
+   ],
+   [
+    "DrivingSkill",
+    "RuggedAuto"
+   ],
+   [
+    "DrivingSkill",
+    "SeniorTrain"
+   ],
+   [
+    "DrivingSkill",
+    "Theft"
+   ],
+   [
+    "HomeBase",
+    "MakeModel"
+   ],
+   [
+    "HomeBase",
+    "RuggedAuto"
+   ],
+   [
+    "HomeBase",
+    "SeniorTrain"
+   ],
+   [
+    "HomeBase",
+    "Theft"
+   ],
+   [
+    "MakeModel",
+    "RuggedAuto"
+   ],
+   [
+    "MakeModel",
+    "SeniorTrain"
+   ],
+   [
+    "MakeModel",
+    "Theft"
+   ],
+   [
+    "RuggedAuto",
+    "SeniorTrain"
+   ],
+   [
+    "RuggedAuto",
+    "Theft"
+   ],
+   [
+    "SeniorTrain",
+    "Theft"
+   ]
+  ],
+  "size": 29,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "published-0564",
+  "n": 16,
+  "x": [
+   "VENTLUNG"
+  ],
+  "y": [
+   "HRBP"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "published-0573",
+  "n": 18,
+  "x": [
+   "VENTLUNG"
+  ],
+  "y": [
+   "HRBP"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "published-0575",
+  "n": 18,
+  "x": [
+   "VENTLUNG"
+  ],
+  "y": [
+   "HREKG"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "SHUNT",
+    "VENTLUNG"
+   ],
+   [
+    "VENTALV",
+    "VENTLUNG"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "published-0589",
+  "n": 6,
+  "x": [
+   "Steatosis"
+  ],
+  "y": [
+   "hepatomegaly"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "THepatitis",
+    "hepatomegaly"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0042",
+  "n": 5,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0043",
+  "n": 5,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0046",
+  "n": 5,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0063",
+  "n": 5,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0067",
+  "n": 5,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0068",
+  "n": 5,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "full",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0088",
+  "n": 5,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 3,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0116",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0118",
+  "n": 7,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 3,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0120",
+  "n": 7,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0140",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0142",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V1"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0146",
+  "n": 7,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "full",
+  "n_scope": 7,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0159",
+  "n": 7,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0161",
+  "n": 7,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V2"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0163",
+  "n": 7,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0167",
+  "n": 7,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0171",
+  "n": 7,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V4",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0176",
+  "n": 7,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ],
+   [
+    "V1",
+    "V4"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0182",
+  "n": 7,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0206",
+  "n": 9,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 1,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0207",
+  "n": 9,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0210",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V2"
+   ],
+   [
+    "V3",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0236",
+  "n": 9,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V4"
+   ],
+   [
+    "V3",
+    "V5"
+   ],
+   [
+    "V3",
+    "V8"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0251",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0252",
+  "n": 9,
+  "x": [
+   "V5"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V5"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0264",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0270",
+  "n": 9,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V7",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0271",
+  "n": 9,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V4",
+    "V5"
+   ],
+   [
+    "V4",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0274",
+  "n": 9,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V4"
+   ],
+   [
+    "V4",
+    "V5"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0304",
+  "n": 11,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V6",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0313",
+  "n": 11,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0336",
+  "n": 11,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "full",
+  "n_scope": 11,
+  "k_scope": 15,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0340",
+  "n": 11,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "full",
+  "n_scope": 11,
+  "k_scope": 21,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V5"
+   ],
+   [
+    "V3",
+    "V8"
+   ],
+   [
+    "V4",
+    "V5"
+   ],
+   [
+    "V4",
+    "V6"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V7"
+   ],
+   [
+    "V5",
+    "V8"
+   ],
+   [
+    "V7",
+    "V9"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0343",
+  "n": 11,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "full",
+  "n_scope": 11,
+  "k_scope": 18,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V8"
+   ],
+   [
+    "V3",
+    "V6"
+   ],
+   [
+    "V3",
+    "V8"
+   ],
+   [
+    "V4",
+    "V6"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V4",
+    "V8"
+   ],
+   [
+    "V5",
+    "V6"
+   ]
+  ],
+  "size": 7,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0344",
+  "n": 11,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V6",
+    "V7"
+   ],
+   [
+    "V6",
+    "V9"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0349",
+  "n": 11,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V4"
+   ],
+   [
+    "V0",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0364",
+  "n": 11,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "full",
+  "n_scope": 11,
+  "k_scope": 16,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V2"
+   ],
+   [
+    "V2",
+    "V7"
+   ],
+   [
+    "V2",
+    "V9"
+   ],
+   [
+    "V3",
+    "V9"
+   ],
+   [
+    "V7",
+    "V8"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0398",
+  "n": 13,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V7",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0399",
+  "n": 13,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 10,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V2",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0405",
+  "n": 13,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0414",
+  "n": 13,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V2",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0425",
+  "n": 13,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V4"
+   ],
+   [
+    "V4",
+    "V5"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0433",
+  "n": 13,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 11,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V9"
+   ],
+   [
+    "V12",
+    "V5"
+   ],
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V2",
+    "V8"
+   ],
+   [
+    "V3",
+    "V5"
+   ],
+   [
+    "V3",
+    "V7"
+   ]
+  ],
+  "size": 6,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R5",
+  "id": "random-0441",
+  "n": 13,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 4,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V10",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0050",
+  "n": 10,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "full",
+  "n_scope": 10,
+  "k_scope": 13,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0053",
+  "n": 10,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0057",
+  "n": 10,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 10,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V6",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0066",
+  "n": 10,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0067",
+  "n": 10,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0073",
+  "n": 10,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "full",
+  "n_scope": 10,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V5"
+   ],
+   [
+    "V1",
+    "V7"
+   ],
+   [
+    "V2",
+    "V5"
+   ],
+   [
+    "V2",
+    "V9"
+   ],
+   [
+    "V4",
+    "V7"
+   ]
+  ],
+  "size": 5,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0075",
+  "n": 10,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0089",
+  "n": 10,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V9"
+   ],
+   [
+    "V5",
+    "V9"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0090",
+  "n": 10,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0098",
+  "n": 10,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0099",
+  "n": 10,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V3"
+   ],
+   [
+    "V3",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0156",
+  "n": 15,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V12"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0158",
+  "n": 15,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0159",
+  "n": 15,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0161",
+  "n": 15,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0167",
+  "n": 15,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 8,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0171",
+  "n": 15,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 12,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V7"
+   ],
+   [
+    "V3",
+    "V8"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0173",
+  "n": 15,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 13,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V1",
+    "V8"
+   ],
+   [
+    "V13",
+    "V7"
+   ],
+   [
+    "V2",
+    "V4"
+   ],
+   [
+    "V4",
+    "V7"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0175",
+  "n": 15,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V14",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0177",
+  "n": 15,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "full",
+  "n_scope": 15,
+  "k_scope": 14,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V7"
+   ],
+   [
+    "V11",
+    "V9"
+   ],
+   [
+    "V12",
+    "V6"
+   ],
+   [
+    "V12",
+    "V7"
+   ],
+   [
+    "V13",
+    "V3"
+   ],
+   [
+    "V3",
+    "V4"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 7,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0179",
+  "n": 15,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "full",
+  "n_scope": 15,
+  "k_scope": 17,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V2"
+   ],
+   [
+    "V11",
+    "V5"
+   ],
+   [
+    "V11",
+    "V7"
+   ],
+   [
+    "V12",
+    "V2"
+   ],
+   [
+    "V12",
+    "V4"
+   ],
+   [
+    "V12",
+    "V6"
+   ],
+   [
+    "V13",
+    "V6"
+   ],
+   [
+    "V14",
+    "V5"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V5",
+    "V7"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0181",
+  "n": 15,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 2,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0184",
+  "n": 15,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0189",
+  "n": 15,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "full",
+  "n_scope": 15,
+  "k_scope": 20,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0190",
+  "n": 15,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0191",
+  "n": 15,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V12"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0195",
+  "n": 15,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 5,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0196",
+  "n": 15,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "full",
+  "n_scope": 15,
+  "k_scope": 21,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V7"
+   ],
+   [
+    "V12",
+    "V13"
+   ],
+   [
+    "V12",
+    "V4"
+   ],
+   [
+    "V12",
+    "V6"
+   ],
+   [
+    "V13",
+    "V4"
+   ],
+   [
+    "V14",
+    "V2"
+   ],
+   [
+    "V2",
+    "V3"
+   ],
+   [
+    "V2",
+    "V8"
+   ],
+   [
+    "V3",
+    "V9"
+   ],
+   [
+    "V4",
+    "V6"
+   ],
+   [
+    "V4",
+    "V7"
+   ],
+   [
+    "V5",
+    "V6"
+   ],
+   [
+    "V5",
+    "V9"
+   ],
+   [
+    "V8",
+    "V9"
+   ]
+  ],
+  "size": 14,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0197",
+  "n": 15,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0199",
+  "n": 15,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 17,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0254",
+  "n": 20,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 11,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0257",
+  "n": 20,
+  "x": [
+   "V0"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0259",
+  "n": 20,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0260",
+  "n": 20,
+  "x": [
+   "V18"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V18",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0262",
+  "n": 20,
+  "x": [
+   "V19"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 7,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0263",
+  "n": 20,
+  "x": [
+   "V16"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 12,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V16",
+    "V5"
+   ],
+   [
+    "V16",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0264",
+  "n": 20,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 12,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0265",
+  "n": 20,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V3",
+    "V5"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0273",
+  "n": 20,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0278",
+  "n": 20,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "full",
+  "n_scope": 20,
+  "k_scope": 14,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0279",
+  "n": 20,
+  "x": [
+   "V3"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V16",
+    "V3"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0280",
+  "n": 20,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V13",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0283",
+  "n": 20,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V8"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V14",
+    "V7"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0285",
+  "n": 20,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V16"
+   ],
+   [
+    "V11",
+    "V5"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0290",
+  "n": 20,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V13",
+    "V2"
+   ],
+   [
+    "V15",
+    "V18"
+   ],
+   [
+    "V18",
+    "V7"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0293",
+  "n": 20,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 16,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V12",
+    "V14"
+   ],
+   [
+    "V12",
+    "V17"
+   ],
+   [
+    "V17",
+    "V9"
+   ],
+   [
+    "V19",
+    "V3"
+   ],
+   [
+    "V19",
+    "V8"
+   ],
+   [
+    "V19",
+    "V9"
+   ]
+  ],
+  "size": 6,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0297",
+  "n": 20,
+  "x": [
+   "V8"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V8"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0353",
+  "n": 30,
+  "x": [
+   "V14"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V23",
+    "V29"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0356",
+  "n": 30,
+  "x": [
+   "V26"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 8,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V22",
+    "V26"
+   ],
+   [
+    "V22",
+    "V8"
+   ],
+   [
+    "V7",
+    "V8"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0359",
+  "n": 30,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V21"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 3,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0363",
+  "n": 30,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0364",
+  "n": 30,
+  "x": [
+   "V20"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V20",
+    "V26"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0368",
+  "n": 30,
+  "x": [
+   "V26"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 19,
+  "k_scope": 13,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0369",
+  "n": 30,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V5"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0371",
+  "n": 30,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 14,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0377",
+  "n": 30,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 11,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V15",
+    "V16"
+   ],
+   [
+    "V15",
+    "V28"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0379",
+  "n": 30,
+  "x": [
+   "V2"
+  ],
+  "y": [
+   "V18"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 2,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0382",
+  "n": 30,
+  "x": [
+   "V20"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V16",
+    "V28"
+   ],
+   [
+    "V20",
+    "V7"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0386",
+  "n": 30,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 18,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0387",
+  "n": 30,
+  "x": [
+   "V7"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 5,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0388",
+  "n": 30,
+  "x": [
+   "V15"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "ancestral",
+  "n_scope": 15,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V23"
+   ],
+   [
+    "V23",
+    "V24"
+   ],
+   [
+    "V25",
+    "V5"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0389",
+  "n": 30,
+  "x": [
+   "V17"
+  ],
+  "y": [
+   "V9"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0392",
+  "n": 30,
+  "x": [
+   "V25"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 16,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0395",
+  "n": 30,
+  "x": [
+   "V9"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 6,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V25",
+    "V9"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0398",
+  "n": 30,
+  "x": [
+   "V23"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 9,
+  "k_scope": 3,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V23",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0399",
+  "n": 30,
+  "x": [
+   "V27"
+  ],
+  "y": [
+   "V1"
+  ],
+  "scope": "full",
+  "n_scope": 30,
+  "k_scope": 32,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0450",
+  "n": 40,
+  "x": [
+   "V37"
+  ],
+  "y": [
+   "V33"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 39,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0451",
+  "n": 40,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V11"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 4,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0453",
+  "n": 40,
+  "x": [
+   "V25"
+  ],
+  "y": [
+   "V23"
+  ],
+  "scope": "ancestral",
+  "n_scope": 27,
+  "k_scope": 18,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0455",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "ancestral",
+  "n_scope": 14,
+  "k_scope": 9,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V0",
+    "V18"
+   ],
+   [
+    "V0",
+    "V24"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0456",
+  "n": 40,
+  "x": [
+   "V1"
+  ],
+  "y": [
+   "V28"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V12",
+    "V37"
+   ],
+   [
+    "V15",
+    "V25"
+   ],
+   [
+    "V15",
+    "V37"
+   ],
+   [
+    "V18",
+    "V21"
+   ]
+  ],
+  "size": 4,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0457",
+  "n": 40,
+  "x": [
+   "V36"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0459",
+  "n": 40,
+  "x": [
+   "V17"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 47,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0461",
+  "n": 40,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 44,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0462",
+  "n": 40,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0463",
+  "n": 40,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V16"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 45,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0464",
+  "n": 40,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V25"
+  ],
+  "scope": "ancestral",
+  "n_scope": 7,
+  "k_scope": 2,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V25",
+    "V4"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0470",
+  "n": 40,
+  "x": [
+   "V34"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 12,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0471",
+  "n": 40,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 28,
+  "k_scope": 20,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0473",
+  "n": 40,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V37"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 13,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0474",
+  "n": 40,
+  "x": [
+   "V16"
+  ],
+  "y": [
+   "V27"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 12,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V15",
+    "V16"
+   ],
+   [
+    "V19",
+    "V36"
+   ],
+   [
+    "V20",
+    "V35"
+   ],
+   [
+    "V22",
+    "V27"
+   ],
+   [
+    "V25",
+    "V34"
+   ],
+   [
+    "V30",
+    "V34"
+   ],
+   [
+    "V34",
+    "V37"
+   ],
+   [
+    "V35",
+    "V37"
+   ]
+  ],
+  "size": 8,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0475",
+  "n": 40,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V7"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 39,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0476",
+  "n": 40,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 13,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0477",
+  "n": 40,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V37"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 6,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0479",
+  "n": 40,
+  "x": [
+   "V32"
+  ],
+  "y": [
+   "V15"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 51,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0482",
+  "n": 40,
+  "x": [
+   "V24"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 2,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0489",
+  "n": 40,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 6,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V28",
+    "V38"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0491",
+  "n": 40,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V20"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 8,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V20",
+    "V3"
+   ],
+   [
+    "V27",
+    "V28"
+   ],
+   [
+    "V33",
+    "V6"
+   ]
+  ],
+  "size": 3,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0492",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 25,
+  "k_scope": 22,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0495",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V14"
+  ],
+  "scope": "ancestral",
+  "n_scope": 16,
+  "k_scope": 8,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V11",
+    "V26"
+   ],
+   [
+    "V11",
+    "V30"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0496",
+  "n": 40,
+  "x": [
+   "V11"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "full",
+  "n_scope": 40,
+  "k_scope": 45,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0550",
+  "n": 50,
+  "x": [
+   "V47"
+  ],
+  "y": [
+   "V42"
+  ],
+  "scope": "ancestral",
+  "n_scope": 31,
+  "k_scope": 24,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0551",
+  "n": 50,
+  "x": [
+   "V20"
+  ],
+  "y": [
+   "V46"
+  ],
+  "scope": "ancestral",
+  "n_scope": 17,
+  "k_scope": 7,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V12",
+    "V23"
+   ],
+   [
+    "V20",
+    "V21"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": false,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0552",
+  "n": 50,
+  "x": [
+   "V45"
+  ],
+  "y": [
+   "V26"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 6,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V41",
+    "V45"
+   ],
+   [
+    "V45",
+    "V6"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0555",
+  "n": 50,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V19"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 12,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0557",
+  "n": 50,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V13"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 18,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0560",
+  "n": 50,
+  "x": [
+   "V36"
+  ],
+  "y": [
+   "V6"
+  ],
+  "scope": "ancestral",
+  "n_scope": 26,
+  "k_scope": 12,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0562",
+  "n": 50,
+  "x": [
+   "V29"
+  ],
+  "y": [
+   "V46"
+  ],
+  "scope": "ancestral",
+  "n_scope": 12,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V29",
+    "V41"
+   ],
+   [
+    "V29",
+    "V47"
+   ]
+  ],
+  "size": 2,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0563",
+  "n": 50,
+  "x": [
+   "V40"
+  ],
+  "y": [
+   "V36"
+  ],
+  "scope": "ancestral",
+  "n_scope": 19,
+  "k_scope": 9,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V19",
+    "V46"
+   ],
+   [
+    "V25",
+    "V38"
+   ],
+   [
+    "V3",
+    "V41"
+   ],
+   [
+    "V3",
+    "V47"
+   ],
+   [
+    "V31",
+    "V46"
+   ],
+   [
+    "V40",
+    "V47"
+   ]
+  ],
+  "size": 6,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0565",
+  "n": 50,
+  "x": [
+   "V48"
+  ],
+  "y": [
+   "V3"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 9,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V22",
+    "V3"
+   ],
+   [
+    "V22",
+    "V48"
+   ],
+   [
+    "V22",
+    "V5"
+   ],
+   [
+    "V23",
+    "V7"
+   ],
+   [
+    "V3",
+    "V31"
+   ],
+   [
+    "V3",
+    "V37"
+   ],
+   [
+    "V35",
+    "V5"
+   ]
+  ],
+  "size": 7,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0567",
+  "n": 50,
+  "x": [
+   "V20"
+  ],
+  "y": [
+   "V27"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 11,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0568",
+  "n": 50,
+  "x": [
+   "V4"
+  ],
+  "y": [
+   "V10"
+  ],
+  "scope": "ancestral",
+  "n_scope": 26,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0570",
+  "n": 50,
+  "x": [
+   "V28"
+  ],
+  "y": [
+   "V4"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0572",
+  "n": 50,
+  "x": [
+   "V42"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 9,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0573",
+  "n": 50,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V43"
+  ],
+  "scope": "full",
+  "n_scope": 50,
+  "k_scope": 55,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0574",
+  "n": 50,
+  "x": [
+   "V22"
+  ],
+  "y": [
+   "V19"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 10,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0575",
+  "n": 50,
+  "x": [
+   "V47"
+  ],
+  "y": [
+   "V24"
+  ],
+  "scope": "ancestral",
+  "n_scope": 10,
+  "k_scope": 5,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V47",
+    "V6"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0576",
+  "n": 50,
+  "x": [
+   "V6"
+  ],
+  "y": [
+   "V43"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0579",
+  "n": 50,
+  "x": [
+   "V46"
+  ],
+  "y": [
+   "V21"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 13,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0580",
+  "n": 50,
+  "x": [
+   "V38"
+  ],
+  "y": [
+   "V23"
+  ],
+  "scope": "ancestral",
+  "n_scope": 13,
+  "k_scope": 4,
+  "status": "valid under assumption",
+  "assumed_absent": [
+   [
+    "V21",
+    "V38"
+   ]
+  ],
+  "size": 1,
+  "all_touch_x": true,
+  "admissible": true,
+  "minimal_repair": true
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0583",
+  "n": 50,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V0"
+  ],
+  "scope": "ancestral",
+  "n_scope": 18,
+  "k_scope": 8,
+  "status": "wrong even with no confounding"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0587",
+  "n": 50,
+  "x": [
+   "V23"
+  ],
+  "y": [
+   "V40"
+  ],
+  "scope": "ancestral",
+  "n_scope": 21,
+  "k_scope": 11,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V10",
+    "V24"
+   ],
+   [
+    "V15",
+    "V40"
+   ],
+   [
+    "V17",
+    "V48"
+   ],
+   [
+    "V23",
+    "V26"
+   ],
+   [
+    "V23",
+    "V42"
+   ],
+   [
+    "V24",
+    "V4"
+   ],
+   [
+    "V26",
+    "V33"
+   ],
+   [
+    "V26",
+    "V40"
+   ],
+   [
+    "V31",
+    "V33"
+   ],
+   [
+    "V31",
+    "V7"
+   ]
+  ],
+  "size": 10,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0588",
+  "n": 50,
+  "x": [
+   "V10"
+  ],
+  "y": [
+   "V26"
+  ],
+  "scope": "ancestral",
+  "n_scope": 29,
+  "k_scope": 31,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0590",
+  "n": 50,
+  "x": [
+   "V40"
+  ],
+  "y": [
+   "V16"
+  ],
+  "scope": "ancestral",
+  "n_scope": 20,
+  "k_scope": 10,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V18",
+    "V39"
+   ],
+   [
+    "V19",
+    "V40"
+   ],
+   [
+    "V2",
+    "V25"
+   ],
+   [
+    "V2",
+    "V40"
+   ],
+   [
+    "V2",
+    "V6"
+   ],
+   [
+    "V37",
+    "V5"
+   ],
+   [
+    "V39",
+    "V47"
+   ],
+   [
+    "V40",
+    "V45"
+   ]
+  ],
+  "size": 8,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0592",
+  "n": 50,
+  "x": [
+   "V12"
+  ],
+  "y": [
+   "V2"
+  ],
+  "scope": "ancestral",
+  "n_scope": 24,
+  "k_scope": 10,
+  "status": "too large"
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0593",
+  "n": 50,
+  "x": [
+   "V26"
+  ],
+  "y": [
+   "V12"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 7,
+  "status": "partial (too large)",
+  "assumed_absent": [
+   [
+    "V1",
+    "V22"
+   ],
+   [
+    "V11",
+    "V42"
+   ],
+   [
+    "V14",
+    "V40"
+   ],
+   [
+    "V18",
+    "V32"
+   ],
+   [
+    "V23",
+    "V31"
+   ],
+   [
+    "V26",
+    "V40"
+   ],
+   [
+    "V31",
+    "V43"
+   ]
+  ],
+  "size": 7,
+  "all_touch_x": false
+ },
+ {
+  "model": "openai/gpt-oss-20b",
+  "run": "R6",
+  "id": "sf-0596",
+  "n": 50,
+  "x": [
+   "V31"
+  ],
+  "y": [
+   "V17"
+  ],
+  "scope": "ancestral",
+  "n_scope": 22,
+  "k_scope": 11,
+  "status": "wrong even with no confounding"
+ }
+]

@@ -1,0 +1,582 @@
+[
+  {
+    "utc": "2026-11-09T15:22:38+00:00",
+    "model": "anthropic/claude-opus-5.5",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "anthropic",
+    "quantization": null,
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 128000,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "anthropic"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 20,
+    "already_done": 0,
+    "asked": 20,
+    "ok": 20,
+    "openrouter_endpoints": [
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Claude Platform on AWS",
+        "tag": "claude-on-aws",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/eu-west-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/us-east-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/europe",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic/fast",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      }
+    ],
+    "wall_clock_seconds": 69.29
+  },
+  {
+    "utc": "2026-11-09T20:17:39+00:00",
+    "model": "anthropic/claude-opus-5.5",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "anthropic",
+    "quantization": null,
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 128000,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "anthropic"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 166,
+    "asked": 434,
+    "ok": 298,
+    "openrouter_endpoints": [
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Claude Platform on AWS",
+        "tag": "claude-on-aws",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/eu-west-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/us-east-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/europe",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic/fast",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      }
+    ],
+    "wall_clock_seconds": 894.31
+  },
+  {
+    "utc": "2026-11-09T20:18:47+00:00",
+    "model": "anthropic/claude-opus-5.5",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "anthropic",
+    "quantization": null,
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 128000,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "anthropic"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 464,
+    "asked": 136,
+    "ok": 0,
+    "openrouter_endpoints": [
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Claude Platform on AWS",
+        "tag": "claude-on-aws",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/eu-west-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/us-east-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/europe",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic/fast",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      }
+    ],
+    "wall_clock_seconds": 14.79
+  },
+  {
+    "utc": "2026-11-10T05:55:46+00:00",
+    "model": "anthropic/claude-opus-5.5",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "anthropic",
+    "quantization": null,
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 128000,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "anthropic"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 464,
+    "asked": 136,
+    "ok": 112,
+    "openrouter_endpoints": [
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Claude Platform on AWS",
+        "tag": "claude-on-aws",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/eu-west-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/us-east-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/europe",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic/fast",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      }
+    ],
+    "wall_clock_seconds": 337.24
+  },
+  {
+    "utc": "2026-11-10T05:56:57+00:00",
+    "model": "anthropic/claude-opus-5.5",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "anthropic",
+    "quantization": null,
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 128000,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "anthropic"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 581,
+    "asked": 19,
+    "ok": 19,
+    "openrouter_endpoints": [
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/global",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Claude Platform on AWS",
+        "tag": "claude-on-aws",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/eu-west-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/us-east-1",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Azure",
+        "tag": "azure/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/us",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/europe",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "Anthropic",
+        "tag": "anthropic/fast",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 128000
+      }
+    ],
+    "wall_clock_seconds": 57.73
+  }
+]

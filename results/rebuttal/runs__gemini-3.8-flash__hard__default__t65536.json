@@ -1,0 +1,77 @@
+[
+  {
+    "utc": "2026-11-09T19:56:38+00:00",
+    "model": "gemini-3.8-flash",
+    "api": "gemini",
+    "base_url": null,
+    "provider_pinned": null,
+    "quantization": null,
+    "reasoning": false,
+    "request_timeout_s": 1800.0,
+    "pool": "hard",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 65536,
+    "budget_sent": 65536,
+    "sampling": {
+      "temperature": 0.0,
+      "max_output_tokens": 65536
+    },
+    "instances": 400,
+    "already_done": 0,
+    "asked": 400,
+    "ok": 355,
+    "openrouter_endpoints": null,
+    "wall_clock_seconds": 4652.18
+  },
+  {
+    "utc": "2026-11-09T20:30:04+00:00",
+    "model": "gemini-3.8-flash",
+    "api": "gemini",
+    "base_url": null,
+    "provider_pinned": null,
+    "quantization": null,
+    "reasoning": false,
+    "request_timeout_s": 1800.0,
+    "pool": "hard",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 65536,
+    "budget_sent": 65536,
+    "sampling": {
+      "temperature": 0.0,
+      "max_output_tokens": 65536
+    },
+    "instances": 400,
+    "already_done": 355,
+    "asked": 45,
+    "ok": 22,
+    "openrouter_endpoints": null,
+    "wall_clock_seconds": 2002.12
+  },
+  {
+    "utc": "2026-11-10T06:21:43+00:00",
+    "model": "gemini-3.8-flash",
+    "api": "gemini",
+    "base_url": null,
+    "provider_pinned": null,
+    "quantization": null,
+    "reasoning": false,
+    "request_timeout_s": 1800.0,
+    "pool": "hard",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 65536,
+    "budget_sent": 65536,
+    "sampling": {
+      "temperature": 0.0,
+      "max_output_tokens": 65536
+    },
+    "instances": 400,
+    "already_done": 377,
+    "asked": 23,
+    "ok": 10,
+    "openrouter_endpoints": null,
+    "wall_clock_seconds": 1800.79
+  }
+]

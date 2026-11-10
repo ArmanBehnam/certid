@@ -1,0 +1,450 @@
+[
+  {
+    "utc": "2026-11-09T18:43:33+00:00",
+    "model": "openai/gpt-oss-120b",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "deepinfra",
+    "quantization": "bf16",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "scale_fresh",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 117964,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "deepinfra"
+          ],
+          "quantizations": [
+            "bf16"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 0,
+    "asked": 600,
+    "ok": 597,
+    "openrouter_endpoints": [
+      {
+        "provider": "Near AI",
+        "tag": "near-ai/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Venice",
+        "tag": "venice/int4",
+        "quantization": "int4",
+        "context_length": 128000,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "CoreWeave",
+        "tag": "coreweave/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "DekaLLM",
+        "tag": "dekallm/bf16",
+        "quantization": "bf16",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "AkashML",
+        "tag": "akashml/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/bf16",
+        "quantization": "bf16",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "PrimeIntellect",
+        "tag": "primeintellect/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 65536
+      },
+      {
+        "provider": "Crusoe",
+        "tag": "crusoe/bf16",
+        "quantization": "bf16",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Mancer 2",
+        "tag": "mancer/fp8",
+        "quantization": "fp8",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Sail Research",
+        "tag": "sail-research/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "DigitalOcean",
+        "tag": "digitalocean",
+        "quantization": "unknown",
+        "context_length": 128000,
+        "max_completion_tokens": 4096
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/global",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "BaseTen",
+        "tag": "baseten/fp4/us",
+        "quantization": "fp4",
+        "context_length": 128072,
+        "max_completion_tokens": 115264
+      },
+      {
+        "provider": "BaseTen",
+        "tag": "baseten/fp4",
+        "quantization": "fp4",
+        "context_length": 128072,
+        "max_completion_tokens": 115264
+      },
+      {
+        "provider": "Parasail",
+        "tag": "parasail/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "SambaNova",
+        "tag": "sambanova",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/eu-west-1",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Nebius",
+        "tag": "nebius/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "SiliconFlow",
+        "tag": "siliconflow/fp8",
+        "quantization": "fp8",
+        "context_length": 131072,
+        "max_completion_tokens": 8192
+      },
+      {
+        "provider": "Phala",
+        "tag": "phala",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "Together",
+        "tag": "together",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Groq",
+        "tag": "groq",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 65536
+      },
+      {
+        "provider": "Parasail",
+        "tag": "parasail/fast",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/fp8",
+        "quantization": "fp8",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Cerebras",
+        "tag": "cerebras/fp16",
+        "quantization": "fp16",
+        "context_length": 131072,
+        "max_completion_tokens": 40960
+      }
+    ],
+    "wall_clock_seconds": 4363.66
+  },
+  {
+    "utc": "2026-11-09T18:47:24+00:00",
+    "model": "openai/gpt-oss-120b",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "deepinfra",
+    "quantization": "bf16",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "scale_fresh",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 117964,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "deepinfra"
+          ],
+          "quantizations": [
+            "bf16"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 597,
+    "asked": 3,
+    "ok": 3,
+    "openrouter_endpoints": [
+      {
+        "provider": "Near AI",
+        "tag": "near-ai/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Venice",
+        "tag": "venice/int4",
+        "quantization": "int4",
+        "context_length": 128000,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "CoreWeave",
+        "tag": "coreweave/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "DekaLLM",
+        "tag": "dekallm/bf16",
+        "quantization": "bf16",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "AkashML",
+        "tag": "akashml/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/bf16",
+        "quantization": "bf16",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "PrimeIntellect",
+        "tag": "primeintellect/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 65536
+      },
+      {
+        "provider": "Crusoe",
+        "tag": "crusoe/bf16",
+        "quantization": "bf16",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Mancer 2",
+        "tag": "mancer/fp8",
+        "quantization": "fp8",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Sail Research",
+        "tag": "sail-research/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "DigitalOcean",
+        "tag": "digitalocean",
+        "quantization": "unknown",
+        "context_length": 128000,
+        "max_completion_tokens": 4096
+      },
+      {
+        "provider": "Google",
+        "tag": "google-vertex/global",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "BaseTen",
+        "tag": "baseten/fp4/us",
+        "quantization": "fp4",
+        "context_length": 128072,
+        "max_completion_tokens": 115264
+      },
+      {
+        "provider": "BaseTen",
+        "tag": "baseten/fp4",
+        "quantization": "fp4",
+        "context_length": 128072,
+        "max_completion_tokens": 115264
+      },
+      {
+        "provider": "Parasail",
+        "tag": "parasail/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "SambaNova",
+        "tag": "sambanova",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock/eu-west-1",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Nebius",
+        "tag": "nebius/fp4",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Amazon Bedrock",
+        "tag": "amazon-bedrock",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "SiliconFlow",
+        "tag": "siliconflow/fp8",
+        "quantization": "fp8",
+        "context_length": 131072,
+        "max_completion_tokens": 8192
+      },
+      {
+        "provider": "Phala",
+        "tag": "phala",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "Together",
+        "tag": "together",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Groq",
+        "tag": "groq",
+        "quantization": "unknown",
+        "context_length": 131072,
+        "max_completion_tokens": 65536
+      },
+      {
+        "provider": "Parasail",
+        "tag": "parasail/fast",
+        "quantization": "fp4",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/fp8",
+        "quantization": "fp8",
+        "context_length": 131072,
+        "max_completion_tokens": 117964
+      },
+      {
+        "provider": "Cerebras",
+        "tag": "cerebras/fp16",
+        "quantization": "fp16",
+        "context_length": 131072,
+        "max_completion_tokens": 40960
+      }
+    ],
+    "wall_clock_seconds": 219.5
+  }
+]

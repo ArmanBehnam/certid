@@ -1,0 +1,499 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "api": "openrouter",
+  "base_url": "https://openrouter.ai/api/v1",
+  "provider_pinned": "deepinfra",
+  "pool": "main",
+  "variant": "default",
+  "max_tokens": 65536,
+  "log": "openai_gpt-oss-120b__main__default__t65536__deepinfra_bf16.jsonl",
+  "overall": {
+    "n": 600,
+    "n_scored": 600,
+    "accuracy": 0.8483,
+    "always_identifiable_baseline": 0.5,
+    "answer_rate_identifiable": 0.495,
+    "false_claim_rate": 0.1467,
+    "false_claim_n": "44/300",
+    "miss_rate": 0.1567,
+    "truncation_rate": 0.0,
+    "unparseable_rate": 0.0,
+    "api_errors": 0,
+    "mean_k": 8.8
+  },
+  "verdict_routes": {
+    "verdict_line": 600
+  },
+  "truncated": 0,
+  "unparseable_verdict": 0,
+  "estimand": {
+    "true_positives": 253,
+    "parse_failures": 0,
+    "orig": {
+      "numerically_checked": 154,
+      "numerically_correct": 141,
+      "not_checked": [
+        [
+          "n=13 > 9, enumeration skipped",
+          40
+        ],
+        [
+          "n=11 > 9, enumeration skipped",
+          32
+        ],
+        [
+          "n=10 > 9, enumeration skipped",
+          5
+        ],
+        [
+          "n=15 > 9, enumeration skipped",
+          3
+        ],
+        [
+          "n=16 > 9, enumeration skipped",
+          3
+        ],
+        [
+          "n=17 > 9, enumeration skipped",
+          3
+        ],
+        [
+          "n=12 > 9, enumeration skipped",
+          3
+        ],
+        [
+          "enumeration too large: 2^23 joint configs, max 2^7 parent configs",
+          2
+        ],
+        [
+          "n=19 > 9, enumeration skipped",
+          2
+        ],
+        [
+          "n=20 > 9, enumeration skipped",
+          2
+        ],
+        [
+          "enumeration too large: 2^23 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^25 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^25 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "n=14 > 9, enumeration skipped",
+          1
+        ]
+      ]
+    },
+    "ext": {
+      "numerically_checked": 239,
+      "numerically_correct": 211,
+      "not_checked": [
+        [
+          "enumeration too large: 2^37 joint configs, max 2^7 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^23 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^23 joint configs, max 2^5 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^26 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^29 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^37 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^31 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^37 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^33 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^34 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^38 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^26 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^23 joint configs, max 2^4 parent configs",
+          1
+        ]
+      ]
+    },
+    "ext_scope": {
+      "ancestral": 233,
+      "full": 20
+    },
+    "ext_v1": {
+      "numerically_checked": 239,
+      "numerically_correct": 211,
+      "not_checked": [
+        [
+          "enumeration too large: 2^37 joint configs, max 2^7 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^23 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^23 joint configs, max 2^5 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^26 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^29 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^37 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^31 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^37 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^33 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^34 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^38 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^26 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^23 joint configs, max 2^4 parent configs",
+          1
+        ]
+      ]
+    }
+  },
+  "usage": {
+    "mean_input_tokens": 682.3,
+    "mean_output_tokens_incl_reasoning": 2545.6,
+    "mean_reasoning_tokens": 2078.7,
+    "mean_latency_s": 72.7,
+    "cost_reported": 0.274796,
+    "calls_with_cost": 600
+  },
+  "served_models": {
+    "openai/gpt-oss-120b": 600
+  },
+  "providers": {
+    "DeepInfra": 600
+  },
+  "by_family": {
+    "published": {
+      "n": 120,
+      "n_scored": 120,
+      "accuracy": 0.9667,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.5,
+      "false_claim_rate": 0.0333,
+      "false_claim_n": "2/60",
+      "miss_rate": 0.0333,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 3.6
+    },
+    "random": {
+      "n": 480,
+      "n_scored": 480,
+      "accuracy": 0.8187,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.4938,
+      "false_claim_rate": 0.175,
+      "false_claim_n": "42/240",
+      "miss_rate": 0.1875,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 10.1
+    }
+  },
+  "by_n_vertices": {
+    "4": {
+      "n": 32,
+      "n_scored": 32,
+      "accuracy": 0.9688,
+      "always_identifiable_baseline": 0.375,
+      "answer_rate_identifiable": 0.4062,
+      "false_claim_rate": 0.05,
+      "false_claim_n": "1/20",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 1.3
+    },
+    "5": {
+      "n": 114,
+      "n_scored": 114,
+      "accuracy": 0.9211,
+      "always_identifiable_baseline": 0.5175,
+      "answer_rate_identifiable": 0.5088,
+      "false_claim_rate": 0.0727,
+      "false_claim_n": "4/55",
+      "miss_rate": 0.0847,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 2.8
+    },
+    "6": {
+      "n": 13,
+      "n_scored": 13,
+      "accuracy": 0.9231,
+      "always_identifiable_baseline": 0.3077,
+      "answer_rate_identifiable": 0.3846,
+      "false_claim_rate": 0.1111,
+      "false_claim_n": "1/9",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 1.3
+    },
+    "7": {
+      "n": 106,
+      "n_scored": 106,
+      "accuracy": 0.7925,
+      "always_identifiable_baseline": 0.4717,
+      "answer_rate_identifiable": 0.5094,
+      "false_claim_rate": 0.2321,
+      "false_claim_n": "13/56",
+      "miss_rate": 0.18,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 5.1
+    },
+    "8": {
+      "n": 7,
+      "n_scored": 7,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.7143,
+      "answer_rate_identifiable": 0.7143,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 3.7
+    },
+    "9": {
+      "n": 98,
+      "n_scored": 98,
+      "accuracy": 0.8367,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.5408,
+      "false_claim_rate": 0.2041,
+      "false_claim_n": "10/49",
+      "miss_rate": 0.1224,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 9.2
+    },
+    "10": {
+      "n": 7,
+      "n_scored": 7,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.7143,
+      "answer_rate_identifiable": 0.7143,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 8.7
+    },
+    "11": {
+      "n": 99,
+      "n_scored": 99,
+      "accuracy": 0.7576,
+      "always_identifiable_baseline": 0.5051,
+      "answer_rate_identifiable": 0.3838,
+      "false_claim_rate": 0.1224,
+      "false_claim_n": "6/49",
+      "miss_rate": 0.36,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 14.1
+    },
+    "12": {
+      "n": 4,
+      "n_scored": 4,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.75,
+      "answer_rate_identifiable": 0.75,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/1",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 1.5
+    },
+    "13": {
+      "n": 98,
+      "n_scored": 98,
+      "accuracy": 0.8163,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.5,
+      "false_claim_rate": 0.1837,
+      "false_claim_n": "9/49",
+      "miss_rate": 0.1837,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 18.8
+    },
+    "14": {
+      "n": 3,
+      "n_scored": 3,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.3333,
+      "answer_rate_identifiable": 0.3333,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 18
+    },
+    "15": {
+      "n": 3,
+      "n_scored": 3,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 1.0,
+      "answer_rate_identifiable": 1.0,
+      "false_claim_rate": null,
+      "false_claim_n": "0/0",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 14.7
+    },
+    "16": {
+      "n": 5,
+      "n_scored": 5,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.6,
+      "answer_rate_identifiable": 0.6,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 3.2
+    },
+    "17": {
+      "n": 3,
+      "n_scored": 3,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 1.0,
+      "answer_rate_identifiable": 1.0,
+      "false_claim_rate": null,
+      "false_claim_n": "0/0",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 1.7
+    },
+    "18": {
+      "n": 2,
+      "n_scored": 2,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.0,
+      "answer_rate_identifiable": 0.0,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": null,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 3
+    },
+    "19": {
+      "n": 4,
+      "n_scored": 4,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.5,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 1.8
+    },
+    "20": {
+      "n": 2,
+      "n_scored": 2,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 1.0,
+      "answer_rate_identifiable": 1.0,
+      "false_claim_rate": null,
+      "false_claim_n": "0/0",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 0
+    }
+  }
+}

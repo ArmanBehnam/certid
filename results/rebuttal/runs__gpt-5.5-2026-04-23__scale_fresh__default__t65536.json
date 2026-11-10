@@ -1,0 +1,50 @@
+[
+  {
+    "utc": "2026-11-09T16:27:17+00:00",
+    "model": "gpt-5.5-2026-04-23",
+    "api": "openai",
+    "base_url": null,
+    "provider_pinned": null,
+    "quantization": null,
+    "reasoning": false,
+    "request_timeout_s": 1800.0,
+    "pool": "scale_fresh",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": null,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_completion_tokens": 65536
+    },
+    "instances": 600,
+    "already_done": 506,
+    "asked": 94,
+    "ok": 94,
+    "openrouter_endpoints": null,
+    "wall_clock_seconds": 452.59
+  },
+  {
+    "utc": "2026-11-09T16:27:20+00:00",
+    "model": "gpt-5.5-2026-04-23",
+    "api": "openai",
+    "base_url": null,
+    "provider_pinned": null,
+    "quantization": null,
+    "reasoning": false,
+    "request_timeout_s": 1800.0,
+    "pool": "scale_fresh",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": null,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_completion_tokens": 65536
+    },
+    "instances": 600,
+    "already_done": 600,
+    "asked": 0,
+    "ok": 0,
+    "openrouter_endpoints": null,
+    "wall_clock_seconds": 0.02
+  }
+]

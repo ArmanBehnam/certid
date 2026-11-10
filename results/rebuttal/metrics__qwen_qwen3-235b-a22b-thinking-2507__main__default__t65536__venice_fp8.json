@@ -1,0 +1,133 @@
+{
+  "model": "qwen/qwen3-235b-a22b-thinking-2507",
+  "api": "openrouter",
+  "base_url": "https://openrouter.ai/api/v1",
+  "provider_pinned": "venice",
+  "pool": "main",
+  "variant": "default",
+  "max_tokens": 65536,
+  "log": "qwen_qwen3-235b-a22b-thinking-2507__main__default__t65536__venice_fp8.jsonl",
+  "overall": {
+    "n": 20,
+    "n_scored": 1,
+    "accuracy": 0.0,
+    "always_identifiable_baseline": 0.0,
+    "answer_rate_identifiable": 1.0,
+    "false_claim_rate": 1.0,
+    "false_claim_n": "1/1",
+    "miss_rate": null,
+    "truncation_rate": 0.95,
+    "unparseable_rate": 0.95,
+    "api_errors": 0,
+    "mean_k": 9.2
+  },
+  "verdict_routes": {
+    "None": 19,
+    "verdict_line": 1
+  },
+  "truncated": 19,
+  "unparseable_verdict": 19,
+  "estimand": {
+    "true_positives": 0,
+    "parse_failures": 0,
+    "orig": {
+      "numerically_checked": 0,
+      "numerically_correct": 0,
+      "not_checked": []
+    },
+    "ext": {
+      "numerically_checked": 0,
+      "numerically_correct": 0,
+      "not_checked": []
+    },
+    "ext_scope": {}
+  },
+  "usage": {
+    "mean_input_tokens": 649.8,
+    "mean_output_tokens_incl_reasoning": 16066.9,
+    "mean_reasoning_tokens": 11210.2,
+    "mean_latency_s": 100.7,
+    "cost_reported": 1.130528,
+    "calls_with_cost": 20
+  },
+  "served_models": {
+    "qwen/qwen3-235b-a22b-thinking-2507": 20
+  },
+  "providers": {
+    "Venice": 20
+  },
+  "by_family": {
+    "published": {
+      "n": 4,
+      "n_scored": 1,
+      "accuracy": 0.0,
+      "always_identifiable_baseline": 0.0,
+      "answer_rate_identifiable": 1.0,
+      "false_claim_rate": 1.0,
+      "false_claim_n": "1/1",
+      "miss_rate": null,
+      "truncation_rate": 0.75,
+      "unparseable_rate": 0.75,
+      "api_errors": 0,
+      "mean_k": 1
+    },
+    "random": {
+      "n": 16,
+      "n_scored": 0,
+      "unparseable_rate": 1.0,
+      "truncation_rate": 1.0
+    }
+  },
+  "by_n_vertices": {
+    "4": {
+      "n": 1,
+      "n_scored": 1,
+      "accuracy": 0.0,
+      "always_identifiable_baseline": 0.0,
+      "answer_rate_identifiable": 1.0,
+      "false_claim_rate": 1.0,
+      "false_claim_n": "1/1",
+      "miss_rate": null,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 3
+    },
+    "5": {
+      "n": 3,
+      "n_scored": 0,
+      "unparseable_rate": 1.0,
+      "truncation_rate": 1.0
+    },
+    "6": {
+      "n": 1,
+      "n_scored": 0,
+      "unparseable_rate": 1.0,
+      "truncation_rate": 1.0
+    },
+    "7": {
+      "n": 4,
+      "n_scored": 0,
+      "unparseable_rate": 1.0,
+      "truncation_rate": 1.0
+    },
+    "9": {
+      "n": 3,
+      "n_scored": 0,
+      "unparseable_rate": 1.0,
+      "truncation_rate": 1.0
+    },
+    "11": {
+      "n": 4,
+      "n_scored": 0,
+      "unparseable_rate": 1.0,
+      "truncation_rate": 1.0
+    },
+    "13": {
+      "n": 4,
+      "n_scored": 0,
+      "unparseable_rate": 1.0,
+      "truncation_rate": 1.0
+    }
+  }
+}

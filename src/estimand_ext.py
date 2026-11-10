@@ -6,9 +6,10 @@ to G. So when the estimand mentions only variables in A and X is inside A,
 checking it on G[A] is exact, and the enumeration is over |A| + k(A) bits
 instead of n + k. Otherwise the check runs on G.
 
-Each of two random binary SCMs is compared at do(X = 0) and do(X = 1); the
-estimand is correct when every comparison matches to 1e-9 and is constant along
-non-outcome axes. check_y0_estimand_ext applies the same check to a y0
+Each of four random binary SCMs (seeds 101-104) is compared at do(X = 0) and
+do(X = 1); the estimand is correct when every comparison matches to 1e-12 and is
+constant along non-outcome axes. The first version used seeds 101-102 and 1e-9;
+run_models still records that grade as estimand_check_ext_v1. check_y0_estimand_ext applies the same check to a y0
 expression, which is how the grader is tested on ID's own estimands.
 """
 
@@ -20,8 +21,11 @@ from estimand_dsl import evaluate_dsl
 from estimand_eval import UnsupportedExpression, compare_value_to_truth
 from estimand_eval import evaluate as evaluate_y0
 from graphs import ADMG
-from run_idbench import MAX_ENUM_BITS, MAX_PARENT_BITS, SCM_SEEDS, TOL, enumeration_cost
+from run_idbench import MAX_ENUM_BITS, MAX_PARENT_BITS, enumeration_cost
 from scm import make_scm
+
+EXT_SEEDS = [101, 102, 103, 104]
+EXT_TOL = 1e-12
 
 
 def as_list(v) -> list[str]:
@@ -64,7 +68,8 @@ def _eval_y0(expr, joint, order):
     return evaluate_y0(expr, joint, order)
 
 
-def check_values(row: dict, variables: set[str], evaluate, seeds=SCM_SEEDS) -> dict:
+def check_values(row: dict, variables: set[str], evaluate, seeds=EXT_SEEDS,
+                 tol=EXT_TOL) -> dict:
     """Grade evaluate(joint, order) against the interventional truth."""
     g = ADMG.from_dict(row["graph"])
     xs, ys = as_list(row["x"]), as_list(row["y"])
@@ -111,17 +116,17 @@ def check_values(row: dict, variables: set[str], evaluate, seeds=SCM_SEEDS) -> d
     spread = max(c["nonoutcome_spread"] for c in comparisons)
     return dict(
         info, checked=True, max_abs_diff=diff, max_nonoutcome_spread=spread,
-        correct=bool(diff < TOL and spread < TOL),
+        correct=bool(diff < tol and spread < tol), tol=tol, seeds=list(seeds),
         n_comparisons=len(comparisons), n_failed=len(fails), any_nan=any_nan,
         comparisons=comparisons,
     )
 
 
-def check_estimand_ext(row: dict, node: dict, seeds=SCM_SEEDS) -> dict:
+def check_estimand_ext(row: dict, node: dict, seeds=EXT_SEEDS, tol=EXT_TOL) -> dict:
     """A model estimand in the restricted DSL."""
-    return check_values(row, node_vars(node), partial(_eval_dsl, node), seeds)
+    return check_values(row, node_vars(node), partial(_eval_dsl, node), seeds, tol)
 
 
-def check_y0_estimand_ext(row: dict, expr, seeds=SCM_SEEDS) -> dict:
+def check_y0_estimand_ext(row: dict, expr, seeds=EXT_SEEDS, tol=EXT_TOL) -> dict:
     """A y0 expression, graded exactly as model estimands are."""
-    return check_values(row, y0_vars(expr), partial(_eval_y0, expr), seeds)
+    return check_values(row, y0_vars(expr), partial(_eval_y0, expr), seeds, tol)

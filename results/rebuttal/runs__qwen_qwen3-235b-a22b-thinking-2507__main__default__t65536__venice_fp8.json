@@ -1,0 +1,51 @@
+[
+  {
+    "utc": "2026-11-09T15:26:38+00:00",
+    "model": "qwen/qwen3-235b-a22b-thinking-2507",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "venice",
+    "quantization": "fp8",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 16384,
+    "budget_sent": 16384,
+    "sampling": {
+      "max_tokens": 16384,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "venice"
+          ],
+          "quantizations": [
+            "fp8"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 20,
+    "already_done": 0,
+    "asked": 20,
+    "ok": 20,
+    "openrouter_endpoints": [
+      {
+        "provider": "Venice",
+        "tag": "venice/fp8",
+        "quantization": "fp8",
+        "context_length": 128000,
+        "max_completion_tokens": 16384
+      }
+    ],
+    "wall_clock_seconds": 309.01
+  }
+]

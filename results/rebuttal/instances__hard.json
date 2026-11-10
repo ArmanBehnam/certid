@@ -1,0 +1,215 @@
+{
+  "set": "hard",
+  "instances": 400,
+  "by_cell": {
+    "n30_1x1": {
+      "seed": 20261109,
+      "n": 50,
+      "complete": true,
+      "identifiable": 25,
+      "natural_identifiable_rate": 0.569,
+      "natural_sample": 58,
+      "drawn": 1862,
+      "n_relevant_range": [
+        20,
+        24
+      ],
+      "bidirected_relevant_range": [
+        7,
+        23
+      ],
+      "oracle": {
+        "queries": 58,
+        "cache_hits": 0,
+        "cache_misses": 58,
+        "backend_calls": 116,
+        "disagreements": 0,
+        "backend_errors": 0,
+        "backend_seconds": 28.07
+      }
+    },
+    "n30_1x2": {
+      "seed": 20261122,
+      "n": 50,
+      "complete": true,
+      "identifiable": 25,
+      "natural_identifiable_rate": 0.5763,
+      "natural_sample": 59,
+      "drawn": 344,
+      "n_relevant_range": [
+        20,
+        27
+      ],
+      "bidirected_relevant_range": [
+        7,
+        26
+      ],
+      "oracle": {
+        "queries": 59,
+        "cache_hits": 0,
+        "cache_misses": 59,
+        "backend_calls": 118,
+        "disagreements": 0,
+        "backend_errors": 0,
+        "backend_seconds": 27.155
+      }
+    },
+    "n30_2x1": {
+      "seed": 20261135,
+      "n": 50,
+      "complete": true,
+      "identifiable": 25,
+      "natural_identifiable_rate": 0.4464,
+      "natural_sample": 56,
+      "drawn": 1566,
+      "n_relevant_range": [
+        20,
+        26
+      ],
+      "bidirected_relevant_range": [
+        7,
+        26
+      ],
+      "oracle": {
+        "queries": 56,
+        "cache_hits": 0,
+        "cache_misses": 56,
+        "backend_calls": 112,
+        "disagreements": 0,
+        "backend_errors": 0,
+        "backend_seconds": 27.743
+      }
+    },
+    "n30_2x2": {
+      "seed": 20261148,
+      "n": 50,
+      "complete": true,
+      "identifiable": 25,
+      "natural_identifiable_rate": 0.3968,
+      "natural_sample": 63,
+      "drawn": 415,
+      "n_relevant_range": [
+        20,
+        25
+      ],
+      "bidirected_relevant_range": [
+        7,
+        26
+      ],
+      "oracle": {
+        "queries": 63,
+        "cache_hits": 0,
+        "cache_misses": 63,
+        "backend_calls": 126,
+        "disagreements": 0,
+        "backend_errors": 0,
+        "backend_seconds": 28.442
+      }
+    },
+    "n50_1x1": {
+      "seed": 20261161,
+      "n": 50,
+      "complete": true,
+      "identifiable": 25,
+      "natural_identifiable_rate": 0.7984,
+      "natural_sample": 124,
+      "drawn": 1011,
+      "n_relevant_range": [
+        20,
+        34
+      ],
+      "bidirected_relevant_range": [
+        4,
+        25
+      ],
+      "oracle": {
+        "queries": 124,
+        "cache_hits": 0,
+        "cache_misses": 124,
+        "backend_calls": 248,
+        "disagreements": 0,
+        "backend_errors": 0,
+        "backend_seconds": 39.854
+      }
+    },
+    "n50_1x2": {
+      "seed": 20261174,
+      "n": 50,
+      "complete": true,
+      "identifiable": 25,
+      "natural_identifiable_rate": 0.8466,
+      "natural_sample": 163,
+      "drawn": 394,
+      "n_relevant_range": [
+        20,
+        36
+      ],
+      "bidirected_relevant_range": [
+        5,
+        34
+      ],
+      "oracle": {
+        "queries": 163,
+        "cache_hits": 0,
+        "cache_misses": 163,
+        "backend_calls": 326,
+        "disagreements": 0,
+        "backend_errors": 0,
+        "backend_seconds": 43.958
+      }
+    },
+    "n50_2x1": {
+      "seed": 20261187,
+      "n": 50,
+      "complete": true,
+      "identifiable": 25,
+      "natural_identifiable_rate": 0.6835,
+      "natural_sample": 79,
+      "drawn": 702,
+      "n_relevant_range": [
+        20,
+        35
+      ],
+      "bidirected_relevant_range": [
+        6,
+        33
+      ],
+      "oracle": {
+        "queries": 79,
+        "cache_hits": 0,
+        "cache_misses": 79,
+        "backend_calls": 158,
+        "disagreements": 0,
+        "backend_errors": 0,
+        "backend_seconds": 33.482
+      }
+    },
+    "n50_2x2": {
+      "seed": 20261200,
+      "n": 50,
+      "complete": true,
+      "identifiable": 25,
+      "natural_identifiable_rate": 0.7159,
+      "natural_sample": 88,
+      "drawn": 203,
+      "n_relevant_range": [
+        20,
+        32
+      ],
+      "bidirected_relevant_range": [
+        3,
+        24
+      ],
+      "oracle": {
+        "queries": 88,
+        "cache_hits": 0,
+        "cache_misses": 88,
+        "backend_calls": 176,
+        "disagreements": 0,
+        "backend_errors": 0,
+        "backend_seconds": 35.885
+      }
+    }
+  },
+  "seconds": 45.4
+}

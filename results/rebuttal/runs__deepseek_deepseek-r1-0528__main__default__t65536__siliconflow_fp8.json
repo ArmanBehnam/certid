@@ -1,0 +1,380 @@
+[
+  {
+    "utc": "2026-11-09T15:44:47+00:00",
+    "model": "deepseek/deepseek-r1-0528",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "siliconflow",
+    "quantization": "fp8",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 147456,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "siliconflow"
+          ],
+          "quantizations": [
+            "fp8"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 20,
+    "already_done": 0,
+    "asked": 20,
+    "ok": 20,
+    "openrouter_endpoints": [
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/fp4",
+        "quantization": "fp4",
+        "context_length": 163840,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "SiliconFlow",
+        "tag": "siliconflow/fp8",
+        "quantization": "fp8",
+        "context_length": 163840,
+        "max_completion_tokens": 147456
+      },
+      {
+        "provider": "StreamLake",
+        "tag": "streamlake",
+        "quantization": "unknown",
+        "context_length": 128000,
+        "max_completion_tokens": 32000
+      }
+    ],
+    "wall_clock_seconds": 1397.91
+  },
+  {
+    "utc": "2026-11-09T20:25:43+00:00",
+    "model": "deepseek/deepseek-r1-0528",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "siliconflow",
+    "quantization": "fp8",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 147456,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "siliconflow"
+          ],
+          "quantizations": [
+            "fp8"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 55,
+    "asked": 545,
+    "ok": 72,
+    "openrouter_endpoints": [
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/fp4",
+        "quantization": "fp4",
+        "context_length": 163840,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "SiliconFlow",
+        "tag": "siliconflow/fp8",
+        "quantization": "fp8",
+        "context_length": 163840,
+        "max_completion_tokens": 147456
+      },
+      {
+        "provider": "StreamLake",
+        "tag": "streamlake",
+        "quantization": "unknown",
+        "context_length": 128000,
+        "max_completion_tokens": 32000
+      }
+    ],
+    "wall_clock_seconds": 1377.92
+  },
+  {
+    "utc": "2026-11-09T20:26:18+00:00",
+    "model": "deepseek/deepseek-r1-0528",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "siliconflow",
+    "quantization": "fp8",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 147456,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "siliconflow"
+          ],
+          "quantizations": [
+            "fp8"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 127,
+    "asked": 473,
+    "ok": 0,
+    "openrouter_endpoints": [
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/fp4",
+        "quantization": "fp4",
+        "context_length": 163840,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "SiliconFlow",
+        "tag": "siliconflow/fp8",
+        "quantization": "fp8",
+        "context_length": 163840,
+        "max_completion_tokens": 147456
+      },
+      {
+        "provider": "StreamLake",
+        "tag": "streamlake",
+        "quantization": "unknown",
+        "context_length": 128000,
+        "max_completion_tokens": 32000
+      }
+    ],
+    "wall_clock_seconds": 8.14
+  },
+  {
+    "utc": "2026-11-10T08:01:40+00:00",
+    "model": "deepseek/deepseek-r1-0528",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "siliconflow",
+    "quantization": "fp8",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 147456,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "siliconflow"
+          ],
+          "quantizations": [
+            "fp8"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 127,
+    "asked": 473,
+    "ok": 441,
+    "openrouter_endpoints": [
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/fp4",
+        "quantization": "fp4",
+        "context_length": 163840,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "SiliconFlow",
+        "tag": "siliconflow/fp8",
+        "quantization": "fp8",
+        "context_length": 163840,
+        "max_completion_tokens": 147456
+      },
+      {
+        "provider": "StreamLake",
+        "tag": "streamlake",
+        "quantization": "unknown",
+        "context_length": 128000,
+        "max_completion_tokens": 32000
+      }
+    ],
+    "wall_clock_seconds": 7890.67
+  },
+  {
+    "utc": "2026-11-10T08:03:00+00:00",
+    "model": "deepseek/deepseek-r1-0528",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "siliconflow",
+    "quantization": "fp8",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 147456,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "siliconflow"
+          ],
+          "quantizations": [
+            "fp8"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 568,
+    "asked": 32,
+    "ok": 0,
+    "openrouter_endpoints": [
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/fp4",
+        "quantization": "fp4",
+        "context_length": 163840,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "SiliconFlow",
+        "tag": "siliconflow/fp8",
+        "quantization": "fp8",
+        "context_length": 163840,
+        "max_completion_tokens": 147456
+      },
+      {
+        "provider": "StreamLake",
+        "tag": "streamlake",
+        "quantization": "unknown",
+        "context_length": 128000,
+        "max_completion_tokens": 32000
+      }
+    ],
+    "wall_clock_seconds": 70.76
+  },
+  {
+    "utc": "2026-11-10T08:39:21+00:00",
+    "model": "deepseek/deepseek-r1-0528",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "siliconflow",
+    "quantization": "fp8",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 147456,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "siliconflow"
+          ],
+          "quantizations": [
+            "fp8"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 600,
+    "already_done": 568,
+    "asked": 32,
+    "ok": 24,
+    "openrouter_endpoints": [
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/fp4",
+        "quantization": "fp4",
+        "context_length": 163840,
+        "max_completion_tokens": 32768
+      },
+      {
+        "provider": "SiliconFlow",
+        "tag": "siliconflow/fp8",
+        "quantization": "fp8",
+        "context_length": 163840,
+        "max_completion_tokens": 147456
+      },
+      {
+        "provider": "StreamLake",
+        "tag": "streamlake",
+        "quantization": "unknown",
+        "context_length": 128000,
+        "max_completion_tokens": 32000
+      }
+    ],
+    "wall_clock_seconds": 159.26
+  }
+]

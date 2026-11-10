@@ -1,0 +1,23 @@
+[
+  {
+    "utc": "2026-11-08T18:01:26+00:00",
+    "model": "gpt-6.1-sol",
+    "api": "openai",
+    "base_url": null,
+    "provider_pinned": null,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 32768,
+    "model_max_output": null,
+    "budget_sent": 32768,
+    "sampling": {
+      "max_completion_tokens": 32768
+    },
+    "instances": 20,
+    "already_done": 0,
+    "asked": 20,
+    "ok": 20,
+    "openrouter_endpoints": null,
+    "wall_clock_seconds": 38.51
+  }
+]

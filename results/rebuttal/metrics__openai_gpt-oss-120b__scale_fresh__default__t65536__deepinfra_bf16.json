@@ -1,0 +1,682 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "api": "openrouter",
+  "base_url": "https://openrouter.ai/api/v1",
+  "provider_pinned": "deepinfra",
+  "pool": "scale_fresh",
+  "variant": "default",
+  "max_tokens": 65536,
+  "log": "openai_gpt-oss-120b__scale_fresh__default__t65536__deepinfra_bf16.jsonl",
+  "overall": {
+    "n": 600,
+    "n_scored": 598,
+    "accuracy": 0.7408,
+    "always_identifiable_baseline": 0.5,
+    "answer_rate_identifiable": 0.5987,
+    "false_claim_rate": 0.3579,
+    "false_claim_n": "107/299",
+    "miss_rate": 0.1605,
+    "truncation_rate": 0.0033,
+    "unparseable_rate": 0.0033,
+    "api_errors": 0,
+    "mean_k": 27.8
+  },
+  "verdict_routes": {
+    "verdict_line": 598,
+    "None": 2
+  },
+  "truncated": 2,
+  "unparseable_verdict": 2,
+  "estimand": {
+    "true_positives": 251,
+    "parse_failures": 0,
+    "orig": {
+      "numerically_checked": 0,
+      "numerically_correct": 0,
+      "not_checked": [
+        [
+          "n=40 > 9, enumeration skipped",
+          48
+        ],
+        [
+          "n=50 > 9, enumeration skipped",
+          46
+        ],
+        [
+          "n=20 > 9, enumeration skipped",
+          41
+        ],
+        [
+          "n=30 > 9, enumeration skipped",
+          41
+        ],
+        [
+          "n=10 > 9, enumeration skipped",
+          39
+        ],
+        [
+          "n=15 > 9, enumeration skipped",
+          36
+        ]
+      ]
+    },
+    "ext": {
+      "numerically_checked": 192,
+      "numerically_correct": 121,
+      "not_checked": [
+        [
+          "enumeration too large: 2^23 joint configs, max 2^6 parent configs",
+          4
+        ],
+        [
+          "enumeration too large: 2^24 joint configs, max 2^6 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^95 joint configs, max 2^9 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^25 joint configs, max 2^7 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^92 joint configs, max 2^9 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^34 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^25 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^39 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^42 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^42 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^43 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^37 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^35 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^41 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^52 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^34 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^61 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^27 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^67 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^60 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^66 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^55 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^27 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^70 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^56 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^66 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^27 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^82 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^75 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^80 joint configs, max 2^13 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^74 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^76 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^73 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^79 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^27 joint configs, max 2^5 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^26 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^24 joint configs, max 2^5 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^90 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^84 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^106 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^111 joint configs, max 2^12 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^113 joint configs, max 2^12 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^29 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^29 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^106 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^112 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^97 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^101 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^34 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^33 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^29 joint configs, max 2^5 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^99 joint configs, max 2^9 parent configs",
+          1
+        ]
+      ]
+    },
+    "ext_scope": {
+      "ancestral": 205,
+      "full": 46
+    },
+    "ext_v1": {
+      "numerically_checked": 192,
+      "numerically_correct": 121,
+      "not_checked": [
+        [
+          "enumeration too large: 2^23 joint configs, max 2^6 parent configs",
+          4
+        ],
+        [
+          "enumeration too large: 2^24 joint configs, max 2^6 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^95 joint configs, max 2^9 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^25 joint configs, max 2^7 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^92 joint configs, max 2^9 parent configs",
+          2
+        ],
+        [
+          "enumeration too large: 2^34 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^25 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^39 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^42 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^42 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^43 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^37 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^35 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^41 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^52 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^34 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^61 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^27 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^67 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^60 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^66 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^55 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^27 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^70 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^56 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^66 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^27 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^82 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^75 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^80 joint configs, max 2^13 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^74 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^76 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^73 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^79 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^27 joint configs, max 2^5 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^26 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^24 joint configs, max 2^5 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^90 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^84 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^106 joint configs, max 2^9 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^111 joint configs, max 2^12 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^113 joint configs, max 2^12 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^29 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^29 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^106 joint configs, max 2^8 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^112 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^97 joint configs, max 2^11 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^101 joint configs, max 2^10 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^34 joint configs, max 2^6 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^33 joint configs, max 2^7 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^29 joint configs, max 2^5 parent configs",
+          1
+        ],
+        [
+          "enumeration too large: 2^99 joint configs, max 2^9 parent configs",
+          1
+        ]
+      ]
+    }
+  },
+  "usage": {
+    "mean_input_tokens": 1046.4,
+    "mean_output_tokens_incl_reasoning": 3978.9,
+    "mean_reasoning_tokens": 3082.3,
+    "mean_latency_s": 104.6,
+    "cost_reported": 0.429083,
+    "calls_with_cost": 600
+  },
+  "served_models": {
+    "openai/gpt-oss-120b": 600
+  },
+  "providers": {
+    "DeepInfra": 600
+  },
+  "by_size": {
+    "10": {
+      "n": 100,
+      "n_scored": 100,
+      "accuracy": 0.8,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.48,
+      "false_claim_rate": 0.18,
+      "false_claim_n": "9/50",
+      "miss_rate": 0.22,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 10.2
+    },
+    "15": {
+      "n": 100,
+      "n_scored": 100,
+      "accuracy": 0.75,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.47,
+      "false_claim_rate": 0.22,
+      "false_claim_n": "11/50",
+      "miss_rate": 0.28,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 15.0
+    },
+    "20": {
+      "n": 100,
+      "n_scored": 99,
+      "accuracy": 0.7374,
+      "always_identifiable_baseline": 0.4949,
+      "answer_rate_identifiable": 0.596,
+      "false_claim_rate": 0.36,
+      "false_claim_n": "18/50",
+      "miss_rate": 0.1633,
+      "truncation_rate": 0.01,
+      "unparseable_rate": 0.01,
+      "api_errors": 0,
+      "mean_k": 20.2
+    },
+    "30": {
+      "n": 100,
+      "n_scored": 99,
+      "accuracy": 0.6869,
+      "always_identifiable_baseline": 0.5051,
+      "answer_rate_identifiable": 0.6364,
+      "false_claim_rate": 0.449,
+      "false_claim_n": "22/49",
+      "miss_rate": 0.18,
+      "truncation_rate": 0.01,
+      "unparseable_rate": 0.01,
+      "api_errors": 0,
+      "mean_k": 30.4
+    },
+    "40": {
+      "n": 100,
+      "n_scored": 100,
+      "accuracy": 0.74,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.72,
+      "false_claim_rate": 0.48,
+      "false_claim_n": "24/50",
+      "miss_rate": 0.04,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 40.6
+    },
+    "50": {
+      "n": 100,
+      "n_scored": 100,
+      "accuracy": 0.73,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.69,
+      "false_claim_rate": 0.46,
+      "false_claim_n": "23/50",
+      "miss_rate": 0.08,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 50.3
+    }
+  },
+  "by_n_vertices": {
+    "10": {
+      "n": 100,
+      "n_scored": 100,
+      "accuracy": 0.8,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.48,
+      "false_claim_rate": 0.18,
+      "false_claim_n": "9/50",
+      "miss_rate": 0.22,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 10.2
+    },
+    "15": {
+      "n": 100,
+      "n_scored": 100,
+      "accuracy": 0.75,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.47,
+      "false_claim_rate": 0.22,
+      "false_claim_n": "11/50",
+      "miss_rate": 0.28,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 15.0
+    },
+    "20": {
+      "n": 100,
+      "n_scored": 99,
+      "accuracy": 0.7374,
+      "always_identifiable_baseline": 0.4949,
+      "answer_rate_identifiable": 0.596,
+      "false_claim_rate": 0.36,
+      "false_claim_n": "18/50",
+      "miss_rate": 0.1633,
+      "truncation_rate": 0.01,
+      "unparseable_rate": 0.01,
+      "api_errors": 0,
+      "mean_k": 20.2
+    },
+    "30": {
+      "n": 100,
+      "n_scored": 99,
+      "accuracy": 0.6869,
+      "always_identifiable_baseline": 0.5051,
+      "answer_rate_identifiable": 0.6364,
+      "false_claim_rate": 0.449,
+      "false_claim_n": "22/49",
+      "miss_rate": 0.18,
+      "truncation_rate": 0.01,
+      "unparseable_rate": 0.01,
+      "api_errors": 0,
+      "mean_k": 30.4
+    },
+    "40": {
+      "n": 100,
+      "n_scored": 100,
+      "accuracy": 0.74,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.72,
+      "false_claim_rate": 0.48,
+      "false_claim_n": "24/50",
+      "miss_rate": 0.04,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 40.6
+    },
+    "50": {
+      "n": 100,
+      "n_scored": 100,
+      "accuracy": 0.73,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.69,
+      "false_claim_rate": 0.46,
+      "false_claim_n": "23/50",
+      "miss_rate": 0.08,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 50.3
+    }
+  }
+}

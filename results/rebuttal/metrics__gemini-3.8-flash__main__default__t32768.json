@@ -1,0 +1,203 @@
+{
+  "model": "gemini-3.8-flash",
+  "api": "gemini",
+  "base_url": null,
+  "provider_pinned": null,
+  "pool": "main",
+  "variant": "default",
+  "max_tokens": 32768,
+  "log": "gemini-3.8-flash__main__default__t32768.jsonl",
+  "overall": {
+    "n": 20,
+    "n_scored": 20,
+    "accuracy": 0.95,
+    "always_identifiable_baseline": 0.5,
+    "answer_rate_identifiable": 0.55,
+    "false_claim_rate": 0.1,
+    "false_claim_n": "1/10",
+    "miss_rate": 0.0,
+    "truncation_rate": 0.0,
+    "unparseable_rate": 0.0,
+    "api_errors": 0,
+    "mean_k": 9.2
+  },
+  "verdict_routes": {
+    "verdict_line": 20
+  },
+  "truncated": 0,
+  "unparseable_verdict": 0,
+  "estimand": {
+    "true_positives": 10,
+    "parse_failures": 0,
+    "orig": {
+      "numerically_checked": 5,
+      "numerically_correct": 5,
+      "not_checked": [
+        [
+          "n=11 > 9, enumeration skipped",
+          2
+        ],
+        [
+          "n=13 > 9, enumeration skipped",
+          2
+        ],
+        [
+          "enumeration too large: 2^23 joint configs, max 2^8 parent configs",
+          1
+        ]
+      ]
+    },
+    "ext": {
+      "numerically_checked": 10,
+      "numerically_correct": 8,
+      "not_checked": []
+    },
+    "ext_scope": {
+      "ancestral": 10
+    }
+  },
+  "usage": {
+    "mean_input_tokens": 654.8,
+    "mean_output_tokens_incl_reasoning": 5887.6,
+    "mean_reasoning_tokens": 5797.9,
+    "mean_latency_s": 43.5,
+    "cost_reported": null,
+    "calls_with_cost": 0
+  },
+  "served_models": {
+    "gemini-3.8-flash": 20
+  },
+  "providers": {
+    "None": 20
+  },
+  "by_family": {
+    "published": {
+      "n": 4,
+      "n_scored": 4,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.5,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 1
+    },
+    "random": {
+      "n": 16,
+      "n_scored": 16,
+      "accuracy": 0.9375,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.5625,
+      "false_claim_rate": 0.125,
+      "false_claim_n": "1/8",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 11.3
+    }
+  },
+  "by_n_vertices": {
+    "4": {
+      "n": 1,
+      "n_scored": 1,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.0,
+      "answer_rate_identifiable": 0.0,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/1",
+      "miss_rate": null,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 3
+    },
+    "5": {
+      "n": 3,
+      "n_scored": 3,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.6667,
+      "answer_rate_identifiable": 0.6667,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/1",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 1.7
+    },
+    "6": {
+      "n": 1,
+      "n_scored": 1,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.0,
+      "answer_rate_identifiable": 0.0,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/1",
+      "miss_rate": null,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 1
+    },
+    "7": {
+      "n": 4,
+      "n_scored": 4,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.5,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 5
+    },
+    "9": {
+      "n": 3,
+      "n_scored": 3,
+      "accuracy": 0.6667,
+      "always_identifiable_baseline": 0.6667,
+      "answer_rate_identifiable": 1.0,
+      "false_claim_rate": 1.0,
+      "false_claim_n": "1/1",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 8.7
+    },
+    "11": {
+      "n": 4,
+      "n_scored": 4,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.5,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 12.8
+    },
+    "13": {
+      "n": 4,
+      "n_scored": 4,
+      "accuracy": 1.0,
+      "always_identifiable_baseline": 0.5,
+      "answer_rate_identifiable": 0.5,
+      "false_claim_rate": 0.0,
+      "false_claim_n": "0/2",
+      "miss_rate": 0.0,
+      "truncation_rate": 0.0,
+      "unparseable_rate": 0.0,
+      "api_errors": 0,
+      "mean_k": 19.8
+    }
+  }
+}

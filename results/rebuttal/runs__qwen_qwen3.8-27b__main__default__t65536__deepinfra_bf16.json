@@ -1,0 +1,198 @@
+[
+  {
+    "utc": "2026-11-09T16:57:23+00:00",
+    "model": "qwen/qwen3.8-27b",
+    "api": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "provider_pinned": "deepinfra",
+    "quantization": "bf16",
+    "reasoning": true,
+    "request_timeout_s": 1800.0,
+    "pool": "main",
+    "variant": "default",
+    "max_tokens_requested": 65536,
+    "model_max_output": 235929,
+    "budget_sent": 65536,
+    "sampling": {
+      "max_tokens": 65536,
+      "extra_body": {
+        "usage": {
+          "include": true
+        },
+        "provider": {
+          "allow_fallbacks": false,
+          "order": [
+            "deepinfra"
+          ],
+          "quantizations": [
+            "bf16"
+          ]
+        },
+        "reasoning": {
+          "enabled": true
+        }
+      }
+    },
+    "instances": 20,
+    "already_done": 0,
+    "asked": 20,
+    "ok": 20,
+    "openrouter_endpoints": [
+      {
+        "provider": "Darkbloom",
+        "tag": "darkbloom/fp4",
+        "quantization": "fp4",
+        "context_length": 262144,
+        "max_completion_tokens": 65536
+      },
+      {
+        "provider": "Near AI",
+        "tag": "near-ai/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 65536
+      },
+      {
+        "provider": "Ionstream",
+        "tag": "ionstream/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 65536
+      },
+      {
+        "provider": "Modal",
+        "tag": "modal",
+        "quantization": "unknown",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "DekaLLM",
+        "tag": "dekallm",
+        "quantization": "unknown",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "PrimeIntellect",
+        "tag": "primeintellect/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 65536
+      },
+      {
+        "provider": "Wafer",
+        "tag": "wafer/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "Mancer 2",
+        "tag": "mancer/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "DeepInfra",
+        "tag": "deepinfra/bf16",
+        "quantization": "bf16",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "Reka",
+        "tag": "reka/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "StreamLake",
+        "tag": "streamlake",
+        "quantization": "unknown",
+        "context_length": 1024000,
+        "max_completion_tokens": 128000
+      },
+      {
+        "provider": "ModelRun",
+        "tag": "modelrun/fp4",
+        "quantization": "fp4",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "Phala",
+        "tag": "phala",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 262144
+      },
+      {
+        "provider": "AkashML",
+        "tag": "akashml/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 131072
+      },
+      {
+        "provider": "Parasail",
+        "tag": "parasail/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "CoreWeave",
+        "tag": "coreweave/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "Novita",
+        "tag": "novita",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 131072
+      },
+      {
+        "provider": "Alibaba",
+        "tag": "alibaba",
+        "quantization": "unknown",
+        "context_length": 1000000,
+        "max_completion_tokens": 131072
+      },
+      {
+        "provider": "Nebius",
+        "tag": "nebius/fp4",
+        "quantization": "fp4",
+        "context_length": 1000000,
+        "max_completion_tokens": 900000
+      },
+      {
+        "provider": "Cloudflare",
+        "tag": "cloudflare",
+        "quantization": "unknown",
+        "context_length": 262144,
+        "max_completion_tokens": 235929
+      },
+      {
+        "provider": "Venice",
+        "tag": "venice/fp8",
+        "quantization": "fp8",
+        "context_length": 262144,
+        "max_completion_tokens": 65536
+      },
+      {
+        "provider": "Cerebras",
+        "tag": "cerebras/fp16",
+        "quantization": "fp16",
+        "context_length": 65536,
+        "max_completion_tokens": 32768
+      }
+    ],
+    "wall_clock_seconds": 2253.36
+  }
+]

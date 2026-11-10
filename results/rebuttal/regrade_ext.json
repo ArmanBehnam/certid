@@ -1,0 +1,342 @@
+{
+  "old_settings": {
+    "seeds": [
+      101,
+      102
+    ],
+    "tol": 1e-09
+  },
+  "new_settings": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104
+    ],
+    "tol": 1e-12
+  },
+  "runs": [
+    {
+      "run": "R1",
+      "model": "gpt-5.5-2026-04-23",
+      "not_regraded": 0,
+      "old": {
+        "correct": 265,
+        "checked": 266
+      },
+      "new": {
+        "correct": 265,
+        "checked": 266
+      },
+      "changed": []
+    },
+    {
+      "run": "R1",
+      "model": "gpt-6.1-sol",
+      "not_regraded": 0,
+      "old": {
+        "correct": 269,
+        "checked": 269
+      },
+      "new": {
+        "correct": 269,
+        "checked": 269
+      },
+      "changed": []
+    },
+    {
+      "run": "R1",
+      "model": "gemini-3.1-pro-preview",
+      "not_regraded": 0,
+      "old": {
+        "correct": 248,
+        "checked": 261
+      },
+      "new": {
+        "correct": 248,
+        "checked": 261
+      },
+      "changed": []
+    },
+    {
+      "run": "R1",
+      "model": "gemini-3.8-flash",
+      "not_regraded": 0,
+      "old": {
+        "correct": 233,
+        "checked": 254
+      },
+      "new": {
+        "correct": 233,
+        "checked": 254
+      },
+      "changed": []
+    },
+    {
+      "run": "R2",
+      "model": "gpt-5.5-2026-04-23",
+      "not_regraded": 0,
+      "old": {
+        "correct": 266,
+        "checked": 267
+      },
+      "new": {
+        "correct": 266,
+        "checked": 267
+      },
+      "changed": []
+    },
+    {
+      "run": "R2",
+      "model": "gemini-3.1-pro-preview",
+      "not_regraded": 0,
+      "old": {
+        "correct": 236,
+        "checked": 251
+      },
+      "new": {
+        "correct": 236,
+        "checked": 251
+      },
+      "changed": []
+    },
+    {
+      "run": "R2",
+      "model": "gemini-3.8-flash",
+      "not_regraded": 0,
+      "old": {
+        "correct": 231,
+        "checked": 259
+      },
+      "new": {
+        "correct": 231,
+        "checked": 259
+      },
+      "changed": []
+    },
+    {
+      "run": "R3",
+      "model": "gpt-5.5-2026-04-23",
+      "not_regraded": 0,
+      "old": {
+        "correct": 0,
+        "checked": 0
+      },
+      "new": {
+        "correct": 0,
+        "checked": 0
+      },
+      "changed": []
+    },
+    {
+      "run": "R3",
+      "model": "gpt-6.1-sol",
+      "not_regraded": 0,
+      "old": {
+        "correct": 0,
+        "checked": 0
+      },
+      "new": {
+        "correct": 0,
+        "checked": 0
+      },
+      "changed": []
+    },
+    {
+      "run": "R3",
+      "model": "gemini-3.1-pro-preview",
+      "not_regraded": 0,
+      "old": {
+        "correct": 0,
+        "checked": 0
+      },
+      "new": {
+        "correct": 0,
+        "checked": 0
+      },
+      "changed": []
+    },
+    {
+      "run": "R3",
+      "model": "gemini-3.8-flash",
+      "not_regraded": 0,
+      "old": {
+        "correct": 0,
+        "checked": 0
+      },
+      "new": {
+        "correct": 0,
+        "checked": 0
+      },
+      "changed": []
+    },
+    {
+      "run": "R4",
+      "model": "gpt-5.5-2026-04-23",
+      "not_regraded": 0,
+      "old": {
+        "correct": 115,
+        "checked": 115
+      },
+      "new": {
+        "correct": 115,
+        "checked": 115
+      },
+      "changed": []
+    },
+    {
+      "run": "R4",
+      "model": "gemini-3.1-pro-preview",
+      "not_regraded": 0,
+      "old": {
+        "correct": 112,
+        "checked": 114
+      },
+      "new": {
+        "correct": 112,
+        "checked": 114
+      },
+      "changed": []
+    },
+    {
+      "run": "R4",
+      "model": "gemini-3.8-flash",
+      "not_regraded": 0,
+      "old": {
+        "correct": 114,
+        "checked": 115
+      },
+      "new": {
+        "correct": 114,
+        "checked": 115
+      },
+      "changed": []
+    },
+    {
+      "run": "R5",
+      "model": "openai/gpt-oss-120b",
+      "not_regraded": 0,
+      "old": {
+        "correct": 211,
+        "checked": 239
+      },
+      "new": {
+        "correct": 211,
+        "checked": 239
+      },
+      "changed": []
+    },
+    {
+      "run": "R5",
+      "model": "openai/gpt-oss-20b",
+      "not_regraded": 0,
+      "old": {
+        "correct": 183,
+        "checked": 235
+      },
+      "new": {
+        "correct": 183,
+        "checked": 235
+      },
+      "changed": []
+    },
+    {
+      "run": "R5",
+      "model": "deepseek/deepseek-r1-0528",
+      "not_regraded": 0,
+      "old": {
+        "correct": 197,
+        "checked": 226
+      },
+      "new": {
+        "correct": 197,
+        "checked": 226
+      },
+      "changed": []
+    },
+    {
+      "run": "R5",
+      "model": "anthropic/claude-opus-5.5",
+      "not_regraded": 0,
+      "old": {
+        "correct": 292,
+        "checked": 295
+      },
+      "new": {
+        "correct": 292,
+        "checked": 295
+      },
+      "changed": []
+    },
+    {
+      "run": "R5",
+      "model": "gpt-6.1-sol",
+      "not_regraded": 0,
+      "old": {
+        "correct": 294,
+        "checked": 294
+      },
+      "new": {
+        "correct": 294,
+        "checked": 294
+      },
+      "changed": []
+    },
+    {
+      "run": "R5",
+      "model": "gemini-3.8-flash",
+      "not_regraded": 0,
+      "old": {
+        "correct": 279,
+        "checked": 291
+      },
+      "new": {
+        "correct": 279,
+        "checked": 291
+      },
+      "changed": []
+    },
+    {
+      "run": "R6",
+      "model": "openai/gpt-oss-120b",
+      "not_regraded": 0,
+      "old": {
+        "correct": 121,
+        "checked": 192
+      },
+      "new": {
+        "correct": 121,
+        "checked": 192
+      },
+      "changed": []
+    },
+    {
+      "run": "R6",
+      "model": "openai/gpt-oss-20b",
+      "not_regraded": 0,
+      "old": {
+        "correct": 101,
+        "checked": 192
+      },
+      "new": {
+        "correct": 101,
+        "checked": 192
+      },
+      "changed": []
+    },
+    {
+      "run": "R6",
+      "model": "anthropic/claude-opus-5.5",
+      "not_regraded": 0,
+      "old": {
+        "correct": 264,
+        "checked": 268
+      },
+      "new": {
+        "correct": 264,
+        "checked": 268
+      },
+      "changed": []
+    }
+  ]
+}
