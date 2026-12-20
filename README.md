@@ -2,7 +2,7 @@
 
 Code and data for the ICLR 2027 paper by Arman Behnam and Binghui Wang (Illinois Institute of Technology).
 
-Paper: [arXiv link to be added]
+[Paper](https://arxiv.org/pdf/2610.03519)]
 
 ## What this is
 
