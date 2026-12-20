@@ -1,7 +1,7 @@
 # Provenance of reported numbers
 
 What has a surviving result file, what does not, and what was dropped from the
-paper as a result. Written so that a reviewer or a later reader can answer "where
+paper as a result. Written so that a reader can answer "where
 did this number come from" without access to the working session.
 
 Audited 2026-08-18. Every figure below was recomputed from raw per-instance

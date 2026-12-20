@@ -1,19 +1,28 @@
-# Identifiability frontier benchmark
+# CertID: Reasoning Models Are Accurate but Unsound on Identification
+
+Code and data for the ICLR 2027 paper by Arman Behnam and Binghui Wang (Illinois Institute of Technology).
+
+Paper: [arXiv link to be added]
 
 ## What this is
 
-This artifact is a benchmark and a verification harness for causal
-identification. Each instance is an acyclic directed mixed graph (ADMG), a query
-`P(y | do(x))`, and a label stating whether the query is identifiable from the
-observational distribution. Labels are computed by the ID algorithm, run through
-two independent implementations that are required to agree. For non-identifiable
-instances the artifact also computes the frontier: every minimal set of
-bidirected edges whose removal makes the query identifiable. A second component
-grades estimands numerically. It builds an exact discrete structural causal model
-over the graph, computes the true interventional distribution by enumeration, and
-checks a candidate formula against it. The artifact contains the code, the
-instances, the per-instance model responses, and the summary files behind every
-number in the paper.
+CertID is a benchmark and a verification harness for causal identification. It
+has three parts.
+
+- **Certified labels.** Each instance is an acyclic directed mixed graph (ADMG), a
+  query `P(y | do(x))`, and a label stating whether the query is identifiable from
+  the observational distribution. Labels are computed by the ID algorithm, run
+  through two independent implementations that are required to agree.
+- **Numerical grading of estimands.** CertID builds an exact discrete structural
+  causal model over the graph, computes the true interventional distribution by
+  enumeration, and checks a candidate formula against it.
+- **Repair task.** For non-identifiable instances CertID computes the frontier:
+  every minimal set of bidirected edges whose removal makes the query
+  identifiable. A model is asked to name such a set, and its answer is checked
+  exactly for validity, minimality, and membership in the frontier.
+
+The artifact contains the code, the instances, the per-instance model responses,
+and the summary files behind every number in the paper.
 
 ## Install
 
@@ -204,7 +213,9 @@ and reports which responses the output budget cut off, by which route each verdi
 was parsed, and the shipped metrics both as they stand and with truncated
 responses excluded. No shipped metrics file is changed.
 
-## Rebuttal experiments
+## Additional experiments
+
+These experiments were added during the ICLR 2027 discussion period.
 
 Everything below writes to `results/rebuttal/` and `logs/rebuttal/` and leaves the
 shipped files alone. Runs that call a model need a key (see Install); the rest do not.
@@ -334,8 +345,19 @@ data/                            the instances, documented in data/FORMAT.md
 results/                         per-instance records, metrics, summaries, PROVENANCE.md
   superseded/                    earlier runs referenced by PROVENANCE.md
   truncated_t8192/               repair runs at the token budget that truncated, kept for the record
-  rebuttal/                      the rebuttal experiments; see Rebuttal experiments
+  rebuttal/                      the additional experiments; see Additional experiments
 logs/llm/                        verbatim request and response logs for every hosted-model call
 logs/rebuttal/                   the same for the rebuttal runs
 figures/                         the frontier-distribution figure
+```
+
+## Citation
+
+```bibtex
+@inproceedings{behnam2027certid,
+  title     = {Reasoning Models Are Accurate but Unsound on Identification},
+  author    = {Behnam, Arman and Wang, Binghui},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}
 ```
